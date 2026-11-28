@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진준형 포트폴리오 — 오프라인 마작을 위한 AI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --felt:#0e2620; --felt2:#13332a; --felt3:#1a4136;
+  --on:#f2f0e6; --on2:#b8c4bc; --on3:#82928a; --onl:rgba(242,240,230,.12);
+  --lime:#c3e66e; --red:#c2452f;
+  /* 앱 화면 색 */
+  --app-bg:#211d1a; --app-card:#2c2724; --app-line:#4a423b; --app-gold:#e5c27a; --app-text:#f3efe8; --app-sub:#a69c90;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--felt);color:var(--on);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+
+/* ---------- 체험 틀 ---------- */
+.tour{min-height:var(--vh,100vh);display:flex;flex-direction:column}
+.embed .after{display:none}
+.tbar{display:flex;align-items:center;gap:20px;padding:14px 28px;border-bottom:1px solid var(--onl)}
+.brand{font-weight:800;font-size:13px;letter-spacing:.14em;white-space:nowrap}
+.brand b{color:var(--lime)}
+.chap{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.chap span{font-size:12.5px;color:var(--on3);padding:5px 11px;border-radius:999px;border:1px solid var(--onl);white-space:nowrap;transition:.3s}
+.chap span.on{color:var(--felt);background:var(--lime);border-color:var(--lime);font-weight:700}
+.chap span.done{color:var(--on2)}
+.skip{font-size:13px;color:var(--on2);text-decoration:none;white-space:nowrap}
+.skip:hover{color:var(--on)}
+
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding:24px 28px 28px;align-items:center}
+.device{position:relative;width:100%;max-height:calc(var(--vh,100vh) - 120px);aspect-ratio:16/10;margin:0 auto;
+  background:#0b0b0b;border-radius:28px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06) inset}
+.viewport{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:#000}
+.screen{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;overflow:hidden;background:var(--app-bg);color:var(--app-text)}
+
+/* ---------- 설명 칸 ---------- */
+.narr{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.narr .tag{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--lime)}
+.narr h2{margin:0;font-size:25px;line-height:1.35;letter-spacing:-.01em}
+.narr p{margin:0;color:var(--on2);font-size:15.5px}
+.facts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.fact{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-radius:12px;background:var(--felt2);border:1px solid var(--onl)}
+.fact b{font-size:22px;color:var(--lime);white-space:nowrap;font-weight:800}
+.fact span{font-size:13.5px;color:var(--on2);line-height:1.45}
+.ctrl{display:flex;gap:8px;margin-top:8px;align-items:center}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;background:var(--lime);color:var(--felt)}
+.btn.ghost{background:transparent;color:var(--on2);border:1px solid var(--onl);padding:10px 16px}
+.btn:disabled{opacity:.35;cursor:default}
+.dots{margin-left:auto;font-size:12.5px;color:var(--on3)}
+.narr .inner{transition:opacity .25s}
+.narr .inner.fade{opacity:0}
+
+/* ---------- 화면 위 표시 ---------- */
+.dim{position:absolute;inset:0;width:1280px;height:800px;z-index:20;pointer-events:none;opacity:0;transition:opacity .35s}
+.dim.on{opacity:1}
+.ring{position:absolute;z-index:21;border-radius:12px;box-shadow:0 0 0 3px var(--lime);pointer-events:none;animation:ringin .4s ease-out}
+.hit{position:absolute;z-index:22;border-radius:12px;display:none;cursor:pointer;box-shadow:0 0 0 3px var(--lime);animation:pulse 1.6s infinite}
+.hit.on{display:block}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--lime)}50%{box-shadow:0 0 0 10px rgba(195,230,110,.5)}}
+@keyframes ringin{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.hint{position:absolute;z-index:21;max-width:440px;background:var(--lime);color:var(--felt);font-weight:800;
+  font-size:26px;line-height:1.35;padding:14px 22px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);
+  transition:opacity .3s, transform .3s;pointer-events:none}
+.hint.off{opacity:0;transform:translateY(8px)}
+.hint::after{content:"";position:absolute;width:18px;height:18px;background:var(--lime);transform:rotate(45deg)}
+.hint.below::after{top:-8px;left:var(--ax,40px)}
+.hint.above::after{bottom:-8px;left:var(--ax,40px)}
+.hint.right::after{left:-8px;top:calc(50% - 9px)}
+.hint.left::after{right:-8px;top:calc(50% - 9px)}
+.ff{position:absolute;z-index:22;left:20px;top:44px;background:rgba(0,0,0,.72);color:#fff;font-size:22px;font-weight:700;
+  padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .2s}
+.ff.on{opacity:1}
+
+/* ---------- 앱 화면(HTML로 다시 그림) ---------- */
+.scr{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s}
+.scr.on{opacity:1;pointer-events:auto}
+.sbar{height:34px;display:flex;align-items:center;padding:0 26px;font-size:17px;color:#e8e2d8;gap:14px}
+.sbar .r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.sbar .bat{font-size:13px;background:#e8e2d8;color:#222;border-radius:7px;padding:0 6px;font-weight:700}
+.nbar{position:absolute;left:0;right:0;bottom:0;height:50px;display:flex;align-items:center;justify-content:center;gap:150px;color:#cfc8bd;font-size:26px;background:#0d0c0b}
+.nbar svg{width:26px;height:26px;stroke:#cfc8bd;fill:none;stroke-width:2.4}
+
+/* 홈 */
+.home-head{display:flex;align-items:center;gap:14px;padding:14px 30px 18px}
+.home-head .logo{display:grid;grid-template-columns:12px 12px;gap:4px}
+.home-head .logo i{width:12px;height:12px;border-radius:3px;background:var(--app-gold)}
+.home-head h1{margin:0;font-size:28px;font-weight:800}
+.pill{margin-left:auto;border:1.5px solid var(--app-gold);color:var(--app-gold);border-radius:999px;padding:9px 20px;font-size:19px;font-weight:700}
+.home-grid{display:grid;grid-template-columns:660px 1fr 1fr;grid-template-rows:repeat(3,182px);gap:18px;padding:0 30px}
+.gold{grid-row:1/3;border-radius:22px;background:linear-gradient(120deg,#f2d896 0%,#d8b465 55%,#b8913f 100%);color:#2a2118;
+  display:flex;align-items:center;gap:34px;padding:0 44px}
+.gold .play{width:96px;height:96px;border-radius:50%;background:#2a2118;display:grid;place-items:center;flex:none}
+.gold .play svg{width:40px;height:40px;fill:#f2d896;margin-left:6px}
+.gold h2{margin:0 0 10px;font-size:54px;font-weight:900;letter-spacing:-.02em}
+.gold p{margin:0;font-size:18px;line-height:1.55;color:#4a3b28}
+.recent{grid-row:3;border-radius:22px;background:var(--app-card);display:grid;place-items:center;color:var(--app-sub);font-size:20px}
+.tile{border-radius:22px;background:var(--app-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:21px;font-weight:700}
+.tile svg{width:42px;height:42px;stroke:var(--app-gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 대국 시작 */
+.start-head{display:flex;align-items:center;height:62px;padding:0 26px;position:relative}
+.start-head h1{position:absolute;left:0;right:0;text-align:center;margin:0;font-size:30px;font-weight:800}
+.start-head svg{width:28px;height:28px;stroke:#e8e2d8;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.start-body{width:1120px;margin:10px auto 0;display:grid;grid-template-columns:560px 1fr;gap:60px}
+.cam-note{text-align:center;font-size:15px;color:var(--app-sub);margin-top:-6px}
+.start-body .mini{width:260px;height:170px;margin:44px auto 34px}
+.start-body h3{margin:0 0 10px;font-size:21px;font-weight:700}
+.field{position:relative;border:1.5px solid #6d6359;border-radius:8px;height:50px;display:flex;align-items:center;padding:0 16px;font-size:20px;margin-bottom:12px}
+.field label{position:absolute;top:-10px;left:12px;background:var(--app-bg);padding:0 5px;font-size:13px;color:var(--app-sub)}
+.field .kb{margin-left:auto;width:22px;height:14px;border:2px solid #8b8176;border-radius:3px}
+.cam-desc{font-size:16px;color:var(--app-sub);margin:-4px 0 10px}
+.mini{position:relative;width:200px;height:124px;margin:24px auto 30px;background:#24653f;border-radius:10px;border:4px solid #3b2f25}
+.mini .s{position:absolute;background:#3a332d;color:#f1ebe2;border-radius:8px;font-size:15px;font-weight:700;padding:5px 12px;white-space:nowrap}
+.mini .s.me{background:#7a5c22;color:#ffe7ad}
+.chips{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:16px;color:var(--app-sub)}
+.chips em{font-style:normal;width:64px}
+.chips span{border:1.5px solid #5a5048;border-radius:8px;padding:5px 14px;color:var(--app-text)}
+.chips span.on{background:#5b4a2c;border-color:#5b4a2c;color:#ffe7ad}
+.go{position:absolute;left:280px;right:280px;bottom:70px;height:56px;border-radius:999px;background:var(--app-gold);color:#2a2118;
+  display:grid;place-items:center;font-size:22px;font-weight:800}
+
+/* 대국 영상 */
+.scr-game video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+
+/* 판독 설명 판 */
+.xp{position:absolute;inset:44px 36px 64px;z-index:23;border-radius:22px;background:rgba(12,34,28,.97);color:var(--on);
+  box-shadow:0 24px 60px rgba(0,0,0,.55);padding:26px 34px;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .35s,transform .35s}
+.xp.on{opacity:1;transform:none}
+.xp-steps{display:flex;align-items:center;gap:12px;font-size:19px;color:var(--on3);margin-bottom:22px}
+.xp-steps span{display:flex;align-items:center;gap:9px;padding:7px 16px 7px 8px;border-radius:999px;border:1.5px solid var(--onl);transition:.3s}
+.xp-steps i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--felt3);color:var(--on2);font-weight:800;font-size:16px}
+.xp-steps b{font-weight:400;color:var(--on3)}
+.xp-steps span.on{color:var(--felt);background:var(--lime);border-color:var(--lime);font-weight:800}
+.xp-steps span.on i{background:var(--felt);color:var(--lime)}
+.xp-steps span.done{color:var(--on2)}
+.xp-sec{display:none}
+.xp-sec.on{display:block;animation:secin .45s ease-out}
+@keyframes secin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 흐름 */
+.pipe{display:flex;align-items:stretch;gap:12px}
+.pc{flex:1;background:var(--felt2);border:1.5px solid var(--onl);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;
+  opacity:0;animation:pop .5s ease-out forwards}
+.pc:nth-child(3){animation-delay:.25s}.pc:nth-child(5){animation-delay:.5s}.pc:nth-child(7){animation-delay:.75s}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pc img{width:100%;height:250px;object-fit:cover;border-radius:12px;background:#0a1a15}
+.pc img.tile{object-fit:contain;padding:14px}
+.pc em{font-style:normal;font-size:16px;color:var(--lime);font-weight:700;margin-top:6px}
+.pc strong{font-size:21px}
+.pc.code .score{height:250px;border-radius:12px;background:#0a1a15;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:52px;font-weight:900;font-style:italic;color:#fff}
+.pc.code .score small{font-size:26px;font-style:normal;margin-left:4px}
+.pa{align-self:center;font-size:30px;color:var(--lime)}
+.bars{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.bar-row{display:grid;grid-template-columns:330px 1fr 130px;align-items:center;gap:18px;font-size:20px}
+.bl{color:var(--on2)}
+.bv{font-size:30px;font-weight:900;text-align:right}
+.lime{color:var(--lime)}
+.bar-track{height:26px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar{height:100%;width:0;border-radius:999px;animation:grow 1.1s .5s cubic-bezier(.2,.8,.2,1) forwards}
+.bar.old{background:#7a6a5c}.bar.new{background:var(--lime)}
+@keyframes grow{to{width:var(--w)}}
+.bar-cap{font-size:16px;color:var(--on3)}
+/* 검출 · 역할 */
+.two{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
+.scan{position:relative;height:560px;aspect-ratio:4/3;border-radius:14px;overflow:hidden}
+.scan img{width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);animation:reveal 1.8s .2s ease-in-out forwards}
+.zin{position:absolute;inset:0;transform-origin:52% 46%;animation:zoomin 1.4s 2.2s ease-in-out forwards}
+.zin.z2{animation:none}
+@keyframes zoomin{to{transform:scale(1.6)}}
+.scan .zin::before{content:"";position:absolute;inset:0;background:url(img/det_label_final.jpg) center/cover;filter:grayscale(1) brightness(.45)}
+.scan img{position:relative}
+.scan .line{position:absolute;left:0;right:0;height:4px;background:var(--lime);box-shadow:0 0 18px var(--lime);top:0;animation:sweep 1.8s .2s ease-in-out forwards}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
+@keyframes sweep{to{top:100%;opacity:0}}
+.side{display:flex;flex-direction:column;gap:16px}
+.cap{font-size:19px;color:var(--on2);line-height:1.5}
+.big{background:var(--felt2);border:1.5px solid var(--onl);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column}
+.big b{font-size:44px;font-weight:900;color:var(--lime);line-height:1.1}
+.big b small{font-size:22px;color:var(--on2);font-weight:700}
+.big span{font-size:16px;color:var(--on2)}
+.mini-bars{display:flex;flex-direction:column;gap:10px}
+.mini-bars>div{display:grid;grid-template-columns:96px 1fr 92px;align-items:center;gap:12px;font-size:17px;color:var(--on2)}
+.mini-bars.wide>div{grid-template-columns:150px 1fr 90px}
+.mini-bars em{font-style:normal;font-weight:800;color:var(--on);text-align:right}
+.mini-bars em.lime{color:var(--lime)}
+.mini-bars .bar-track{height:18px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.tagrow span{font-size:15px;padding:5px 12px;border-radius:999px;background:rgba(195,230,110,.12);color:var(--lime)}
+.tagrow.v{flex-direction:column;align-items:flex-start}
+/* 분류 */
+.clsbox{position:relative;display:grid;grid-template-columns:110px auto;justify-content:start;gap:10px}
+.clsbox img{height:400px;width:auto;max-width:100%;border-radius:12px;opacity:0;animation:pop .6s .1s ease-out forwards}
+.cls-labels{display:grid;grid-template-rows:1fr 1fr;font-size:19px;font-weight:800;color:var(--lime)}
+.cls-labels span{display:flex;align-items:center;justify-content:flex-end;text-align:right;border-right:3px solid var(--lime);padding-right:12px;margin:8px 0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:20px}
+.roleimg{position:relative;height:560px;aspect-ratio:1100/1214;border-radius:14px;overflow:hidden}
+.roleimg img{width:100%;height:100%;object-fit:cover;opacity:0;animation:pop .6s .1s ease-out forwards}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.legend span{display:flex;align-items:center;gap:10px;font-size:18px;background:var(--felt2);border-radius:12px;padding:10px 12px;opacity:0;animation:pop .4s ease-out forwards}
+.legend span:nth-child(2){animation-delay:.15s}.legend span:nth-child(3){animation-delay:.3s}.legend span:nth-child(4){animation-delay:.45s}
+.legend i{width:22px;height:22px;border-radius:5px;border:3px solid rgba(255,255,255,.9);flex:none}
+
+/* ===== 대국 뒤: 설명 화면 ===== */
+.chapbg{position:absolute;inset:0;background:radial-gradient(circle at 25% 15%,#1d4a3d,#0e2620 70%);color:var(--on);padding:42px 56px 40px}
+.cp-sec{display:none;height:100%;flex-direction:column}
+.cp-sec.on{display:flex;animation:secin .45s ease-out}
+.cp-kick{font-size:17px;font-weight:800;letter-spacing:.1em;color:var(--lime);margin-bottom:10px}
+.cp-h{font-size:36px;font-weight:800;line-height:1.3;margin:0 0 26px;letter-spacing:-.01em}
+.cp-h.huge{font-size:44px;margin:30px 0 40px}
+.pop{opacity:0;animation:pop .5s ease-out forwards}
+.cp-foot{margin-top:auto;display:flex;align-items:center;gap:22px}
+.stat{display:flex;align-items:baseline;gap:16px;background:var(--felt2);border:1.5px solid var(--onl);border-radius:16px;padding:12px 22px}
+.stat b{font-size:40px;font-weight:900;color:var(--lime);white-space:nowrap}
+.stat span{font-size:18px;color:var(--on2)}
+.note{font-size:18px;color:var(--on3);line-height:1.5}
+.cta{margin-left:auto;background:var(--lime);color:var(--felt);font-weight:800;font-size:22px;padding:15px 30px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;animation:pulse 1.6s infinite}
+.cta.ghost{background:transparent;color:var(--on);border:2px solid var(--onl);animation:none}
+.cta.ghost + .cta{margin-left:0}
+/* 발상 */
+.flow3{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;gap:8px;align-items:stretch}
+.fcol{background:var(--felt2);border:1.5px solid var(--onl);border-radius:18px;padding:16px}
+.fcol img{width:100%;height:240px;object-fit:cover;border-radius:12px;display:block}
+.fcol em{display:block;font-style:normal;color:var(--lime);font-weight:800;font-size:16px;margin:14px 0 4px}
+.fcol p{margin:0;font-size:19px;color:var(--on2);line-height:1.45}
+.farrow{align-self:center;text-align:center;font-size:34px;color:var(--lime)}
+.scenes{height:240px;border-radius:12px;background:#0a1a15;padding:18px 18px 10px}
+.scn{display:flex;align-items:center;gap:7px;margin-bottom:14px;font-size:16px;color:var(--on3)}
+.scn .lab{width:58px}
+.t{width:26px;height:34px;border-radius:4px;background:#f3efe6;box-shadow:inset 0 -5px 0 #d6cebf}
+.t.new{background:#f3efe6;animation:newtile .6s ease-out forwards}
+@keyframes newtile{to{background:var(--lime);box-shadow:0 0 0 4px rgba(195,230,110,.35)}}
+.logl{font-size:16px;color:var(--on2);margin-top:6px}
+.logl b{color:var(--lime)}
+/* 어려운 것 */
+.two2{display:grid;grid-template-columns:440px 1fr;gap:36px;align-items:start}
+.hardimg{position:relative;height:440px;border-radius:16px;overflow:hidden}
+.hardimg img{width:100%;height:100%;object-fit:cover;object-position:0 30%}
+.hardimg span{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.7);color:#fff;font-size:18px;padding:10px 14px;border-radius:10px}
+.hbars{display:flex;flex-direction:column;gap:13px}
+.hb{display:grid;grid-template-columns:330px 1fr 96px;gap:14px;align-items:center;font-size:18px;color:var(--on2)}
+.hb em{font-style:normal;font-weight:800;color:var(--on);text-align:right}
+.hb .bar-track{height:20px}
+.hb.best span{color:var(--lime);font-weight:800}
+.hb.best em{color:var(--lime)}
+/* 에이전트 */
+.agents{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:16px}
+.ag{position:relative;background:var(--felt2);border:1.5px solid var(--onl);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.ag img{width:100%;height:330px;object-fit:cover;border-radius:12px}
+.ag>i{position:absolute;top:22px;left:22px;width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--felt);font-style:normal;font-weight:900;display:grid;place-items:center;font-size:19px;z-index:1}
+.ag strong{font-size:21px;margin-top:6px}
+.ag span{font-size:16px;color:var(--on2)}
+.ag.ans{background:var(--lime);color:var(--felt)}
+.ag.ans>i{background:var(--felt);color:var(--lime)}
+.ag.ans span{color:#2c4a1c}
+.quote{height:330px;border-radius:12px;background:rgba(14,38,32,.08);display:grid;place-items:center;text-align:center;font-size:30px;font-weight:900;line-height:1.4;padding:0 14px}
+/* 구조 */
+.arch{display:grid;grid-template-columns:1fr 400px;gap:26px}
+.lg{border:2px solid var(--lime);border-radius:18px;padding:16px 20px;background:rgba(195,230,110,.05)}
+.lg-h{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.lg-h b{font-size:24px;color:var(--lime)}
+.lg-h span{font-size:17px;color:var(--on3)}
+.lanes{display:flex;flex-direction:column;gap:9px}
+.lane{display:flex;align-items:center;gap:9px;font-size:16px;color:var(--on3)}
+.lane span{width:42px}
+.lane em{font-style:normal;font-size:15px;font-weight:700;color:var(--felt);background:#e8c780;border-radius:999px;padding:4px 12px;margin-right:6px}
+.lane i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.09);animation:lit .3s ease-out forwards}
+@keyframes lit{to{background:#e8c780}}
+.lg-f{margin-top:12px;font-size:15px;color:var(--on3)}
+.arch-side{display:flex;flex-direction:column;gap:14px}
+.who{border-radius:16px;padding:14px 18px;background:rgba(195,230,110,.1);border:1.5px solid rgba(195,230,110,.4)}
+.who.llm{background:rgba(232,199,128,.1);border-color:rgba(232,199,128,.5)}
+.who b{display:block;font-size:20px;margin-bottom:4px;color:var(--lime)}
+.who.llm b{color:#e8c780}
+.who span{font-size:16px;color:var(--on2);line-height:1.5}
+.cuts{display:flex;flex-direction:column;gap:7px;font-size:16px;color:var(--on2)}
+.cuts-h{font-weight:800;color:var(--on);font-size:18px}
+.cuts s{color:var(--on3)}
+/* 마지막 시험 */
+.finals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+.fin{background:var(--felt2);border:1.5px solid var(--onl);border-radius:20px;padding:30px 24px;display:flex;flex-direction:column;gap:10px}
+.fin b{font-size:84px;font-weight:900;color:var(--lime);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.fin b small{font-size:30px;color:var(--on2)}
+.fin>span{font-size:19px;color:var(--on2);line-height:1.4}
+/* 리뷰 구조 */
+.rflow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;gap:6px;align-items:stretch}
+.rf{position:relative;background:var(--felt2);border:1.5px solid var(--onl);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.rf.llm{border-color:rgba(232,199,128,.6)}
+.rf>i{width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--felt);font-style:normal;font-weight:900;display:grid;place-items:center;font-size:17px}
+.rf.llm>i{background:#e8c780}
+.rf>b{font-size:21px}
+.rf>span{font-size:15px;color:var(--on3);line-height:1.45;margin-top:auto}
+.mt{display:flex;flex-direction:column;gap:6px;background:#0a1a15;border-radius:10px;padding:12px;height:170px;justify-content:center}
+.mt div{display:flex;justify-content:space-between;font-size:17px;color:var(--on2)}
+.mt div.bad{color:#f0a68c}
+.code{margin:0;background:#0a1a15;border-radius:10px;padding:14px;height:170px;font:16px/1.6 ui-monospace,Consolas,monospace;color:#cfe8a0;white-space:pre}
+.skel{background:#0a1a15;border-radius:10px;padding:22px 16px;height:170px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.skel i{display:block;height:14px;border-radius:7px;background:#e8c780;opacity:.75;transform-origin:left;animation:type 1s ease-out both}
+.skel i:nth-child(2){animation-delay:1.2s}.skel i:nth-child(3){animation-delay:1.5s}
+.skel i:first-child{animation-delay:.9s}
+@keyframes type{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.chk{background:#0a1a15;border-radius:10px;padding:12px;height:170px;display:flex;flex-direction:column;gap:8px;justify-content:center;font-size:16px;color:var(--on2)}
+.chk em{font-style:normal;color:var(--lime);font-weight:900;margin-left:4px}
+.chk .no{color:#f0a68c;font-size:15px}
+.grades{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px;color:var(--on2)}
+.grades em{font-style:normal;font-weight:800;padding:6px 14px;border-radius:999px;font-size:17px}
+.g1{background:#2f7d3a;color:#fff}.g2{background:#c8e6b4;color:#244}.g3{background:#f2c230;color:#3a2a00}.g4{background:#ee7d1f;color:#fff}.g5{background:#ee9a9a;color:#5a1010}
+.grades .gx{font-size:15px;color:var(--on3);margin-left:8px}
+/* 리뷰 검증 */
+.ver{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1}
+.vcard{background:var(--felt2);border:1.5px solid var(--onl);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.vt{font-size:22px}
+.vs{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--on2)}
+.vs span{flex:1;background:#0a1a15;border-radius:10px;padding:8px 10px;text-align:center}
+.vs em{font-style:normal;color:var(--lime);font-size:22px}
+.vbig{font-size:30px;color:var(--on2);text-align:center;margin:auto 0}
+.vbig b{font-size:110px;color:var(--lime);display:block;line-height:1;font-weight:900}
+.vrow{display:flex;flex-wrap:wrap;gap:6px;font-size:15px;color:var(--on3)}
+.vrow span{background:rgba(255,255,255,.05);border-radius:8px;padding:4px 10px}
+.donut{display:flex;align-items:center;gap:16px;margin:auto 0}
+.donut svg{width:150px;height:150px;transform:rotate(-90deg)}
+.d-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:14}
+.d-fg{fill:none;stroke:var(--lime);stroke-width:14;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;animation:ring 1.4s .5s ease-out forwards}
+@keyframes ring{to{stroke-dashoffset:calc(314.16 * (1 - var(--p) / 100))}}
+.donut b{display:block;font-size:46px;color:var(--lime);font-weight:900;line-height:1}
+.donut span{font-size:17px;color:var(--on2)}
+.vbars{display:flex;gap:16px;align-items:flex-end;height:250px;margin:auto 0 0}
+.vbars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;text-align:center}
+.vb{width:62%;height:0;border-radius:10px 10px 4px 4px;animation:growh 1.1s .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes growh{to{height:calc(var(--h) * .7)}}
+.vb.old{background:#7a6a5c}.vb.new{background:var(--lime)}.vb.real{background:#e8e2d8}
+.vbars b{font-size:24px}
+.vbars span{font-size:14px;color:var(--on3)}
+/* 실수 막기 */
+.sum{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:800;background:#0a1a15;border-radius:16px;padding:16px 24px;align-self:flex-start;margin-bottom:22px}
+.sum em{font-style:normal;color:var(--on3)}
+.sum b{color:var(--lime)}
+.guards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gd{background:var(--felt2);border:1.5px solid var(--onl);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.gd b{font-size:22px;color:var(--lime)}
+.gd span{font-size:17px;color:var(--on2);line-height:1.5}
+/* 맺음 */
+.ends{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.en{background:var(--felt2);border:1.5px solid var(--onl);border-radius:18px;padding:22px}
+.en b{display:block;font-size:24px;color:var(--lime);margin-bottom:8px}
+.en span{font-size:18px;color:var(--on2);line-height:1.5}
+
+/* ===== 03 앱 화면(밝은 테마) ===== */
+.scr.light{background:#f3f6ea;color:#1d2a1d}
+.sbar.dark{color:#3a4434}
+.sbar.dark .bat{background:#3a4434;color:#f3f6ea}
+.lhead{display:flex;align-items:center;gap:20px;height:64px;padding:0 30px}
+.lhead .back{font-size:30px}
+.lhead h1{margin:0;font-size:28px;font-weight:600;flex:1}
+.lhead .lk{color:#3c6b39;font-size:21px;font-weight:600;padding:6px 10px;border-radius:8px}
+.replay{display:grid;grid-template-columns:640px 1fr;gap:34px;padding:4px 30px}
+.replay .board{width:640px;height:672px;object-fit:cover;border-radius:16px}
+.rp-side{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.rp-sub{font-size:19px;color:#4d5a48}
+.rp-ev{font-size:23px;font-weight:800}
+.rp-slider{position:relative;height:30px;margin:4px 0}
+.rp-slider::before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:#cdd6c0}
+.rp-slider .fill{position:absolute;left:0;top:13px;height:4px;border-radius:2px;background:#3c6b39;width:0}
+.rp-slider .knob{position:absolute;top:3px;left:0;width:24px;height:24px;border-radius:50%;background:#3c6b39;transform:translateX(-12px)}
+.scr.on .rp-slider .fill{animation:fillw 3s .3s ease-in-out forwards}
+.scr.on .rp-slider .knob{animation:knob 3s .3s ease-in-out forwards}
+@keyframes fillw{to{width:100%}}
+@keyframes knob{to{left:100%}}
+.rp-ctrl{display:flex;justify-content:space-between;align-items:center;font-size:24px;color:#2d3a2a;padding:0 10px}
+.rp-ctrl b{width:52px;height:52px;border-radius:50%;background:#3c6b39;color:#fff;display:grid;place-items:center;font-size:20px}
+.rp-row{display:flex;align-items:center;gap:10px;font-size:18px}
+.rp-row .cnt{flex:1}
+.rp-row .cnt em{font-style:normal}
+.chip{border:1.5px solid #b9c4ad;border-radius:10px;padding:6px 14px;font-size:17px}
+.chip.on{background:#dbe8cf;border-color:#dbe8cf}
+.rp-btn{background:#3c6b39;color:#fff;border-radius:999px;text-align:center;padding:13px;font-size:20px;font-weight:700}
+.rp-list{display:flex;flex-direction:column;font-size:19px;border-top:1px solid #cdd6c0;padding-top:8px}
+.rp-list div{padding:7px 0;display:flex;gap:26px}
+.rp-list span{width:20px;color:#6a7462}
+.rp-list .me{color:#3c6b39;font-weight:800}
+/* 요약 */
+.summ{width:640px;margin:0 auto;display:flex;flex-direction:column}
+.sm-sub{font-size:18px;color:#4d5a48;margin-bottom:10px}
+.sm-top{display:flex;align-items:center;justify-content:space-between}
+.sm-top h2{margin:0;font-size:26px;font-weight:600}
+.sm-score{width:86px;height:62px;border-radius:12px;background:#e3e7dc;border:1.5px solid #c9cfc0;display:grid;place-items:center;font-size:38px;font-weight:800}
+.sm-p{font-size:18px;margin:10px 0 12px}
+.sm-list{border-top:1px solid #cdd6c0;border-bottom:1px solid #cdd6c0;padding:6px 0}
+.sm-list div{display:flex;justify-content:space-between;align-items:center;font-size:20px;padding:5px 0}
+.sm-list div span{display:flex;align-items:center;gap:14px}
+.sm-list .dim2{color:#a2a99b}
+.gi{font-style:normal;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:900}
+.sm-skip{font-size:15px;color:#4d5a48;padding:10px 0;border-bottom:1px solid #cdd6c0}
+.summ h3{font-size:20px;margin:12px 0 4px}
+.sm-learn{display:flex;justify-content:space-between;align-items:center;font-size:19px;padding:6px 0}
+.sm-learn span{display:flex;align-items:center;gap:12px}
+.sm-learn em{font-style:normal;font-size:17px}
+.sm-go{margin-top:16px;background:#3c6b39;color:#fff;border-radius:999px;text-align:center;padding:14px;font-size:21px;font-weight:600}
+.sm-link{text-align:center;color:#3c6b39;font-size:17px;margin-top:10px}
+/* 복기(가로, 어두운 테마) */
+.review{position:absolute;inset:0;display:grid;grid-template-columns:740px 1fr;background:#211d1a;color:#f3efe8}
+.rvboard{width:740px;height:800px;object-fit:cover;object-position:0 0}
+.rv-side{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.rv-card{border:1.5px solid #4a423b;background:#2a2521;border-radius:16px;padding:16px 18px;font-size:20px;display:flex;flex-direction:column;gap:6px}
+.rv-h{display:flex;align-items:center;gap:10px}
+.rv-h b{font-size:23px;flex:1}
+.rv-tag{background:#e9e2d6;color:#2a2521;border-radius:8px;padding:3px 10px;font-size:16px;font-weight:700}
+.rv-say{line-height:1.5}
+.rv-cands h4{margin:0 0 6px;font-size:21px}
+.rv-cands div{display:flex;align-items:center;gap:12px;font-size:19px;padding:4px 0}
+.rv-cands img{width:32px;height:39px;border-radius:4px}
+.rv-cands em{font-style:normal;font-weight:800}
+.rv-cands .best{color:#79c25a}.rv-cands .act{color:#e6c27a}
+.rv-cands .real{font-weight:800}
+.rv-nav{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:19px;color:#a69c90;border-top:1px solid #3a342e;padding-top:10px}
+.rv-nav .cur{color:#f3efe8;font-weight:800;border-bottom:3px solid #e6c27a;padding-bottom:6px}
+.rv-btns{display:flex;gap:8px}
+.rv-btns span{background:#4a3d2b;color:#f1e3c6;border-radius:12px;padding:10px 14px;font-size:18px;font-weight:700}
+.rv-btns b{flex:1;background:#e6c27a;color:#2a2118;border-radius:999px;text-align:center;padding:10px;font-size:21px}
+
+/* ===== 04 앱 안 브라우저 입력 칸 ===== */
+.mv-head{display:flex;align-items:center;gap:26px;height:62px;padding:0 26px}
+.mv-head .back{font-size:30px}
+.mv-head h1{margin:0;font-size:28px;font-weight:500;flex:1}
+.mv-head .mvr{font-size:28px}
+.mv-sum{width:900px;margin:0 auto 14px;background:#e3e7dc;padding:12px 18px;display:flex;flex-direction:column;gap:4px;opacity:0;transition:opacity .4s}
+.mv-sum.on{opacity:1}
+.mv-sum b{font-size:18px}
+.mv-sum span{font-size:15px;color:#3a4434}
+.mv-form{padding:0 26px;display:flex;flex-direction:column;gap:20px;background:#fff;height:100%;padding-top:18px}
+.scr[data-s="mavely"]{background:#f3f6ea}
+.mv-row{display:grid;grid-template-columns:70px 380px 380px 170px;gap:24px;align-items:center}
+.mv-row .w{font-size:24px}
+.mf{position:relative;height:52px;border:1.5px solid #9aa19a;border-radius:6px;display:flex;align-items:center;padding:0 14px;font-size:22px;gap:10px;color:#1d2a1d;background:#fff}
+.mf label{position:absolute;top:-11px;left:10px;background:#fff;padding:0 4px;font-size:14px;color:#6a7462}
+.mf i{margin-left:auto;font-style:normal;color:#6a7462;font-size:16px}
+.mf s{text-decoration:none;width:24px;height:24px;border-radius:5px;background:#555;color:#fff;display:grid;place-items:center;font-size:18px}
+.mf em{font-style:normal}
+.mf.fill{border-color:#3c6b39;box-shadow:0 0 0 3px rgba(60,107,57,.18)}
+.mv-row.last{grid-template-columns:380px 160px 160px 1fr}
+.mv-row.last .mf.dep{grid-column:1}
+.pill2{border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.25);padding:10px 16px;font-size:19px;text-align:center}
+.chk2{grid-column:1/3;font-size:21px;padding-left:220px;color:#1d2a1d}
+.reg{grid-column:3/5;justify-self:end;margin-right:40px;width:300px;height:52px;border-radius:6px;background:#1e74d6;color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+
+/* ===== 04 기록 사이트 ===== */
+.browser{position:absolute;inset:0;background:#111;display:flex;flex-direction:column}
+.bbar{height:46px;display:flex;align-items:center;gap:8px;padding:0 18px;background:#2a2a2a;color:#ddd;font-size:17px}
+.bbar i{width:13px;height:13px;border-radius:50%;background:#555}
+.bbar span{margin-left:16px;background:#3a3a3a;border-radius:8px;padding:4px 16px}
+.browser img{width:100%;flex:1;object-fit:cover;object-position:top}
+
+/* ---------- 아래 이어지는 칸(표본) ---------- */
+.after{padding:60px 28px;text-align:center;color:var(--on2);border-top:1px solid var(--onl)}
+.after a{color:var(--lime)}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width:1000px){
+  .stage{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px;align-items:start;align-content:start}
+  .chap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .chap::-webkit-scrollbar{display:none}
+  .narr{justify-content:flex-start}
+  .device{border-radius:16px;padding:6px;max-height:none}
+  .viewport{border-radius:10px}
+  .narr h2{font-size:21px}
+  .tbar{padding:12px 16px;flex-wrap:wrap;gap:10px}
+  .chap{order:3;margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<section class="tour" id="tour">
+  <header class="tbar">
+    <div class="brand">JIN JUNHYEONG <b>·</b> PORTFOLIO</div>
+    <nav class="chap" id="chap">
+      <span data-c="1">01 점수 계산</span>
+      <span data-c="2">02 자동 패보</span>
+      <span data-c="3">03 AI 리뷰</span>
+      <span data-c="4">04 기록 자동화</span>
+    </nav>
+    <a class="skip" href="#after">건너뛰고 자세히 보기 ↓</a>
+  </header>
+
+  <div class="stage">
+    <div class="device" id="device">
+      <div class="viewport" id="viewport">
+        <div class="screen" id="screen">
+
+          <!-- 홈 -->
+          <div class="scr scr-home" data-s="home">
+            <div class="sbar">1:05 &nbsp;11월 14일 토요일<span class="r">◔ ▾ <span class="bat">77</span></span></div>
+            <div class="home-head">
+              <div class="logo"><i></i><i></i><i></i><i></i></div>
+              <h1>마작 점수 계산기</h1>
+              <div class="pill">▦ 설문 참여</div>
+            </div>
+            <div class="home-grid">
+              <div class="gold">
+                <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+                <div><h2>대국 시작</h2><p>이름·룰을 정하면 테이블 화면으로 넘어갑니다.<br>중간부터 기록하려면 시작 화면에서 고르세요.</p></div>
+              </div>
+              <div class="tile"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h3M9.5 6.5v3M13 8h3M8 15l3 3M11 15l-3 3M13 16h3M13 18h3"/></svg>점수 계산</div>
+              <div class="tile"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>지난 대국</div>
+              <div class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>점수표</div>
+              <div class="tile"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>점수 계산 연습</div>
+              <div class="recent">아직 기록한 대국이 없습니다</div>
+              <div class="tile"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>룰 설정</div>
+              <div class="tile"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>카메라 헤드</div>
+            </div>
+            <div class="nbar"><svg viewBox="0 0 24 24"><path d="M7 5v14M12 5v14M17 5v14"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></div>
+          </div>
+
+          <!-- 대국 시작 -->
+          <div class="scr scr-start" data-s="start">
+            <div class="sbar">1:06 &nbsp;11월 14일 토요일<span class="r">◔ ▾ <span class="bat">77</span></span></div>
+            <div class="start-head">
+              <svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>
+              <h1>대국 시작</h1>
+            </div>
+            <div class="start-body">
+              <div>
+              <h3>자리 순서 (동 → 남 → 서 → 북)</h3>
+              <div class="field"><label>동가</label>플레이어 1<i class="kb"></i></div>
+              <div class="field"><label>남가</label>플레이어 2<i class="kb"></i></div>
+              <div class="field"><label>서가</label>플레이어 3<i class="kb"></i></div>
+              <div class="field"><label>북가</label>플레이어 4<i class="kb"></i></div>
+              <h3 style="margin-top:18px">규칙</h3>
+              <div class="chips"><em>반환점</em><span>25000</span><span class="on">✓ 30000</span></div>
+              <div class="chips"><em>우마</em><span>10-5</span><span class="on">✓ 20-10</span><span>30-10</span></div>
+              <div class="chips"><em>길이</em><span class="on">✓ 반장전</span><span>동풍전</span></div>
+              </div>
+              <div>
+              <h3>카메라 쪽 자리</h3>
+              <div class="cam-desc">앉은 그대로 두고, 돌리기 버튼으로 그림을 실제 자리(카메라 사진 방향)에 맞추세요.</div>
+              <div class="mini">
+                <span class="s" style="left:50%;top:-20px;transform:translateX(-50%)">플레이어 1</span>
+                <span class="s" style="left:-62px;top:50%;transform:translateY(-50%)">플레이어 2</span>
+                <span class="s" style="right:-62px;top:50%;transform:translateY(-50%)">플레이어 4</span>
+                <span class="s me" style="left:50%;bottom:-20px;transform:translateX(-50%)">플레이어 3</span>
+              </div>
+              <div class="cam-note">▼ 카메라 사진 아래쪽</div>
+              </div>
+            </div>
+            <div class="go">대국 시작</div>
+            <div class="nbar"><svg viewBox="0 0 24 24"><path d="M7 5v14M12 5v14M17 5v14"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></div>
+          </div>
+
+          <!-- 실제 대국 녹화 -->
+          <div class="scr scr-game" data-s="game">
+            <video id="vid" src="tour/game1.mp4" poster="tour/game1_poster.jpg" muted playsinline preload="auto"></video>
+          </div>
+
+          <!-- ===== 대국 뒤: 설명 화면(서버 쪽 일 · 구조 · 숫자) ===== -->
+          <div class="scr" data-s="chap">
+            <div class="chapbg">
+
+              <!-- 02-1 발상 -->
+              <div class="cp-sec" data-p="pf-idea">
+                <div class="cp-kick">02 · 패보 자동 생성 에이전트 — 발상</div>
+                <h3 class="cp-h">점수 계산을 위해 이미 찍고 있던 영상을,<br>버리지 않고 이으면 대국 기록이 됩니다</h3>
+                <div class="flow3">
+                  <div class="fcol pop"><img src="img/pf_live_crop.jpg" alt=""><em>STEP 1 · 대국 중</em><p>탁자를 계속 찍고, 장면마다 패를 읽어 화면에 그립니다.</p></div>
+                  <div class="farrow pop" style="animation-delay:.3s">→</div>
+                  <div class="fcol pop" style="animation-delay:.45s">
+                    <div class="scenes">
+                      <div class="scn"><span class="lab">장면 1</span><i class="t"></i><i class="t"></i></div>
+                      <div class="scn"><span class="lab">장면 2</span><i class="t"></i><i class="t"></i><i class="t new" style="animation-delay:1.1s"></i></div>
+                      <div class="scn"><span class="lab">장면 3</span><i class="t"></i><i class="t"></i><i class="t"></i><i class="t new" style="animation-delay:1.6s"></i></div>
+                      <div class="logl pop" style="animation-delay:1.3s"><b>3번째</b> 버린 패 ← 장면 2에서 새로 생긴 패</div>
+                      <div class="logl pop" style="animation-delay:1.8s"><b>4번째</b> 버린 패 ← 장면 3에서 새로 생긴 패</div>
+                    </div>
+                    <em>STEP 2 · 이어 붙이기</em><p>버리던 읽기 결과에서 새로 생긴 패만 골라 차례대로 적습니다.</p>
+                  </div>
+                  <div class="farrow pop" style="animation-delay:.75s">→</div>
+                  <div class="fcol pop" style="animation-delay:.9s"><img src="img/pf_replay_crop.jpg" alt=""><em>STEP 3 · 패보</em><p>끝난 판을 처음부터 한 수씩 다시 돌려 봅니다.</p></div>
+                </div>
+                <div class="cp-foot">
+                  <div class="stat pop" style="animation-delay:1.2s"><b>421 / 421장</b><span>처음 보는 아홉 판에서 판 중에 적은 버린 패 · 하나도 빠뜨리지 않음</span></div>
+                </div>
+              </div>
+
+              <!-- 02-2 어려운 것 -->
+              <div class="cp-sec" data-p="pf-hard">
+                <div class="cp-kick">02 · 남은 문제 — 뒷면만 보이는 손패</div>
+                <h3 class="cp-h">손패가 어느 칸에서 빠지고 들어갔는지,<br>여러 방식을 같은 정답으로 견줬습니다</h3>
+                <div class="two2">
+                  <div class="hardimg pop"><img src="img/ag3_frames.jpg" alt=""><span>카메라에는 손패의 뒷면과 손만 보입니다</span></div>
+                  <div class="hbars">
+                    <div class="hb pop" style="animation-delay:.2s"><span>규칙 · 화소 변화로 볼 곳 정하기</span><div class="bar-track"><div class="bar old" style="--w:0%"></div></div><em>0 / 9</em></div>
+                    <div class="hb pop" style="animation-delay:.3s"><span>규칙 · 손 관절 추적만으로</span><div class="bar-track"><div class="bar old" style="--w:56.6%"></div></div><em>30 / 53</em></div>
+                    <div class="hb pop" style="animation-delay:.4s"><span>LLM · 장면을 글로 요약해 주기</span><div class="bar-track"><div class="bar old" style="--w:25%"></div></div><em>0~2 / 8</em></div>
+                    <div class="hb pop" style="animation-delay:.5s"><span>LLM · Gemini Flash에 영상 통째로</span><div class="bar-track"><div class="bar old" style="--w:60%"></div></div><em>6 / 10</em></div>
+                    <div class="hb pop" style="animation-delay:.6s"><span>도구 + Gemini Flash</span><div class="bar-track"><div class="bar old" style="--w:62.5%"></div></div><em>5 / 8</em></div>
+                    <div class="hb pop" style="animation-delay:.7s"><span>도구 + Gemini Pro</span><div class="bar-track"><div class="bar old" style="--w:0%"></div></div><em>0 / 3</em></div>
+                    <div class="hb pop" style="animation-delay:.8s"><span>도구 + Claude Sonnet</span><div class="bar-track"><div class="bar old" style="--w:62.5%"></div></div><em>5 / 8</em></div>
+                    <div class="hb best pop" style="animation-delay:.9s"><span>도구 + Claude Opus · 선택</span><div class="bar-track"><div class="bar new" style="--w:100%"></div></div><em>8 / 8</em></div>
+                    <div class="bar-cap">맞힌 차례 / 잰 차례 · 방식마다 잰 차례 수가 다릅니다.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 02-3 에이전트 -->
+              <div class="cp-sec" data-p="pf-agent">
+                <div class="cp-kick">02 · LLM 에이전트가 손패를 읽는 모습</div>
+                <h3 class="cp-h">어느 장면을 열고 어디를 키울지, 에이전트가 스스로 정합니다</h3>
+                <div class="agents">
+                  <div class="ag pop"><i>1</i><img src="img/ag3_frames.jpg" alt=""><strong>장면 골라 열기</strong><span>손이 손패 줄에 닿는 구간을 나란히</span></div>
+                  <div class="ag pop" style="animation-delay:.5s"><i>2</i><img src="img/ag3_zoom.jpg" alt=""><strong>잘라서 키우기</strong><span>패를 빼고 넣는 자리를 확대</span></div>
+                  <div class="ag pop" style="animation-delay:1s"><i>3</i><img src="img/ag3_strip.jpg" alt="" style="object-position:top"><strong>같은 자리 쌓아 비교</strong><span>어느 칸이 비었다가 채워졌나</span></div>
+                  <div class="ag ans pop" style="animation-delay:1.5s"><i>✓</i>
+                    <div class="quote">“5번 칸 패를 내고,<br>뽑은 패는 9번 칸에”</div>
+                    <strong>답</strong><span>끝 손패에서 거꾸로 되짚어 매 순 손패가 됩니다</span>
+                  </div>
+                </div>
+                <div class="cp-foot">
+                  <div class="stat pop" style="animation-delay:1.8s"><b>32 / 32차례</b><span>원본 영상만 주고 처음 보는 두 판을 읽힌 결과</span></div>
+                  <div class="note">11/14 대국 세 번째 게임의 한 판에서 에이전트가 도구로 만든 그림 그대로입니다.</div>
+                </div>
+              </div>
+
+              <!-- 02-4 구조 -->
+              <div class="cp-sec" data-p="pf-arch">
+                <div class="cp-kick">02 · 구조 — 대국 뒤에만 켜는 별도 서버</div>
+                <h3 class="cp-h">흐름은 코드가 굴리고, LLM은 판단만 맡습니다</h3>
+                <div class="arch">
+                  <div class="lg pop">
+                    <div class="lg-h"><b>LangGraph 코드</b><span>녹화 폴더 하나 · 명령 하나</span></div>
+                    <div class="lanes">
+                      <div class="lane"><span>판 1</span><em>판 지휘 LLM</em><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="lane"><span>판 2</span><em>판 지휘 LLM</em><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="lane"><span>판 3</span><em>판 지휘 LLM</em><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="lane"><span>판 4</span><em>판 지휘 LLM</em><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="lane"><span>판 5</span><em>판 지휘 LLM</em><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="lane"><span>판 6</span><em>판 지휘 LLM</em><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="lane"><span>판 7</span><em>판 지휘 LLM</em><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="lane"><span>판 8</span><em>판 지휘 LLM</em><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="lane"><span>판 9</span><em>판 지휘 LLM</em><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="lg-f">● 차례마다 차례 읽기 LLM 호출 하나 · 아홉 판을 나란히 · 패보에 쓰는 일은 코드 한 곳에서만</div>
+                  </div>
+                  <div class="arch-side">
+                    <div class="who pop" style="animation-delay:.3s"><b>코드가 정하는 것</b><span>단계 순서 · 아홉 판 나란히 · 동시 호출 수와 비용 한도 · 멈춘 곳에서 이어 가기 · 검사와 패보 반영</span></div>
+                    <div class="who llm pop" style="animation-delay:.5s"><b>LLM이 정하는 것</b><span>한 차례 영상에서 어느 장면을 열고 어디를 키울지 · 한 판에서 어느 차례를 다시 읽힐지</span></div>
+                    <div class="cuts pop" style="animation-delay:.8s">
+                      <div class="cuts-h">돌려 보며 덜어 낸 넷</div>
+                      <span><s>관리자 LLM</s> → 코드가 판 아홉을 나란히</span>
+                      <span><s>확인 질문 14개</s> → 0개 · 자동 확정</span>
+                      <span><s>미리 검출 49분</s> → 약 2분</span>
+                      <span><s>같은 입력 다시 호출</s> → 저장한 파일</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 02-5 마지막 시험 -->
+              <div class="cp-sec" data-p="pf-final">
+                <div class="cp-kick">02 · 마지막 시험(11/27)</div>
+                <h3 class="cp-h">11/14 매장 두 번째 게임 아홉 판을,<br>처음부터 끝까지 사람 손 없이 패보로 만들었습니다</h3>
+                <div class="finals">
+                  <div class="fin pop"><b><span data-count="30">0</span><small>분</small></b><span>대국 종료 후 걸린 시간</span></div>
+                  <div class="fin pop" style="animation-delay:.2s"><b><span data-count="0">0</span><small>회</small></b><span>사람이 손댄 횟수 · 자동 확정</span></div>
+                  <div class="fin pop" style="animation-delay:.4s"><b><span data-count="67">0</span><small> / 69</small></b><span>손패 칸 읽기 · 정답과 같은 차례</span></div>
+                  <div class="fin pop" style="animation-delay:.6s"><b><span data-count="9">0</span><small> / 9판</small></b><span>버린 패 · 결과 · 판 정보가 예시 패보와 같은 판</span></div>
+                </div>
+                <div class="cp-foot">
+                  <div class="note">매장의 녹화 폴더 하나에 명령 하나를 실행하면 끝까지 갑니다. 이 시험을 끝으로 프로젝트를 마쳤습니다.</div>
+                  <div class="cta" data-next>만든 패보 열어 보기 ▶</div>
+                </div>
+              </div>
+
+              <!-- 03-4 리뷰 구조 -->
+              <div class="cp-sec" data-p="rv-struct">
+                <div class="cp-kick">03 · 패보 AI 리뷰 — 구조</div>
+                <h3 class="cp-h">숫자는 코드가 내고, 글은 LLM이 쓰고,<br>쓴 글은 코드가 다시 검사합니다</h3>
+                <div class="rflow">
+                  <div class="rf pop"><i>1</i><b>앱의 코드가 계산</b>
+                    <div class="mt"><div><span>6만</span><span>1샹텐 · 8장</span></div><div><span>9통</span><span>1샹텐 · 8장</span></div><div class="bad"><span>1통</span><span>2샹텐 · 45장</span></div></div>
+                    <span>완성까지 남은 단계 · 쓸모 있는 패 수 · 안전한 패</span></div>
+                  <div class="farrow pop" style="animation-delay:.25s">→</div>
+                  <div class="rf pop" style="animation-delay:.4s"><i>2</i><b>사실표로 정리</b>
+                    <pre class="code">{ 버림: "1통", 샹텐: 2,
+  최선: ["6만", "9통"],
+  최선 샹텐: 1 }</pre>
+                    <span>차례마다 손패 · 버린 패 · 후보별 숫자 · 이름이나 사진은 보내지 않음</span></div>
+                  <div class="farrow pop" style="animation-delay:.65s">→</div>
+                  <div class="rf llm pop" style="animation-delay:.8s"><i>3</i><b>LLM이 글로 풂</b>
+                    <div class="skel"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i></div>
+                    <span>사실표를 2~3문장 해설과 총평으로</span></div>
+                  <div class="farrow pop" style="animation-delay:1.05s">→</div>
+                  <div class="rf pop" style="animation-delay:1.2s"><i>4</i><b>코드가 글을 대조</b>
+                    <div class="chk"><span>패 이름이 사실표에 있나 <em>✓</em></span><span>숫자가 사실표와 같나 <em>✓</em></span><span class="no">없으면 다시 쓰게 → 또 틀리면 코드 문장으로</span></div>
+                    <span>LLM의 말실수가 화면에 나가지 않게</span></div>
+                </div>
+                <div class="grades pop" style="animation-delay:1.5s">
+                  <span>버린 패마다 붙는 등급</span>
+                  <em class="g1">★ 최선</em><em class="g2">✓ 좋음</em><em class="g3">?! 부정확</em><em class="g4">? 실수</em><em class="g5">?? 큰 실수</em>
+                  <span class="gx">수비하는 차례와 고를 수 없는 차례는 등급을 매기지 않습니다</span>
+                </div>
+              </div>
+
+              <!-- 03-5 리뷰 검증 -->
+              <div class="cp-sec" data-p="rv-verify">
+                <div class="cp-kick">03 · 패보 AI 리뷰 — 검증</div>
+                <h3 class="cp-h">평가가 맞는지는 따로 짠 계산과 공개 도구 원본에 대어 확인했습니다</h3>
+                <div class="ver">
+                  <div class="vcard pop">
+                    <b class="vt">계산이 맞는가</b>
+                    <div class="vs"><span>앱의 계산</span><em>⇄</em><span>다른 언어로 처음부터 따로 짠 계산</span></div>
+                    <div class="vbig">불일치 <b>0</b></div>
+                    <div class="vrow"><span>손패 9,000개</span><span>실제 10판 125건</span><span>합성 300판 4,458건</span></div>
+                  </div>
+                  <div class="vcard pop" style="animation-delay:.3s">
+                    <b class="vt">옮겨 넣어도 같은가</b>
+                    <div class="vs"><span>mahjong-helper 원본 (MIT)</span><em>⇄</em><span>앱으로 옮긴 계산</span></div>
+                    <div class="donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="d-bg"/><circle cx="60" cy="60" r="50" class="d-fg" style="--p:98.75"/></svg><div><b>1,108</b><span>/ 1,122개 손 일치</span></div></div>
+                    <div class="vrow"><span>나머지 14개는 원본의 버그와 동점 처리 차이 · 옮긴 쪽 버그 0건</span></div>
+                  </div>
+                  <div class="vcard pop" style="animation-delay:.6s">
+                    <b class="vt">"쏘일 위험 몇 %"는 맞는가</b>
+                    <div class="vbars">
+                      <div><div class="vb old" style="--h:100%"></div><b>3.16%</b><span>보정 전 예측</span></div>
+                      <div><div class="vb new" style="--h:71.2%"></div><b class="lime">2.25%</b><span>보정 후 예측</span></div>
+                      <div><div class="vb real" style="--h:71.8%"></div><b>2.27%</b><span>실제로 쏘인 비율</span></div>
+                    </div>
+                    <div class="vrow"><span>처음 보는 599판 · 보정표는 온라인 상위권 200판으로</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 04-2 실수 막기 -->
+              <div class="cp-sec" data-p="guards">
+                <div class="cp-kick">04 · 기록 등록 자동화 — 실수 막기</div>
+                <h3 class="cp-h">손으로 넣을 때 생기던 실수를 앱이 먼저 막습니다</h3>
+                <div class="sum pop">
+                  <span>38,200</span><em>+</em><span>27,100</span><em>+</em><span>21,900</span><em>+</em><span>12,800</span><em>+</em><span>공탁 0</span><em>=</em><b>100,000 ✓</b>
+                </div>
+                <div class="guards">
+                  <div class="gd pop" style="animation-delay:.2s"><b>이름은 명단에서만</b><span>손으로 치면 오타 하나로 다른 사람이 됩니다.</span></div>
+                  <div class="gd pop" style="animation-delay:.3s"><b>점수 합계 검산</b><span>네 사람 점수 + 공탁금이 100,000이 아니면 올리지 않습니다.</span></div>
+                  <div class="gd pop" style="animation-delay:.4s"><b>별 자동 계산</b><span>큰 점수로 이긴 횟수를 이긴 기록에서 되살려 셉니다.</span></div>
+                  <div class="gd pop" style="animation-delay:.5s"><b>명단에 없는 이름</b><span>그 칸을 비워 두고 빨간 글씨로 알립니다.</span></div>
+                  <div class="gd pop" style="animation-delay:.6s"><b>이미 올린 대국</b><span>버튼이 "올림"으로 바뀌고, 다시 누르면 중복이라고 경고합니다.</span></div>
+                  <div class="gd pop" style="animation-delay:.7s"><b>사이트의 확인 창</b><span>앱 안 브라우저에서 안 보여 조용히 실패하던 것을 앱의 창으로 보여 줍니다.</span></div>
+                </div>
+              </div>
+
+              <!-- 맺음 -->
+              <div class="cp-sec" data-p="end">
+                <div class="cp-kick">CLOSING · 1인 프로젝트 · 2026.10.22 ~ 11.27</div>
+                <h3 class="cp-h huge">가장 많이 한 일은 모델을 만드는 것이 아니라,<br><span class="lime">예상을 재서 확인하고, 틀리면 고치는 것</span>이었습니다.</h3>
+                <div class="ends">
+                  <div class="en pop"><b>10초 안에 점수</b><span>최신 LLM이면 될 줄 알았던 일은, 직접 학습한 작은 모델로 바뀌었습니다.</span></div>
+                  <div class="en pop" style="animation-delay:.2s"><b>추론이 필요한 손패 복원</b><span>여기서는 LLM 에이전트가 다른 어떤 방법보다 나았습니다.</span></div>
+                  <div class="en pop" style="animation-delay:.4s"><b>사람 손 없이 패보까지</b><span>녹화 폴더 하나로 한 게임을 패보로 만드는 것을 확인하고 마쳤습니다.</span></div>
+                </div>
+                <div class="cp-foot">
+                  <div class="cta ghost" data-restart>↺ 처음부터 다시</div>
+                  <a class="cta" href="#after" data-scroll>자세히 보기 ↓</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ===== 03 패보 재생(앱 화면, HTML로 다시 그림 · 판 그림은 실제 화면) ===== -->
+          <div class="scr light" data-s="replay">
+            <div class="sbar dark">2:41 &nbsp;11월 25일 화요일<span class="r">◔ ▾ <span class="bat">64</span></span></div>
+            <div class="lhead"><span class="back">←</span><h1>2026-11-14 2반장 동2국</h1><span class="lk">요약</span><span class="lk" id="rv-go">복기</span></div>
+            <div class="replay">
+              <img class="board" src="tour/rv_board.jpg" alt="패보 재생 판">
+              <div class="rp-side">
+                <div class="rp-sub">동2국 · 14순 · 내 자리 남 플레이어 3</div>
+                <div class="rp-ev">론 (적5통) — 남 플레이어 3 ← 북 플레이어 1</div>
+                <div class="rp-slider"><i class="fill"></i><i class="knob"></i></div>
+                <div class="rp-ctrl"><span>|‹</span><span>«</span><span>‹</span><b>▶</b><span>›</span><span>»</span><span>›|</span></div>
+                <div class="rp-row"><span class="cnt"><em class="rp-n">0</em> / 73</span><span class="chip">느리게</span><span class="chip on">✓ 보통</span><span class="chip">빠르게</span></div>
+                <div class="rp-btn">🏆 점수 결과 보기 · 7700점</div>
+                <div class="rp-list">
+                  <div><span>0</span>시작</div>
+                  <div><span>1</span>동 플레이어 2 · 서 버림</div>
+                  <div class="me"><span>2</span>남 플레이어 3 · 3만 뽑음</div>
+                  <div class="me"><span>3</span>남 플레이어 3 · 북 버림 (손에서)</div>
+                  <div><span>4</span>서 플레이어 4 · ⋯</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 03 복기 요약 ===== -->
+          <div class="scr light" data-s="summary">
+            <div class="sbar dark">2:43 &nbsp;11월 23일 일요일<span class="r">◔ ▾ <span class="bat">71</span></span></div>
+            <div class="lhead"><span class="back">←</span><h1>복기</h1></div>
+            <div class="summ">
+              <div class="sm-sub">2026-11-14 2반장 남4국 · 론</div>
+              <div class="sm-top"><h2>패효율</h2><div class="sm-score">93</div></div>
+              <p class="sm-p">버림 10번 가운데 7번을 평가했습니다.</p>
+              <div class="sm-list">
+                <div class="pop"><span><i class="gi g1">★</i>최선</span><b>5</b></div>
+                <div class="pop dim2" style="animation-delay:.1s"><span><i class="gi g2">✓</i>좋음</span><b>0</b></div>
+                <div class="pop" style="animation-delay:.2s"><span><i class="gi g3">?!</i>부정확</span><b>1</b></div>
+                <div class="pop" style="animation-delay:.3s"><span><i class="gi g4">?</i>실수</span><b>1</b></div>
+                <div class="pop dim2" style="animation-delay:.4s"><span><i class="gi g5">??</i>큰 실수</span><b>0</b></div>
+              </div>
+              <div class="sm-skip">평가 안 함 &nbsp; 리치 중 2 · 수비 0 · 화료 형태 0 · 손패 모름 1</div>
+              <h3>배울 장면</h3>
+              <div class="sm-learn pop" style="animation-delay:.6s"><span><i class="gi g4">?</i>6순 4만 버림</span><em>유효패 −5장 ›</em></div>
+              <div class="sm-learn pop" style="animation-delay:.75s"><span><i class="gi g3">?!</i>7순 1삭 버림</span><em>유효패 −2장 ›</em></div>
+              <div class="sm-go">복기 시작</div>
+              <div class="sm-link">처음부터 보기</div>
+            </div>
+          </div>
+
+          <!-- ===== 03 복기 평가(가로) ===== -->
+          <div class="scr" data-s="review">
+            <div class="review">
+              <img class="rvboard" src="tour/rv_land_board.jpg" alt="복기 판">
+              <div class="rv-side">
+                <div class="rv-card pop">
+                  <div class="rv-h"><i class="gi g5">??</i><b>1통 버림 · 큰 실수</b><span class="rv-tag">샹텐 후퇴</span></div>
+                  <div>내 버림 1통 · 2샹텐</div>
+                  <div>최선 6만(또는 9통) · 1샹텐</div>
+                  <div class="rv-say">샹텐이 1 늘었습니다. 6만(또는 9통)을 버리면 그대로였습니다.</div>
+                </div>
+                <div class="rv-cands">
+                  <h4>후보</h4>
+                  <div class="pop" style="animation-delay:.4s"><img src="tour/rv_t0.jpg" alt="6만">1샹텐 · 유효패 8장 <em class="best">최선</em></div>
+                  <div class="pop" style="animation-delay:.55s"><img src="tour/rv_t1.jpg" alt="9통">1샹텐 · 유효패 8장 <em class="best">최선</em></div>
+                  <div class="pop" style="animation-delay:.7s"><img src="tour/rv_t2.jpg" alt="8삭">2샹텐 · 유효패 51장</div>
+                  <div class="pop real" style="animation-delay:.85s"><img src="tour/rv_t3.jpg" alt="1통">2샹텐 · 유효패 45장 <em class="act">실제</em></div>
+                </div>
+                <div class="rv-nav"><span>‹</span><span class="m">뽑기 6삭</span><span class="cur">3·1통 <i class="gi g5">??</i></span><span class="m">동 9삭</span><span>›</span></div>
+                <div class="rv-btns"><span>최선 보기</span><span>후보</span><span>참고값</span><b>다음</b></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 04 앱 안 브라우저 — 기록 사이트 입력 칸 ===== -->
+          <div class="scr light" data-s="mavely">
+            <div class="sbar dark">9:12 &nbsp;11월 25일 화요일<span class="r">◔ ▾ <span class="bat">88</span></span></div>
+            <div class="mv-head"><span class="back">←</span><h1>마블리에 올리기</h1><span class="mvr">⟳</span></div>
+            <div class="mv-sum" id="mv-sum"><b>東 진준형 38200 &nbsp; 南 박듬직 27100 &nbsp; 西 윤기준 21900 &nbsp; 北 주순학 12800 &nbsp; 공탁 0</b><span>값을 확인하고 아래 '등록' 을 직접 누르세요.</span></div>
+            <div class="mv-form">
+              <div class="mv-row"><span class="w">東</span><div class="mf name"><label>이름</label><em data-v="진준형"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="38200"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row"><span class="w">南</span><div class="mf name"><label>이름</label><em data-v="박듬직"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="27100"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row"><span class="w">西</span><div class="mf name"><label>이름</label><em data-v="윤기준"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="21900"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row"><span class="w">北</span><div class="mf name"><label>이름</label><em data-v="주순학"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="12800"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row last"><div class="mf dep"><label>공탁금</label><em data-v="0"></em></div><span class="pill2">후원 🎁</span><span class="pill2">역만 🏆</span></div>
+              <div class="mv-row last"><span class="chk2">☑ 반환 전 점수</span><span class="reg">등록</span></div>
+            </div>
+          </div>
+
+          <!-- ===== 04 대국 기록 사이트 ===== -->
+          <div class="scr" data-s="site">
+            <div class="browser">
+              <div class="bbar"><i></i><i></i><i></i><span>대국 기록 · 순위표</span></div>
+              <img src="img/web_rank.jpg" alt="대국 기록 사이트 순위표">
+            </div>
+          </div>
+
+          <svg class="dim" id="dim" viewBox="0 0 1280 800" aria-hidden="true">
+            <defs><mask id="holes-m"><rect width="1280" height="800" fill="#fff"/><g id="holes"></g></mask></defs>
+            <rect width="1280" height="800" fill="rgba(0,0,0,.58)" mask="url(#holes-m)"/>
+          </svg>
+          <div id="rings"></div>
+          <div class="hit" id="hit"></div>
+          <div class="hint off" id="hint"></div>
+          <div class="ff" id="ff">▶▶ 빨리 감기</div>
+
+          <!-- 판독 설명 판(영상 위에 띄움) -->
+          <div class="xp" id="xp">
+            <div class="xp-steps">
+              <span data-p="det"><i>1</i>어디에 패가 있나</span><b>→</b>
+              <span data-p="cls"><i>2</i>무슨 패인가</span><b>→</b>
+              <span data-p="role"><i>3</i>누구의 어떤 패인가</span><b>→</b>
+              <span data-p="code"><i>✓</i>점수는 코드가 계산</span>
+            </div>
+
+            <div class="xp-sec" data-p="pipe">
+              <div class="pipe">
+                <div class="pc"><img src="tour/th_det.jpg" alt=""><em>AI ① 검출 모델</em><strong>패 위치를 상자로</strong></div>
+                <div class="pa">→</div>
+                <div class="pc"><img src="tour/th_cls.jpg" alt="" class="tile"><em>AI ② 분류 모델</em><strong>37종 중 무슨 패</strong></div>
+                <div class="pa">→</div>
+                <div class="pc"><img src="tour/th_role.jpg" alt=""><em>AI ③ 역할 모델</em><strong>손패 · 울기 · 도라 · 강</strong></div>
+                <div class="pa">→</div>
+                <div class="pc code"><div class="score">3,900<small>점</small></div><em>코드</em><strong>판수 · 부수 · 점수</strong></div>
+              </div>
+              <div class="bars">
+                <div class="bar-row"><span class="bl">처음 · LLM 하나에 통째로</span><div class="bar-track"><div class="bar old" style="--w:100%"></div></div><span class="bv">60~70초</span></div>
+                <div class="bar-row"><span class="bl">지금 · 모델 셋 + 코드 (태블릿)</span><div class="bar-track"><div class="bar new" style="--w:12.6%"></div></div><span class="bv lime">8.2초</span></div>
+                <div class="bar-cap">한 장면을 읽는 시간 · 지금 값은 11/14 매장 대국 중앙값</div>
+              </div>
+            </div>
+
+            <div class="xp-sec" data-p="det">
+              <div class="two">
+                <div class="scan"><div class="zin"><img src="img/det_label_final.jpg" alt="검출 라벨 예시"><i class="line"></i></div></div>
+                <div class="side">
+                  <div class="cap">앞면이 보이는 패를 모두 상자로 감쌉니다. 상자가 없는 패는 "패 아님"으로 배우기 때문입니다.</div>
+                  <div class="big"><b>0.9<small>초</small></b><span>패 위치 찾기(중앙)</span></div>
+                  <div class="mini-bars">
+                    <div><span>LLM</span><div class="bar-track"><div class="bar old" style="--w:100%"></div></div><em>18~27초</em></div>
+                    <div><span>검출 모델</span><div class="bar-track"><div class="bar new" style="--w:4%"></div></div><em class="lime">0.9초</em></div>
+                  </div>
+                  <div class="big"><b>37<small> / 37장면</small></b><span>라벨을 고친 뒤 LLM 없이 맞은 장면</span></div>
+                  <div class="tagrow"><span>YOLO 소형</span><span>매장 사진 35장</span><span>패 상자 약 4,000개</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="xp-sec" data-p="cls">
+              <div class="clsbox">
+                <div class="cls-labels"><span>실제 조각</span><span>합성 조각</span></div>
+                <img src="img/cls_samples.jpg" alt="패 조각 예시">
+              </div>
+              <div class="row3">
+                <div class="big"><b>1,328<small> / 1,329</small></b><span>학습에 안 쓴 패 조각에서 맞은 수</span></div>
+                <div class="big"><b>17.3 → 0.92<small>초</small></b><span>한 장면 종류 읽기(중앙) · LLM → 분류 모델</span></div>
+                <div class="tagrow v"><span>MobileNetV3 Small</span><span>실제 조각 1,550장</span><span>합성 조각 약 2만 3천 장</span></div>
+              </div>
+            </div>
+
+            <div class="xp-sec" data-p="role">
+              <div class="two">
+                <div class="roleimg"><div class="zin z2"><img src="img/model_roles.jpg" alt="역할 정답 예시"></div></div>
+                <div class="side">
+                  <div class="legend">
+                    <span><i style="background:#2f4cf0"></i>이긴 사람의 손패</span>
+                    <span><i style="background:#18d6e8"></i>가져온 묶음(울기)</span>
+                    <span><i style="background:#e8202a"></i>보너스 표시패(도라)</span>
+                    <span><i style="background:#f08a00"></i>버린 패(강)</span>
+                  </div>
+                  <div class="cap">같은 패라도 놓인 자리에 따라 역할이 갈립니다. 모델은 그림 없이 상자의 위치 · 크기 · 기울기 · 종류만 봅니다.</div>
+                  <div class="mini-bars wide">
+                    <div><span>손으로 짠 규칙</span><div class="bar-track"><div class="bar old" style="--w:91.4%"></div></div><em>91.4%</em></div>
+                    <div><span>역할 모델</span><div class="bar-track"><div class="bar new" style="--w:99.6%"></div></div><em class="lime">99.6%</em></div>
+                  </div>
+                  <div class="bar-cap">시험 사진 15장에서 역할을 맞힌 비율</div>
+                  <div class="tagrow"><span>작은 Transformer · 약 10만 파라미터</span><span>합성 배치 8,000장</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="narr">
+      <div class="inner" id="inner">
+        <div class="tag" id="tag"></div>
+        <h2 id="title"></h2>
+        <p id="body" style="margin-top:12px"></p>
+        <div class="facts" id="facts" style="margin-top:14px"></div>
+      </div>
+      <div class="ctrl">
+        <button class="btn ghost" id="prev">← 이전</button>
+        <button class="btn" id="next">다음 →</button>
+        <span class="dots" id="dots"></span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="after" id="after">
+  <p>표본입니다. 실제로는 이 아래에 지금 웹 포트폴리오의 내용(CASE 01 ~ 04 · 진행 일정 · 일하는 방식 · 설치 설계)이 이어집니다.</p>
+  <p><a href="portfolio_web.html">지금 웹 포트폴리오 열기 →</a></p>
+</section>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const screen = $('screen'), viewport = $('viewport'), vid = $('vid');
+  const hint = $('hint'), hit = $('hit'), ff = $('ff'), dim = $('dim'), holes = $('holes'), rings = $('rings');
+
+  // 화면 크기에 맞춰 1280×800 앱 화면을 줄임
+  const fit = () => { screen.style.transform = `scale(${viewport.clientWidth / 1280})`; };
+  new ResizeObserver(fit).observe(viewport); fit();
+
+  // 영상 시각은 잘라 낸 영상 기준(원본 녹화 1분 4초 = 0초)
+  // hl: 밝혀 보여 줄 곳들 · hit: 눌러 볼 곳(눌러도, '다음'을 눌러도 넘어감) · 좌표는 1280×800 기준 [x, y, w, h]
+  const STEPS = [
+    { c:1, s:'home', tag:'오프라인 마작을 위한 AI · 1인 프로젝트',
+      title:'탁자 위 카메라 한 대로, 점수 계산부터 복기까지',
+      body:'오프라인 마작에서는 점수 계산도, 대국 기록도, 끝난 뒤의 복기도 모두 사람이 손으로 합니다. 이 앱이 그 일을 대신합니다. 지금 보시는 것은 매장 태블릿에서 도는 실제 앱의 첫 화면입니다.',
+      facts:[['37일','혼자 만들고 마쳤습니다 (10/22 ~ 11/27)'],['4회','마작 카페에 가서 손님이 낀 실제 대국으로 쟀습니다']],
+      hit:[30,106,660,382], hint:'대국 시작을 눌러 보세요', hpos:'below', next:'체험 시작' },
+
+    { c:1, s:'start', tag:'01 · 오프라인 마작 점수 자동 계산기',
+      title:'대국을 시작할 때 정하는 것은 자리뿐입니다',
+      body:'네 사람의 자리 순서와, 카메라 사진에서 누가 어느 쪽에 앉았는지만 정합니다. 휴대폰은 탁자 위 약 80cm 스탠드에 거치해 두고, 그 영상이 태블릿으로 들어옵니다.',
+      hit:[280,674,720,56], hint:'대국 시작을 눌러 보세요', hpos:'above' },
+
+    { c:1, s:'game', at:2.6, tag:'01 · 대국 중 — 펠트 격자',
+      title:'먼저 탁자 천을 찾아 구역을 나눕니다',
+      body:'11/14 매장 대국의 실제 녹화입니다. 사람이 선을 긋던 탁자 구역을, 탁자 천의 색과 가운데 기기 · 쌓인 패의 위치로 앱이 자동으로 잡습니다. 이 구역마다 따로 읽습니다.',
+      facts:[['2.3초','구역을 맞추는 시간'],['약 18초','카메라가 밀려도 다시 맞춰지는 시간']],
+      hl:[[186,128,610,600]], next:'대국 진행 ▶' },
+
+    { c:1, s:'game', play:[290, 12], tag:'01 · 대국 중 — 버린 패 추적',
+      title:'버린 패를 장면마다 읽어 상자로 그립니다',
+      body:'판이 진행되는 동안 각자 버린 패 줄을 계속 읽어, 새로 생긴 패를 차례대로 적습니다. 이 기록이 나중에 자동 패보의 바탕이 됩니다.',
+      facts:[['421 / 421장','처음 보는 아홉 판에서 빠뜨리지 않은 버린 패']],
+      hl:[[360,300,320,320]] },
+
+    { c:1, s:'game', tag:'01 · 대국 중 — 도라 표시패',
+      title:'보너스 표시패는 판 내내 여러 번 보고 확정합니다',
+      body:'패산 위 표시패는 판 내내 그대로라, 15초마다 고해상 장면으로 읽고 여러 번 본 답으로 확정합니다. 마지막 사진 한 장에서는 손에 가려 놓치기 쉬운 정보입니다.',
+      facts:[['10 / 10판','11/07 매장에서 값이 잡힌 판']],
+      hl:[[462,250,48,50]] },
+
+    { c:1, s:'game', play:[376, 12], tag:'01 · 대국 중 — 울기 읽기',
+      title:'남의 패를 가져온 묶음은 그때그때 읽어 둡니다',
+      body:'모서리 칸이 바뀌면 그 자리의 가져온 묶음(울기)을 판 중에 미리 읽어 둡니다. 그래서 이긴 순간에는 손패만 읽으면 됩니다.',
+      facts:[['0 → 12 / 12회','쌓아 둔 묶음에서 장수를 맞힌 수']],
+      hl:[[172,126,82,48],[208,656,40,86]] },
+
+    { c:1, s:'game', play:[543.6, 12], tag:'01 · 화료',
+      title:'북 자리 손님이 이겨 손패를 눕혔습니다',
+      body:'노란 상자가 공개된 손패입니다. 예전에는 여기서 이긴 사람이 자기 점수를 직접 계산해 말해야 했습니다. 이제는 버튼 하나면 됩니다.',
+      hl:[[688,318,56,224]], hit:[976,102,288,60], hint:'화료 촬영을 눌러 보세요', hpos:'below', next:'화료 촬영' },
+
+    { c:1, s:'game', seek:551.5, play:[557, 1], panel:'pipe', tag:'01 · 판독 중 — 전체 흐름',
+      title:'사진 한 장을 세 질문으로 나눠, 직접 학습한 모델 셋이 읽습니다',
+      body:'처음에는 최신 LLM에 사진을 통째로 맡겼지만 느리고 답이 매번 달랐습니다. 일을 세 단계로 쪼개 단계마다 작은 모델을 직접 학습했고, 점수 계산은 코드로 옮겼습니다. 서버 없이 태블릿 안에서 돕니다.',
+      next:'① 검출 보기' },
+
+    { c:1, s:'game', panel:'det', tag:'01 · 판독 ① 검출 모델',
+      title:'어디에 패가 있나 — 앞면이 보이는 패를 모두 찾습니다',
+      body:'공개 사전학습 가중치에서 출발했습니다. 공개 모델로 라벨 초안을 만들고, 첫 모델이 찾은 상자를 눈으로 고쳐 다시 학습했습니다.',
+      next:'② 분류 보기' },
+
+    { c:1, s:'game', panel:'cls', tag:'01 · 판독 ② 분류 모델',
+      title:'무슨 패인가 — 잘라 낸 한 장을 37종 중 하나로 고릅니다',
+      body:'실제 패 조각이 적어서, 색 · 밝기 · 흐림 · 크기를 일부러 흔든 합성 조각(아래 네 줄)으로 먼저 가르치고 실제 조각(위 네 줄)으로 마무리했습니다. 절반은 뒤집어 거꾸로 놓인 패도 배우게 했습니다.',
+      next:'③ 역할 보기' },
+
+    { c:1, s:'game', panel:'role', tag:'01 · 판독 ③ 역할 모델',
+      title:'누구의 어떤 패인가 — 놓인 자리로 역할을 나눕니다',
+      body:'실제 사진이 30장뿐이라, 마작 규칙에 맞는 합성 배치 8,000장으로 먼저 가르치고 실제 매장 사진으로 다듬었습니다. 마지막으로 점수는 AI가 아니라 코드가 셉니다.',
+      facts:[['30만 건 · 차이 0','무작위로 만든 이긴 손으로 점수 코드를 공개 라이브러리와 비교']],
+      next:'결과 보기 ▶' },
+
+    { c:1, s:'game', play:[565.6, 2], tag:'01 · 결과',
+      title:'읽은 손패와 점수 근거를 보여 줍니다',
+      body:'리치 · 핑후 · 도라 3판 30부, 3,900점입니다. 확인할 것이 있으면 맨 위에 알려 줍니다. 이번에는 사진에는 리치가 보이는데 기록에 없어서, 반영할 때 리치봉을 자동으로 넣겠다고 알렸습니다.',
+      facts:[['14 / 14장면','11/14 매장 대국에서 점수까지 맞힌 수']],
+      hl:[[218,36,890,62]], hit:[1022,680,218,52], hint:'대국에 반영을 눌러 보세요', hpos:'above', next:'대국에 반영' },
+
+    { c:1, s:'game', play:[570.4, 2], tag:'01 · 대국에 반영',
+      title:'이긴 사람 · 쏜 사람 · 리치봉까지 채워져 있습니다',
+      body:'사람은 확인하고 기록만 누릅니다. 사진에서 읽은 리치봉 두 개도 공탁으로 자동으로 들어갔습니다.',
+      hl:[[262,140,758,516]], hit:[276,596,72,40], hint:'기록을 눌러 보세요', hpos:'right', next:'기록' },
+
+    { c:1, s:'game', play:[574.5, 2], tag:'01 · 다음 판',
+      title:'점수가 옮겨지고 바로 다음 판으로 넘어갑니다',
+      body:'오른쪽 기록에 동1국 결과와 리치가 남았고, 화면은 동2국이 됐습니다. 판마다 이 흐름을 되풀이하고, 게임이 끝나면 대국 종료를 누릅니다.',
+      hl:[[970,450,300,104]], hit:[1085,44,90,30], hint:'대국 종료를 눌러 보세요', hpos:'below', next:'대국 종료' },
+
+    { c:2, s:'chap', sec:'pf-idea', tag:'02 · 패보 자동 생성 에이전트',
+      title:'오프라인 대국은 끝나면 기록이 남지 않습니다',
+      body:'온라인 마작에는 한 판을 다시 돌려 볼 기록(패보)이 남지만, 오프라인 대국은 아무것도 남지 않습니다. 그래서 점수 계산을 위해 찍던 영상을 기록으로 바꿨습니다. 버린 패는 앱이 판 중에 적습니다.' },
+
+    { c:2, s:'chap', sec:'pf-hard', tag:'02 · 남은 문제',
+      title:'남은 것은 뒷면만 보이는 손패입니다',
+      body:'플레이를 평가하려면 그 사람의 손패가 매 순 어땠는지 알아야 합니다. 이겨서 펼친 끝 손패에서 거꾸로 되짚으려면, 차례마다 어느 칸의 패를 내고 뽑은 패를 어디에 꽂았는지 영상에서 읽어야 합니다. 정답부터 직접 만들고 방식들을 견줬습니다.' },
+
+    { c:2, s:'chap', sec:'pf-agent', tag:'02 · LLM 에이전트',
+      title:'도구를 주고, 어디를 볼지는 에이전트가 정합니다',
+      body:'볼 곳을 규칙으로 정하면 처음 보는 판에서 무너졌습니다. 그래서 장면 열기 · 자르기 · 쌓아 비교하기 같은 도구를 주고, 어느 장면을 어떻게 볼지는 에이전트가 판단하게 했습니다.' },
+
+    { c:2, s:'chap', sec:'pf-arch', tag:'02 · 구조',
+      title:'전체를 LLM에 맡기지 않았습니다',
+      body:'처음에는 제가 단계마다 지휘해 녹화만으로 한 게임을 복원했습니다. 그 지휘를 순서와 실행은 코드에, 판단은 LLM에 나눠 옮겼습니다. 규칙대로 하면 되는 단계는 모두 코드에 남겼습니다.' },
+
+    { c:2, s:'chap', sec:'pf-final', tag:'02 · 마지막 시험',
+      title:'녹화 폴더 하나로 한 게임의 패보까지',
+      body:'매장의 녹화 폴더 하나에 명령 하나를 실행하면, 멈춤도 확인 페이지도 없이 끝까지 갑니다. 이렇게 만든 패보를 이제 앱에서 열어 봅니다.',
+      next:'패보 열어 보기 ▶' },
+
+    { c:3, s:'replay', tag:'03 · 패보 AI 리뷰 — 패보 재생',
+      title:'기록된 판을 한 걸음씩 다시 돌려 봅니다',
+      body:'네 사람의 버린 패와 내 손패를 한 걸음씩 넘겨 봅니다. 11/14 매장 대국의 한 판입니다. 패보를 넣으면 평가해 주는 리뷰 사이트는 모두 온라인 기록만 받아서, 오프라인 대국은 복기할 방법이 없었습니다.',
+      hitSel:'#rv-go', hint:'복기를 눌러 보세요', hpos:'left', next:'복기' },
+
+    { c:3, s:'summary', tag:'03 · 패보 AI 리뷰 — 요약',
+      title:'복기는 배울 장면부터 보여 줍니다',
+      body:'체스 사이트의 AI 리뷰처럼, 버린 패마다 등급을 매깁니다. 요약에서는 등급별 개수와 배울 장면을 최대 세 개, 큰 실수부터 먼저 보여 줍니다.',
+      hitSel:'.sm-go', hint:'복기 시작을 눌러 보세요', hpos:'right', hw:250, next:'복기 시작' },
+
+    { c:3, s:'review', tag:'03 · 패보 AI 리뷰 — 복기 평가',
+      title:'카드가 한 문장으로 먼저 말합니다',
+      body:'"1통 버림 · 큰 실수" — 완성까지 남은 단계(샹텐)가 하나 늘었고, 6만이나 9통을 버렸으면 그대로였다고 알려 줍니다. 아래에는 후보마다 남은 단계와 쓸모 있는 패 수가 붙습니다.',
+      hlSel:['.rv-card', '.rv-cands'] },
+
+    { c:3, s:'chap', sec:'rv-struct', tag:'03 · 구조',
+      title:'LLM은 계산하지 않습니다',
+      body:'남은 단계 · 쓸모 있는 패 수 · 안전한 패는 앱의 코드가 계산합니다. LLM은 그 사실표를 글로 풀기만 하고, 쓴 글의 패 이름과 숫자는 코드가 다시 대조합니다.' },
+
+    { c:3, s:'chap', sec:'rv-verify', tag:'03 · 검증',
+      title:'숫자를 두 번 맞대 봤습니다',
+      body:'계산이 틀리지 않았는가, 공개 도구의 더 정교한 평가를 옮겨 넣어도 원본과 같은가를 차례로 물었습니다. 복기 화면이 보여 주는 "이 패를 버리면 쏘일 위험 몇 %"도 실제 비율에 맞췄습니다.',
+      next:'04 기록 자동화 ▶' },
+
+    { c:4, s:'mavely', tag:'04 · 전적·순위 관리와 기록 등록 자동화', enter:'fill',
+      title:'입력 칸은 앱이 채우고, 등록은 사람이 누릅니다',
+      body:'예전에는 대국이 끝날 때마다 1위가 휴대폰으로 이름 · 점수 · 별 · 공탁금을 하나하나 넣었습니다. 이제 정산 화면의 "올리기"를 누르면 앱 안 브라우저가 기록 사이트의 칸을 채웁니다. 정해진 칸을 채우는 일이라 LLM은 쓰지 않습니다.',
+      hitSel:'.reg', hint:'등록을 눌러 보세요', hpos:'above', next:'등록' },
+
+    { c:4, s:'chap', sec:'guards', tag:'04 · 실수 막기',
+      title:'손으로 넣을 때의 실수를 먼저 막습니다',
+      body:'이름은 명단에서만 고르고, 점수 합계를 검산하고, 별은 이긴 기록에서 셉니다. 같은 대국은 두 번 올라가지 않습니다.' },
+
+    { c:4, s:'site', tag:'04 · 대국 기록 사이트',
+      title:'순위와 전적은 웹에서 봅니다',
+      body:'대국 기록 사이트를 따로 만들어 운영에 올렸습니다. 태블릿을 돌려 보지 않고 각자 휴대폰으로 순위표와 대국을 봅니다. 모임의 지난 기록도 앱과 같은 순위 규칙으로 셉니다.',
+      facts:[['1,600판','가져와 같은 규칙으로 센 지난 기록 · 멤버 180명'],['FastAPI · React','PostgreSQL · TypeScript · Docker']],
+      next:'마치며 ▶' },
+
+    { c:5, s:'chap', sec:'end', tag:'체험 끝',
+      title:'끝까지 봐 주셔서 감사합니다',
+      body:'아래로 내리면 기능마다 왜 필요했는지, 무엇을 시도했고 어떻게 쟀는지가 이어집니다.',
+      facts:[['37일 · 매장 4회','1인 프로젝트 · 측정표 388개 · 문제·해결 기록 88항목']] },
+  ];
+
+  let i = 0, busy = false, raf = 0;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const place = (el, r) => Object.assign(el.style, { left:r[0]+'px', top:r[1]+'px', width:r[2]+'px', height:r[3]+'px' });
+
+  const xp = $('xp'), ORDER = ['det', 'cls', 'role', 'code'];
+  function clearMarks() {
+    dim.classList.remove('on'); hint.className = 'hint off'; hit.classList.remove('on');
+    rings.innerHTML = '';
+    if (!STEPS[i].panel) xp.classList.remove('on');
+  }
+  function showPanel(st) {
+    if (!st.panel) { xp.classList.remove('on'); return; }
+    xp.querySelectorAll('.xp-sec').forEach(e => e.classList.toggle('on', e.dataset.p === st.panel));
+    const k = ORDER.indexOf(st.panel);
+    xp.querySelectorAll('.xp-steps span').forEach((e, j) => {
+      e.className = st.panel === 'pipe' ? '' : (j === k ? 'on' : (j < k ? 'done' : ''));
+    });
+    xp.classList.add('on');
+  }
+
+  function showMarks(st) {
+    if (st.hitSel) st.hit = rectOf(st.hitSel);
+    const hls = [...(st.hl || []), ...(st.hlSel || []).map(rectOf).filter(Boolean)];
+    st = Object.assign({}, st, { hl: hls });
+    const areas = [...hls, ...(st.hit ? [st.hit] : [])];
+    holes.innerHTML = '';
+    for (const r of areas) {
+      const h = document.createElementNS(SVGNS, 'rect');
+      h.setAttribute('x', r[0]); h.setAttribute('y', r[1]); h.setAttribute('width', r[2]); h.setAttribute('height', r[3]);
+      h.setAttribute('rx', 12); h.setAttribute('fill', '#000'); holes.appendChild(h);
+    }
+    dim.classList.toggle('on', areas.length > 0 || !!st.panel);
+    rings.innerHTML = '';
+    for (const r of st.hl || []) { const d = document.createElement('div'); d.className = 'ring'; place(d, r); rings.appendChild(d); }
+    if (st.hit) { place(hit, st.hit); hit.classList.add('on'); }
+    if (st.hit && st.hint) {
+      const r = st.hit, pos = st.hpos || 'below';
+      hint.textContent = st.hint;
+      let x, y;
+      hint.style.maxWidth = (st.hw || 440) + 'px';
+      hint.className = 'hint off ' + pos; const w = hint.offsetWidth, h = hint.offsetHeight;
+      if (pos === 'right') { x = r[0] + r[2] + 22; y = r[1] + r[3]/2 - h/2; }
+      else if (pos === 'left') { x = r[0] - w - 22; y = r[1] + r[3]/2 - h/2; }
+      else { x = Math.min(r[0], 1260 - w); y = pos === 'below' ? r[1] + r[3] + 20 : r[1] - h - 18; }
+      hint.style.left = x + 'px'; hint.style.top = y + 'px';
+      hint.style.setProperty('--ax', Math.max(24, Math.min(380, r[0] + r[2]/2 - x - 9)) + 'px');
+      hint.className = 'hint ' + pos;
+    }
+  }
+
+  function showScreen(name, st) {
+    let shown = null;
+    document.querySelectorAll('.scr').forEach(e => {
+      const on = e.dataset.s === name; if (on && !e.classList.contains('on')) shown = e; e.classList.toggle('on', on);
+    });
+    if (name === 'chap') {
+      document.querySelectorAll('.cp-sec').forEach(e => e.classList.toggle('on', e.dataset.p === st.sec));
+      shown = document.querySelector(`.cp-sec[data-p="${st.sec}"]`);
+    }
+    // 들어올 때마다 그림 연출을 처음부터
+    if (shown && shown.getAnimations) shown.getAnimations({ subtree: true }).forEach(a => { a.cancel(); a.play(); });
+    if (st && st.enter === 'fill') fillForm();
+    if (st && st.sec === 'pf-final') countUp(shown);
+    if (name === 'replay') { const n = document.querySelector('.rp-n'); n.dataset.count = 73; n.textContent = 0; setTimeout(() => countUp(n.parentElement, 3000), 300); }
+  }
+
+  // 요소의 화면 좌표(1280×800 기준)
+  function rectOf(sel) {
+    const el = screen.querySelector(`.scr.on ${sel}`) || screen.querySelector(sel);
+    if (!el) return null;
+    const k = viewport.clientWidth / 1280, a = screen.getBoundingClientRect(), b = el.getBoundingClientRect();
+    const p = 6;
+    return [(b.left - a.left) / k - p, (b.top - a.top) / k - p, b.width / k + 2*p, b.height / k + 2*p];
+  }
+
+  // 기록 사이트 입력 칸을 하나씩 채움
+  let fillTimer = 0;
+  function fillForm() {
+    clearTimeout(fillTimer);
+    const sum = $('mv-sum'); sum.classList.remove('on');
+    const ems = [...document.querySelectorAll('.mv-form em[data-v]')];
+    ems.forEach(e => { e.textContent = ''; e.parentElement.classList.remove('fill'); });
+    let k = 0;
+    const step = () => {
+      if (k >= ems.length) { sum.classList.add('on'); return; }
+      const e = ems[k++]; e.textContent = e.dataset.v; e.parentElement.classList.add('fill');
+      fillTimer = setTimeout(step, 140);
+    };
+    fillTimer = setTimeout(step, 600);
+  }
+
+  // 큰 숫자 세어 올리기
+  function countUp(root, dur = 1200) {
+    if (!root) return;
+    root.querySelectorAll('[data-count]').forEach(e => {
+      const to = +e.dataset.count, t0 = performance.now();
+      clearInterval(e._t);
+      e._t = setInterval(() => { const p = Math.min(1, (performance.now() - t0) / dur); e.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p >= 1) clearInterval(e._t); }, 30);
+    });
+  }
+
+  // 구조 그림의 호출 점이 차례로 켜지게
+  document.querySelectorAll('.lane').forEach((ln, r) => ln.querySelectorAll('i').forEach((d, c) => d.style.animationDelay = (0.5 + c * 0.32 + r * 0.06) + 's'));
+
+  function setNarr(st) {
+    const inner = $('inner');
+    inner.classList.add('fade');
+    setTimeout(() => {
+      $('tag').textContent = st.tag || '';
+      $('title').textContent = st.title || '';
+      $('body').textContent = st.body || '';
+      $('facts').innerHTML = (st.facts || []).map(f => `<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+      inner.classList.remove('fade');
+    }, 180);
+    document.querySelectorAll('#chap span').forEach(e => {
+      const c = +e.dataset.c; e.className = c === st.c ? 'on' : (c < st.c ? 'done' : '');
+    });
+    $('next').textContent = st.next || '다음 →';
+    $('next').style.visibility = i === STEPS.length - 1 ? 'hidden' : '';
+    $('prev').disabled = i === 0;
+    $('dots').textContent = `${i+1} / ${STEPS.length}`;
+  }
+
+  // 그 장면이 멈춰 있는 영상 시각
+  const pauseAt = n => { for (let k = n; k >= 0; k--) { const s = STEPS[k];
+    if (s.s !== 'game') return 0; if (s.play) return s.play[0]; if (s.at != null) return s.at; } return 0; };
+
+  const MAXFF = 6;   // 빨리 감기는 길어도 6초까지, 그 앞은 건너뜀
+  async function playTo(t, rate) {
+    const skip = (t - vid.currentTime) - MAXFF * rate;
+    if (rate > 1.5 && skip > 20) {
+      ff.textContent = `⏭ 약 ${Math.round(skip / 60)}분 뒤로 건너뜀`;
+      ff.classList.add('on');
+      vid.currentTime = t - MAXFF * rate;
+      await new Promise(r => setTimeout(r, 900));
+    }
+    return new Promise(res => {
+      clearInterval(raf);
+      vid.playbackRate = rate;
+      ff.textContent = rate > 1.5 ? `▶▶ ${rate}배 빨리 감기` : '▶ 재생 중';
+      ff.classList.add('on');
+      vid.play().catch(() => {});
+      raf = setInterval(() => {
+        if (vid.currentTime >= t - 0.02 || vid.ended) {
+          clearInterval(raf); vid.pause(); vid.currentTime = t; ff.classList.remove('on'); res();
+        }
+      }, 25);
+    });
+  }
+
+  async function go(n) {
+    if (busy || n < 0 || n >= STEPS.length) return;
+    const back = n < i;
+    i = n; const st = STEPS[i];
+    busy = true; clearMarks();
+    $('next').disabled = true;
+    if (st.s !== 'game') { vid.pause(); clearInterval(raf); ff.classList.remove('on'); }
+    showScreen(st.s, st);
+    setNarr(st);
+    if (st.s === 'game') {
+      if (back) { vid.pause(); vid.currentTime = pauseAt(n); }
+      else {
+        if (st.seek != null) vid.currentTime = st.seek;
+        if (st.at != null) vid.currentTime = st.at;
+        if (st.play) await playTo(st.play[0], st.play[1]);
+      }
+    }
+    showMarks(st); showPanel(st);
+    $('next').disabled = false;
+    busy = false;
+  }
+
+  hit.addEventListener('click', () => go(i + 1));
+  screen.addEventListener('click', e => {
+    if (e.target.closest('[data-next]')) go(i + 1);
+    if (e.target.closest('[data-restart]')) go(0);
+  });
+  $('next').addEventListener('click', () => go(i + 1));
+  $('prev').addEventListener('click', () => go(i - 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+    if (e.key === 'ArrowLeft') go(i - 1);
+  });
+
+  // 웹 포트폴리오 안에 끼워 넣었을 때(embed): 높이 알리기 · 아래 본문으로 · 키보드
+  const EMBED = new URLSearchParams(location.search).has('embed');
+  if (EMBED) {
+    document.documentElement.classList.add('embed');
+    const tourEl = document.querySelector('.tour');
+    const post = () => parent.postMessage({ type: 'tour-h', h: Math.ceil(tourEl.getBoundingClientRect().height) }, '*');
+    new ResizeObserver(post).observe(tourEl);
+    document.querySelectorAll('a[href="#after"]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); parent.postMessage({ type: 'tour-skip' }, '*');
+    }));
+    addEventListener('message', e => {
+      const d = e.data || {};
+      if (d.type === 'vh') { document.documentElement.style.setProperty('--vh', d.vh + 'px'); post(); }
+      if (d.type === 'key') { if (d.key === 'ArrowRight') go(i + 1); if (d.key === 'ArrowLeft') go(i - 1); }
+    });
+  }
+
+  // ?step=N 이면 그 장면으로 바로(확인용)
+  const q = +(new URLSearchParams(location.search).get('step') || 0);
+  if (q > 0 && q < STEPS.length) {
+    i = q; const st = STEPS[q]; showScreen(st.s, st);
+    if (st.s === 'game') vid.currentTime = pauseAt(q);
+    setNarr(st); showMarks(st); showPanel(st);
+  } else go(0);
+})();
+</script>
+</body>
+</html>

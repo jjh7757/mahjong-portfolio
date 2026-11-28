@@ -433,14 +433,23 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
   .sub-h{break-after:avoid}
   details.glossary .gl{display:grid}
 }
+
+/* ---------- 맨 위 체험(앱 체험 페이지를 끼워 넣음) ---------- */
+.tour-sec{background:#0e2620}
+.tour-frame{display:block;width:100%;height:100vh;border:0;background:#0e2620}
+.top{transition:transform .35s ease}
+.top.away{transform:translateY(-100%)}
+.progress.away,.dots.away{opacity:0;pointer-events:none}
+.dots{transition:opacity .3s}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#hello">JIN JUNHYEONG <b>·</b> PORTFOLIO</a>
+    <a class="brand" href="#tour">JIN JUNHYEONG <b>·</b> PORTFOLIO</a>
     <nav class="nav" aria-label="섹션">
+      <a href="#tour">체험</a>
       <a href="#overview">개요</a>
       <a href="#case1">점수 계산</a>
       <a href="#case2">패보 에이전트</a>
@@ -456,6 +465,11 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 <nav class="dots" id="dots" aria-hidden="true"></nav>
 
 <main>
+
+<!-- 00 체험: 앱 첫 화면부터 눌러 가며 따라가기 -->
+<section class="tour-sec" id="tour" data-dot="체험">
+  <iframe class="tour-frame" id="tourFrame" src="portfolio_tour.html?embed=1" title="앱 체험 — 대국 시작부터 기록 자동화까지" allow="autoplay"></iframe>
+</section>
 
 <!-- 00 인사 -->
 <section class="hero" id="hello" data-dot="인사">
@@ -1396,7 +1410,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
   var secs=[].slice.call(document.querySelectorAll('[data-dot]')),dots=document.getElementById('dots');
   secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+s.dataset.dot+'</span>';dots.appendChild(a)});
   var dotLinks=[].slice.call(dots.children),navLinks=[].slice.call(document.querySelectorAll('.nav a'));
-  var navMap={overview:'overview',context:'overview',arch:'overview',case1:'case1',case2:'case2',case3:'case3',case4:'case4',journey:'journey',how:'how',next:'next',closing:'next'};
+  var navMap={tour:'tour',overview:'overview',context:'overview',arch:'overview',case1:'case1',case2:'case2',case3:'case3',case4:'case4',journey:'journey',how:'how',next:'next',closing:'next'};
   function active(){
     var y=innerHeight*.35,cur=secs[0];
     secs.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s});
@@ -1431,6 +1445,31 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
   });
   document.getElementById('lbx').addEventListener('click',function(){lb.close()});
   lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+})();
+</script>
+<script>
+(function(){
+  // 체험 칸: 높이 맞추기 · 보는 동안 위 메뉴 숨기기 · 건너뛰기 · 키보드 넘기기
+  var fr=document.getElementById('tourFrame'), top=document.querySelector('.top'),
+      bar=document.getElementById('progress'), dots=document.getElementById('dots');
+  function sendVh(){ if(fr.contentWindow) fr.contentWindow.postMessage({type:'vh', vh:innerHeight}, '*'); }
+  fr.addEventListener('load', sendVh); addEventListener('resize', sendVh);
+  addEventListener('message', function(e){
+    if(e.source!==fr.contentWindow) return;
+    var d=e.data||{};
+    if(d.type==='tour-h') fr.style.height=Math.max(innerHeight, d.h)+'px';
+    if(d.type==='tour-skip') document.getElementById('hello').scrollIntoView({behavior:'smooth'});
+  });
+  var inTour=true;
+  function mark(){
+    var r=fr.getBoundingClientRect(); inTour = r.bottom > innerHeight*0.5;
+    [top,bar,dots].forEach(function(el){ el.classList.toggle('away', inTour); });
+  }
+  addEventListener('scroll', mark, {passive:true}); mark();
+  addEventListener('keydown', function(e){
+    if(!inTour || /INPUT|TEXTAREA/.test((e.target||{}).tagName||'')) return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); fr.contentWindow.postMessage({type:'key', key:e.key}, '*'); }
+  });
 })();
 </script>
 </body>
