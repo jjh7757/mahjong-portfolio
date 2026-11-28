@@ -422,6 +422,37 @@ button{font:inherit;cursor:pointer}
 .rv-btns span{background:#4a3d2b;color:#f1e3c6;border-radius:12px;padding:10px 14px;font-size:18px;font-weight:700}
 .rv-btns b{flex:1;background:#e6c27a;color:#2a2118;border-radius:999px;text-align:center;padding:10px;font-size:21px}
 
+/* ===== 03 앱 화면(어두운 테마 = 지금 앱) ===== */
+.scr.appd{background:#1c1917;color:#f1ece4}
+.dhead{display:flex;align-items:center;gap:20px;height:58px;padding:0 26px;background:#2a2521}
+.dhead.c{background:transparent;justify-content:center;position:relative}
+.dhead.c .back{position:absolute;left:26px}
+.dhead .back{font-size:28px}
+.dhead h1{margin:0;font-size:28px;font-weight:800;flex:1;text-align:center}
+.dhead.c h1{flex:none}
+.dhead .lk{color:#e6c27a;font-size:20px;font-weight:600;padding:6px 8px}
+.appd .replay{grid-template-columns:660px 1fr;gap:30px;padding:8px 26px}
+.appd .replay .board{width:660px;height:693px;border-radius:14px;object-fit:cover}
+.appd .rp-sub{color:#cfc6b8}
+.appd .rp-slider::before{background:#5a5048}
+.appd .rp-slider .fill,.appd .rp-slider .knob{background:#e6c27a}
+.appd .rp-ctrl{color:#e8e2d8}
+.appd .rp-ctrl b{background:#e6c27a;color:#2a2118}
+.appd .chip{border-color:#5a5048;color:#f1ece4}
+.appd .chip.on{background:#5b4a2c;border-color:#5b4a2c}
+.appd .rp-btn{background:#e6c27a;color:#2a2118}
+.appd .rp-list{border-top-color:#3a342e}
+.appd .rp-list span{color:#a69c90}
+.appd .rp-list .me{color:#e6c27a}
+.appd .sm-sub{color:#cfc6b8}
+.appd .sm-score{background:#2a2521;border-color:#4a423b}
+.appd .sm-list,.appd .sm-skip{border-color:#3a342e}
+.appd .sm-skip{color:#cfc6b8}
+.appd .sm-list .dim2{color:#6f665c}
+.appd .sm-go{background:#e6c27a;color:#2a2118}
+.appd .sm-link{color:#e6c27a}
+.g5r{background:#d8322f;color:#fff}
+
 /* ===== 04 앱 안 브라우저 입력 칸 ===== */
 .mv-head{display:flex;align-items:center;gap:26px;height:62px;padding:0 26px}
 .mv-head .back{font-size:30px}
@@ -564,7 +595,7 @@ button{font:inherit;cursor:pointer}
                 <div class="cp-kick">02 · 패보 자동 생성 에이전트 — 발상</div>
                 <h3 class="cp-h">점수 계산을 위해 이미 찍고 있던 영상을,<br>버리지 않고 이으면 대국 기록이 됩니다</h3>
                 <div class="flow3">
-                  <div class="fcol pop"><img src="img/pf_live_crop.jpg" alt=""><em>STEP 1 · 대국 중</em><p>탁자를 계속 찍고, 장면마다 패를 읽어 화면에 그립니다.</p></div>
+                  <div class="fcol pop"><img src="tour/r11_live_crop.jpg" alt="동1국 대국 중 화면"><em>STEP 1 · 대국 중</em><p>탁자를 계속 찍고, 장면마다 패를 읽어 화면에 그립니다.</p></div>
                   <div class="farrow pop" style="animation-delay:.3s">→</div>
                   <div class="fcol pop" style="animation-delay:.45s">
                     <div class="scenes">
@@ -577,7 +608,7 @@ button{font:inherit;cursor:pointer}
                     <em>STEP 2 · 이어 붙이기</em><p>버리던 읽기 결과에서 새로 생긴 패만 골라 차례대로 적습니다.</p>
                   </div>
                   <div class="farrow pop" style="animation-delay:.75s">→</div>
-                  <div class="fcol pop" style="animation-delay:.9s"><img src="img/pf_replay_crop.jpg" alt=""><em>STEP 3 · 패보</em><p>끝난 판을 처음부터 한 수씩 다시 돌려 봅니다.</p></div>
+                  <div class="fcol pop" style="animation-delay:.9s"><img src="tour/r11_replay_board.jpg" alt="동1국 패보" style="object-position:50% 30%"><em>STEP 3 · 패보</em><p>끝난 판을 처음부터 한 수씩 다시 돌려 봅니다.</p></div>
                 </div>
                 <div class="cp-foot">
                   <div class="stat pop" style="animation-delay:1.2s"><b>421 / 421장</b><span>처음 보는 아홉 판에서 판 중에 적은 버린 패 · 하나도 빠뜨리지 않음</span></div>
@@ -737,7 +768,7 @@ button{font:inherit;cursor:pointer}
                 <div class="cp-kick">04 · 기록 등록 자동화 — 실수 막기</div>
                 <h3 class="cp-h">손으로 넣을 때 생기던 실수를 앱이 먼저 막습니다</h3>
                 <div class="sum pop">
-                  <span>38,200</span><em>+</em><span>27,100</span><em>+</em><span>21,900</span><em>+</em><span>12,800</span><em>+</em><span>공탁 0</span><em>=</em><b>100,000 ✓</b>
+                  <span>−3,900</span><em>+</em><span>29,200</span><em>+</em><span>47,100</span><em>+</em><span>27,600</span><em>+</em><span>공탁 0</span><em>=</em><b>100,000 ✓</b>
                 </div>
                 <div class="guards">
                   <div class="gd pop" style="animation-delay:.2s"><b>이름은 명단에서만</b><span>손으로 치면 오타 하나로 다른 사람이 됩니다.</span></div>
@@ -767,49 +798,50 @@ button{font:inherit;cursor:pointer}
             </div>
           </div>
 
-          <!-- ===== 03 패보 재생(앱 화면, HTML로 다시 그림 · 판 그림은 실제 화면) ===== -->
-          <div class="scr light" data-s="replay">
-            <div class="sbar dark">2:41 &nbsp;11월 25일 화요일<span class="r">◔ ▾ <span class="bat">64</span></span></div>
-            <div class="lhead"><span class="back">←</span><h1>2026-11-14 2반장 동2국</h1><span class="lk">요약</span><span class="lk" id="rv-go">복기</span></div>
+          <!-- ===== 03 패보 재생(11/14 2반장 동1국 — 녹화로 본 그 판, 값은 앱 화면 그대로) ===== -->
+          <div class="scr appd" data-s="replay">
+            <div class="sbar">2:31 &nbsp;11월 14일 토요일<span class="r">◔ ▾ <span class="bat">73</span></span></div>
+            <div class="dhead"><span class="back">←</span><h1>2026-11-14 2반장 동1국</h1><span class="lk">요약</span><span class="lk" id="rv-go">복기</span></div>
             <div class="replay">
-              <img class="board" src="tour/rv_board.jpg" alt="패보 재생 판">
+              <img class="board" src="tour/r11_replay_board.jpg" alt="동1국 패보 마지막 장면">
               <div class="rp-side">
-                <div class="rp-sub">동2국 · 14순 · 내 자리 남 플레이어 3</div>
-                <div class="rp-ev">론 (적5통) — 남 플레이어 3 ← 북 플레이어 1</div>
+                <div class="rp-sub">동1국 · 17순 · 내 자리 북 플레이어 4</div>
+                <div class="rp-ev">론 (8만) — 북 플레이어 4 ← 동 플레이어 1</div>
                 <div class="rp-slider"><i class="fill"></i><i class="knob"></i></div>
                 <div class="rp-ctrl"><span>|‹</span><span>«</span><span>‹</span><b>▶</b><span>›</span><span>»</span><span>›|</span></div>
-                <div class="rp-row"><span class="cnt"><em class="rp-n">0</em> / 73</span><span class="chip">느리게</span><span class="chip on">✓ 보통</span><span class="chip">빠르게</span></div>
-                <div class="rp-btn">🏆 점수 결과 보기 · 7700점</div>
+                <div class="rp-row"><span class="cnt"><em class="rp-n">0</em> / 84</span><span class="chip">느리게</span><span class="chip on">✓ 보통</span><span class="chip">빠르게</span></div>
+                <div class="rp-btn">🏆 점수 결과 보기 · 3900점</div>
                 <div class="rp-list">
-                  <div><span>0</span>시작</div>
-                  <div><span>1</span>동 플레이어 2 · 서 버림</div>
-                  <div class="me"><span>2</span>남 플레이어 3 · 3만 뽑음</div>
-                  <div class="me"><span>3</span>남 플레이어 3 · 북 버림 (손에서)</div>
-                  <div><span>4</span>서 플레이어 4 · ⋯</div>
+                  <div><span>78</span>동 플레이어 1 · 1삭 버림</div>
+                  <div><span>79</span>남 플레이어 2 · 8삭 버림</div>
+                  <div><span>80</span>서 플레이어 3 · 4삭 버림 (쯔모기리)</div>
+                  <div class="me"><span>81</span>북 플레이어 4 · 7삭 뽑음</div>
+                  <div class="me"><span>82</span>북 플레이어 4 · 7삭 버림 (쯔모기리)</div>
+                  <div><span>83</span>동 플레이어 1 · 8만 버림</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ===== 03 복기 요약 ===== -->
-          <div class="scr light" data-s="summary">
-            <div class="sbar dark">2:43 &nbsp;11월 23일 일요일<span class="r">◔ ▾ <span class="bat">71</span></span></div>
-            <div class="lhead"><span class="back">←</span><h1>복기</h1></div>
+          <!-- ===== 03 복기 요약(동1국, 이긴 북 플레이어 4의 버림) ===== -->
+          <div class="scr appd" data-s="summary">
+            <div class="sbar">2:32 &nbsp;11월 14일 토요일<span class="r">◔ ▾ <span class="bat">73</span></span></div>
+            <div class="dhead c"><span class="back">←</span><h1>복기</h1></div>
             <div class="summ">
-              <div class="sm-sub">2026-11-14 2반장 남4국 · 론</div>
-              <div class="sm-top"><h2>패효율</h2><div class="sm-score">93</div></div>
-              <p class="sm-p">버림 10번 가운데 7번을 평가했습니다.</p>
+              <div class="sm-sub">2026-11-14 2반장 동1국 · 론</div>
+              <div class="sm-top"><h2>패효율</h2><div class="sm-score">60</div></div>
+              <p class="sm-p">버림 16번 가운데 5번을 평가했습니다.</p>
               <div class="sm-list">
-                <div class="pop"><span><i class="gi g1">★</i>최선</span><b>5</b></div>
+                <div class="pop"><span><i class="gi g1">★</i>최선</span><b>3</b></div>
                 <div class="pop dim2" style="animation-delay:.1s"><span><i class="gi g2">✓</i>좋음</span><b>0</b></div>
-                <div class="pop" style="animation-delay:.2s"><span><i class="gi g3">?!</i>부정확</span><b>1</b></div>
-                <div class="pop" style="animation-delay:.3s"><span><i class="gi g4">?</i>실수</span><b>1</b></div>
-                <div class="pop dim2" style="animation-delay:.4s"><span><i class="gi g5">??</i>큰 실수</span><b>0</b></div>
+                <div class="pop dim2" style="animation-delay:.2s"><span><i class="gi g3">?!</i>부정확</span><b>0</b></div>
+                <div class="pop dim2" style="animation-delay:.3s"><span><i class="gi g4">?</i>실수</span><b>0</b></div>
+                <div class="pop" style="animation-delay:.4s"><span><i class="gi g5r">??</i>큰 실수</span><b>2</b></div>
               </div>
-              <div class="sm-skip">평가 안 함 &nbsp; 리치 중 2 · 수비 0 · 화료 형태 0 · 손패 모름 1</div>
+              <div class="sm-skip">평가 안 함 &nbsp; 리치 중 7 · 수비 2 · 화료 형태 0 · 손패 모름 2</div>
               <h3>배울 장면</h3>
-              <div class="sm-learn pop" style="animation-delay:.6s"><span><i class="gi g4">?</i>6순 4만 버림</span><em>유효패 −5장 ›</em></div>
-              <div class="sm-learn pop" style="animation-delay:.75s"><span><i class="gi g3">?!</i>7순 1삭 버림</span><em>유효패 −2장 ›</em></div>
+              <div class="sm-learn pop" style="animation-delay:.6s"><span><i class="gi g5r">??</i>3순 1통 버림</span><em>샹텐 후퇴 ›</em></div>
+              <div class="sm-learn pop" style="animation-delay:.75s"><span><i class="gi g5r">??</i>4순 1통 버림</span><em>샹텐 후퇴 ›</em></div>
               <div class="sm-go">복기 시작</div>
               <div class="sm-link">처음부터 보기</div>
             </div>
@@ -818,10 +850,10 @@ button{font:inherit;cursor:pointer}
           <!-- ===== 03 복기 평가(가로) ===== -->
           <div class="scr" data-s="review">
             <div class="review">
-              <img class="rvboard" src="tour/rv_land_board.jpg" alt="복기 판">
+              <img class="rvboard" src="tour/r11_review_board.jpg" alt="동1국 3순 복기 판">
               <div class="rv-side">
                 <div class="rv-card pop">
-                  <div class="rv-h"><i class="gi g5">??</i><b>1통 버림 · 큰 실수</b><span class="rv-tag">샹텐 후퇴</span></div>
+                  <div class="rv-h"><i class="gi g5r">??</i><b>1통 버림 · 큰 실수</b><span class="rv-tag">샹텐 후퇴</span></div>
                   <div>내 버림 1통 · 2샹텐</div>
                   <div>최선 6만(또는 9통) · 1샹텐</div>
                   <div class="rv-say">샹텐이 1 늘었습니다. 6만(또는 9통)을 버리면 그대로였습니다.</div>
@@ -833,7 +865,7 @@ button{font:inherit;cursor:pointer}
                   <div class="pop" style="animation-delay:.7s"><img src="tour/rv_t2.jpg" alt="8삭">2샹텐 · 유효패 51장</div>
                   <div class="pop real" style="animation-delay:.85s"><img src="tour/rv_t3.jpg" alt="1통">2샹텐 · 유효패 45장 <em class="act">실제</em></div>
                 </div>
-                <div class="rv-nav"><span>‹</span><span class="m">뽑기 6삭</span><span class="cur">3·1통 <i class="gi g5">??</i></span><span class="m">동 9삭</span><span>›</span></div>
+                <div class="rv-nav"><span>‹</span><span class="m">뽑기 6삭</span><span class="cur">3·1통 <i class="gi g5r">??</i></span><span class="m">동 9삭</span><span>›</span></div>
                 <div class="rv-btns"><span>최선 보기</span><span>후보</span><span>참고값</span><b>다음</b></div>
               </div>
             </div>
@@ -841,14 +873,14 @@ button{font:inherit;cursor:pointer}
 
           <!-- ===== 04 앱 안 브라우저 — 기록 사이트 입력 칸 ===== -->
           <div class="scr light" data-s="mavely">
-            <div class="sbar dark">9:12 &nbsp;11월 25일 화요일<span class="r">◔ ▾ <span class="bat">88</span></span></div>
+            <div class="sbar dark">2:33 &nbsp;11월 14일 토요일<span class="r">◔ ▾ <span class="bat">72</span></span></div>
             <div class="mv-head"><span class="back">←</span><h1>마블리에 올리기</h1><span class="mvr">⟳</span></div>
-            <div class="mv-sum" id="mv-sum"><b>東 진준형 38200 &nbsp; 南 박듬직 27100 &nbsp; 西 윤기준 21900 &nbsp; 北 주순학 12800 &nbsp; 공탁 0</b><span>값을 확인하고 아래 '등록' 을 직접 누르세요.</span></div>
+            <div class="mv-sum" id="mv-sum"><b>東 플레이어 1 −3900 &nbsp; 南 플레이어 2 29200 &nbsp; 西 플레이어 3 47100 &nbsp; 北 플레이어 4 27600 &nbsp; 공탁 0</b><span>값을 확인하고 아래 '등록' 을 직접 누르세요.</span></div>
             <div class="mv-form">
-              <div class="mv-row"><span class="w">東</span><div class="mf name"><label>이름</label><em data-v="진준형"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="38200"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
-              <div class="mv-row"><span class="w">南</span><div class="mf name"><label>이름</label><em data-v="박듬직"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="27100"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
-              <div class="mv-row"><span class="w">西</span><div class="mf name"><label>이름</label><em data-v="윤기준"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="21900"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
-              <div class="mv-row"><span class="w">北</span><div class="mf name"><label>이름</label><em data-v="주순학"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="12800"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row"><span class="w">東</span><div class="mf name"><label>이름</label><em data-v="플레이어 1"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>−</s><em data-v="3900"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row"><span class="w">南</span><div class="mf name"><label>이름</label><em data-v="플레이어 2"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="29200"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row"><span class="w">西</span><div class="mf name"><label>이름</label><em data-v="플레이어 3"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="47100"></em></div><div class="mf star"><label>별</label><em data-v="1"></em></div></div>
+              <div class="mv-row"><span class="w">北</span><div class="mf name"><label>이름</label><em data-v="플레이어 4"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="27600"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
               <div class="mv-row last"><div class="mf dep"><label>공탁금</label><em data-v="0"></em></div><span class="pill2">후원 🎁</span><span class="pill2">역만 🏆</span></div>
               <div class="mv-row last"><span class="chk2">☑ 반환 전 점수</span><span class="reg">등록</span></div>
             </div>
@@ -1083,18 +1115,18 @@ button{font:inherit;cursor:pointer}
       next:'패보 열어 보기 ▶' },
 
     { c:3, s:'replay', tag:'03 · 패보 AI 리뷰 — 패보 재생',
-      title:'기록된 판을 한 걸음씩 다시 돌려 봅니다',
-      body:'네 사람의 버린 패와 내 손패를 한 걸음씩 넘겨 봅니다. 11/14 매장 대국의 한 판입니다. 패보를 넣으면 평가해 주는 리뷰 사이트는 모두 온라인 기록만 받아서, 오프라인 대국은 복기할 방법이 없었습니다.',
+      title:'방금 녹화로 본 동1국이 패보가 됐습니다',
+      body:'북 플레이어 4가 동 플레이어 1의 8만으로 론, 3,900점 — 대국 중 판독 결과와 같습니다. 네 사람의 버린 패와 플레이어 4의 손패를 84걸음으로 다시 돌려 봅니다. 패보를 평가해 주는 리뷰 사이트는 온라인 기록만 받아서, 오프라인 대국은 복기할 방법이 없었습니다.',
       hitSel:'#rv-go', hint:'복기를 눌러 보세요', hpos:'left', next:'복기' },
 
     { c:3, s:'summary', tag:'03 · 패보 AI 리뷰 — 요약',
-      title:'복기는 배울 장면부터 보여 줍니다',
-      body:'체스 사이트의 AI 리뷰처럼, 버린 패마다 등급을 매깁니다. 요약에서는 등급별 개수와 배울 장면을 최대 세 개, 큰 실수부터 먼저 보여 줍니다.',
+      title:'이긴 사람의 버림도 평가합니다',
+      body:'체스 사이트의 AI 리뷰처럼, 버린 패마다 등급을 매깁니다. 동1국에서 이긴 플레이어 4도 평가한 5번 가운데 큰 실수가 2번 있었습니다 — 3순과 4순의 1통 버림입니다. 요약은 배울 장면을 큰 실수부터 보여 줍니다.',
       hitSel:'.sm-go', hint:'복기 시작을 눌러 보세요', hpos:'right', hw:250, next:'복기 시작' },
 
     { c:3, s:'review', tag:'03 · 패보 AI 리뷰 — 복기 평가',
       title:'카드가 한 문장으로 먼저 말합니다',
-      body:'"1통 버림 · 큰 실수" — 완성까지 남은 단계(샹텐)가 하나 늘었고, 6만이나 9통을 버렸으면 그대로였다고 알려 줍니다. 아래에는 후보마다 남은 단계와 쓸모 있는 패 수가 붙습니다.',
+      body:'동1국 3순, 플레이어 4가 1통을 버린 장면입니다. 완성까지 남은 단계(샹텐)가 하나 늘었고, 6만이나 9통을 버렸으면 그대로였다고 알려 줍니다. 아래에는 후보마다 남은 단계와 쓸모 있는 패 수가 붙습니다.',
       hlSel:['.rv-card', '.rv-cands'] },
 
     { c:3, s:'chap', sec:'rv-struct', tag:'03 · 구조',
@@ -1108,7 +1140,7 @@ button{font:inherit;cursor:pointer}
 
     { c:4, s:'mavely', tag:'04 · 전적·순위 관리와 기록 등록 자동화', enter:'fill',
       title:'입력 칸은 앱이 채우고, 등록은 사람이 누릅니다',
-      body:'예전에는 대국이 끝날 때마다 1위가 휴대폰으로 이름 · 점수 · 별 · 공탁금을 하나하나 넣었습니다. 이제 정산 화면의 "올리기"를 누르면 앱 안 브라우저가 기록 사이트의 칸을 채웁니다. 정해진 칸을 채우는 일이라 LLM은 쓰지 않습니다.',
+      body:'예전에는 대국이 끝날 때마다 1위가 휴대폰으로 이름 · 점수 · 별 · 공탁금을 하나하나 넣었습니다. 이제 정산 화면의 "올리기"를 누르면 앱 안 브라우저가 기록 사이트의 칸을 채웁니다. 들어가는 값은 이 2반장의 최종 점수이고, 별은 동4국 하네만 쯔모로 플레이어 3에게 1개입니다. LLM은 쓰지 않습니다.',
       hitSel:'.reg', hint:'등록을 눌러 보세요', hpos:'above', next:'등록' },
 
     { c:4, s:'chap', sec:'guards', tag:'04 · 실수 막기',
@@ -1190,7 +1222,7 @@ button{font:inherit;cursor:pointer}
     if (shown && shown.getAnimations) shown.getAnimations({ subtree: true }).forEach(a => { a.cancel(); a.play(); });
     if (st && st.enter === 'fill') fillForm();
     if (st && st.sec === 'pf-final') countUp(shown);
-    if (name === 'replay') { const n = document.querySelector('.rp-n'); n.dataset.count = 73; n.textContent = 0; setTimeout(() => countUp(n.parentElement, 3000), 300); }
+    if (name === 'replay') { const n = document.querySelector('.rp-n'); n.dataset.count = 84; n.textContent = 0; setTimeout(() => countUp(n.parentElement, 3000), 300); }
   }
 
   // 요소의 화면 좌표(1280×800 기준)
