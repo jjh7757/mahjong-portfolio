@@ -218,7 +218,7 @@ details.glossary[open] summary::after{content:"−"}
 .split.rev{grid-template-columns:.9fr 1.1fr}
 
 /* ---------- 전/후 ---------- */
-.before-after{display:grid;grid-template-columns:1fr auto 1.3fr;gap:18px;align-items:stretch}
+.before-after{display:grid;grid-template-columns:.8fr auto 1.7fr;gap:18px;align-items:stretch}
 .ba-box{border-radius:var(--r);padding:24px;border:1px solid var(--line);background:var(--card)}
 .ba-box.old{background:#f1efe8;border-style:dashed}
 .ba-box .k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--muted);margin-bottom:10px}
@@ -230,6 +230,16 @@ details.glossary[open] summary::after{content:"−"}
 .mini-steps em{font-style:normal;font-weight:800;color:var(--red)}
 .mini-steps .ok{color:var(--green)}
 
+.sw-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sw{display:grid;grid-template-columns:1.15fr 1fr 18px 1fr;gap:12px;align-items:center;padding:12px 14px;background:var(--paper);border-radius:12px}
+.sw-q b{display:block;font-size:14px;color:var(--ink);line-height:1.4}
+.sw-q span{font-size:12px;color:var(--muted)}
+.sw-v small{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.sw-v b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.sw-v span{display:block;font-size:12px;color:var(--ink2);line-height:1.45}
+.sw-v.old b{color:var(--red)} .sw-v.new b{color:var(--green)}
+.sw>i{font-style:normal;color:var(--green2);font-weight:800;text-align:center}
+.sw.total{background:var(--green-soft)}
 /* ---------- 탭 ---------- */
 .tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
 .tabs button{font:inherit;font-size:14.5px;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);cursor:pointer;transition:.2s}
@@ -401,6 +411,8 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
   .tl-item{grid-template-columns:1fr;gap:4px}
   .tl-item .m{justify-content:flex-start}
   .cmp4 .r{grid-template-columns:1fr}
+  .sw{grid-template-columns:1fr 18px 1fr}
+  .sw-q{grid-column:1/-1}
   .cmp4 .r .arrow{transform:rotate(90deg);justify-self:start}
   .cmp4 .hd{display:none}
   .cmp{font-size:13px} .cmp th,.cmp td{padding:10px} .cmp td:first-child{width:auto}
@@ -745,11 +757,32 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
         </div>
         <div class="arrow">→</div>
         <div class="ba-box new">
-          <div class="k">AFTER · 단계마다 막힌 점과 바꾼 것</div>
-          <div class="mini-steps">
-            <div><span><b>① 어디에 패가 있나?</b> LLM은 한 번 묻는 데 <em>18~27초</em>가 걸렸고, 답도 매번 달랐습니다.</span><span class="ok">검출 모델</span></div>
-            <div><span><b>② 무슨 패인가?</b> LLM은 한 장면에 <em>최대 41.2초</em>가 걸렸고, 헷갈리는 패일수록 느려졌습니다.</span><span class="ok">분류 모델</span></div>
-            <div><span><b>③ 누구의 어떤 패인가?</b> 손으로 짠 규칙은 시험 사진에서 <em>91.4%</em>에 그쳤습니다.</span><span class="ok">역할 모델</span></div>
+          <div class="k">AFTER · 단계마다 모델로 바꾸고 달라진 숫자</div>
+          <div class="sw-list">
+            <div class="sw">
+              <div class="sw-q"><b>① 어디에 패가 있나?</b><span>검출 모델로 교체</span></div>
+              <div class="sw-v old"><small>LLM</small><b>18~27초</b><span>한 번 묻는 시간 · 물을 때마다 다른 답</span></div>
+              <i>→</i>
+              <div class="sw-v new"><small>검출 모델</small><b>0.9초</b><span>위치 찾기(중앙) · 37 / 37장면</span></div>
+            </div>
+            <div class="sw">
+              <div class="sw-q"><b>② 무슨 패인가?</b><span>분류 모델로 교체</span></div>
+              <div class="sw-v old"><small>LLM</small><b>최대 41.2초</b><span>한 장면 읽기 · 중앙 17.3초</span></div>
+              <i>→</i>
+              <div class="sw-v new"><small>분류 모델</small><b>1,328 / 1,329</b><span>학습에 안 쓴 패 조각에서 맞은 수</span></div>
+            </div>
+            <div class="sw">
+              <div class="sw-q"><b>③ 누구의 어떤 패인가?</b><span>역할 모델로 교체</span></div>
+              <div class="sw-v old"><small>손으로 짠 규칙</small><b>91.4%</b><span>시험 사진 15장에서 역할을 맞힌 비율</span></div>
+              <i>→</i>
+              <div class="sw-v new"><small>역할 모델</small><b>99.6%</b><span>같은 시험 사진 15장</span></div>
+            </div>
+            <div class="sw total">
+              <div class="sw-q"><b>세 단계를 합친 한 장면 판독</b><span>세 모델로 바꾼 날(11/02)</span></div>
+              <div class="sw-v old"><small>LLM 하나에 통째로</small><b>60~70초</b><span>한 장면</span></div>
+              <i>→</i>
+              <div class="sw-v new"><small>직접 학습한 모델 셋</small><b>중앙 5.8초</b><span>최대 7.3초</span></div>
+            </div>
           </div>
           <p class="note">세 모델 모두 처음 보는 사진으로 채점하고, 시험 사진은 학습 재료에서 빼고, 합격 기준은 학습 전에 정했습니다.</p>
         </div>
