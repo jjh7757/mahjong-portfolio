@@ -857,18 +857,14 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
     </div>
 
     <div class="sub">
-      <div class="sub-h rv"><span class="tag">EDGE CASES</span><h3>이긴 순간의 사진만으로 알 수 없는 것은 판 중에 미리 읽어 둡니다</h3><p>선언 여부나 보너스 표시패처럼, 점수에 들어가지만 마지막 사진에 다 남지 않는 것들입니다.</p></div>
+      <div class="sub-h rv"><span class="tag">DURING THE HAND</span><h3>화료 사진 한 장으로 부족한 것은 판 중에 미리 읽어 둡니다</h3><p>리치 여부, 가져온 묶음, 도라 표시패는 점수에 들어가지만 마지막 사진 한 장에서는 빠지거나 잘못 읽히기 쉽습니다. 그래서 펠트 격자로 탁자를 나눠 두고, 판 중에 구역마다 따로 읽습니다.</p></div>
       <div class="split rev">
-        <div class="grid" style="grid-template-columns:1fr">
-          <figure class="rv"><div class="shot"><img src="img/ref_zones.jpg" alt="판 중에 따로 읽는 구역" loading="lazy"></div><figcaption>판 중에 따로 읽는 구역입니다. 가운데 기기의 선언 막대(청록), 보너스 표시패, 버린 패 줄의 끝을 봅니다.</figcaption></figure>
-        </div>
+        <figure class="rv"><div class="shot"><img src="img/ref_zones.jpg" alt="판 중에 따로 읽는 구역" loading="lazy"></div><figcaption>펠트 격자로 나눈 구역입니다. 네 자리와 가운데를 나누고, 가운데 기기의 리치봉(청록), 도라 표시패, 버린 패 줄의 끝을 따로 봅니다.</figcaption></figure>
         <div class="grid g2">
-          <div class="card mini rv"><h3>선언(리치)</h3><p>버린 패 줄의 가로 패 대신, 가운데 기기에 꽂힌 선언 막대를 봅니다.</p><div class="big">4<small>/ 4회</small></div><span class="cap">저장 장면 재생 · 헛 선언 0</span></div>
-          <div class="card mini rv"><h3>보너스 표시패</h3><p>판 중에 15초마다 읽어 미리 확정해 둡니다. 비스듬히 놓인 패는 돌려 가며 읽습니다.</p><div class="big">10<small>/ 10회</small></div><span class="cap">11/07 매장에서 값이 잡힌 판</span></div>
-          <div class="card mini rv"><h3>쌓아 둔 묶음</h3><p>위아래로 붙여 쌓은 묶음을 통째로 버리던 것을, 먼저 읽고 나중에 나누도록 바꿨습니다.</p><div class="big">0 → 12<small>/ 12회</small></div><span class="cap">장수를 맞힌 묶음</span></div>
-          <div class="card mini rv"><h3>선언 직후의 화료</h3><p>카메라를 옮긴 뒤 구역을 다시 맞추지 않아 선언을 놓치던 것을 고쳤습니다.</p><div class="big">6 → 13<small>/ 16회</small></div><span class="cap">11/14 장면 재생에서 잡은 선언</span></div>
-          <div class="card mini rv"><h3>표시패 두 장 · 함께 이긴 판</h3><p>표시패가 두 장인 경우와, 두 사람이 한 패로 함께 이기는 경우를 처리합니다.</p><div class="big">0 → 3<small>/ 3회</small></div><span class="cap">표시패 두 장</span></div>
-          <div class="card mini rv"><h3>유국 때 텐파이 자리</h3><p>아무도 이기지 못한 판에서, 패를 공개한 자리를 화면에서 찾아 텐파이로 체크합니다.</p><div class="big">207<small>/ 216장</small></div><span class="cap">합성 사진 기준</span></div>
+          <div class="card mini rv"><span class="num-badge">1</span><h3>펠트 격자</h3><p>사람이 선을 긋던 탁자 구역을, 탁자 천의 색과 가운데 기기 · 쌓인 패의 위치로 자동으로 잡습니다.</p><div class="big">2.3<small>초</small></div><span class="cap">맞추는 시간 · 카메라가 밀려도 약 18초 뒤 복구</span></div>
+          <div class="card mini rv"><span class="num-badge">2</span><h3>리치봉 읽기</h3><p>버린 패 줄의 가로 패 대신, 가운데 기기에 꽂힌 리치봉을 판 중에 봅니다. 카메라를 옮긴 뒤 구역을 다시 맞추지 않아 놓치던 것도 고쳤습니다.</p><div class="big">6 → 13<small>/ 16회</small></div><span class="cap">11/14 장면 재생에서 잡은 리치</span></div>
+          <div class="card mini rv"><span class="num-badge">3</span><h3>울기 읽기</h3><p>모서리 칸이 바뀌면 그 자리의 가져온 묶음을 판 중에 미리 읽어 두고, 화료 때는 손패만 읽습니다. 위아래로 붙여 쌓은 묶음은 먼저 읽고 나중에 나눕니다.</p><div class="big">0 → 12<small>/ 12회</small></div><span class="cap">쌓아 둔 묶음에서 장수를 맞힌 수</span></div>
+          <div class="card mini rv"><span class="num-badge">4</span><h3>도라 표시패 읽기</h3><p>패산 위 표시패는 판 내내 그대로라, 15초마다 고해상 장면으로 읽고 여러 번 본 답으로 확정합니다. 리치 화료 때 탁자에 내놓은 짝은 돌려 가며 읽습니다.</p><div class="big">10<small>/ 10회</small></div><span class="cap">11/07 매장에서 값이 잡힌 판</span></div>
         </div>
       </div>
     </div>
