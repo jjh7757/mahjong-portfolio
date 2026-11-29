@@ -501,6 +501,7 @@ button{font:inherit;cursor:pointer}
 .bbar i{width:13px;height:13px;border-radius:50%;background:#555}
 .bbar span{margin-left:16px;background:#3a3a3a;border-radius:8px;padding:4px 16px}
 .browser img{display:block;width:100%;flex:1;min-height:0;object-fit:contain;object-position:center top}
+.scr[data-s="sitepf"] .browser{background:#f4f2ec}
 
 /* ---------- 아래 이어지는 칸(표본) ---------- */
 .after{padding:60px 28px;text-align:center;color:var(--on2);border-top:1px solid var(--onl)}
@@ -1026,6 +1027,13 @@ button{font:inherit;cursor:pointer}
             </div>
           </div>
 
+          <div class="scr" data-s="sitepf">
+            <div class="browser">
+              <div class="bbar"><i></i><i></i><i></i><span>대국 기록 · 동2국 패보</span></div>
+              <img src="img/site_paifu.jpg" width="1400" height="984" alt="대국 기록 사이트의 패보 재생 화면 — 11/14 동2국 진준형 론">
+            </div>
+          </div>
+
           <svg class="dim" id="dim" viewBox="0 0 1280 800" aria-hidden="true">
             <defs><mask id="holes-m"><rect width="1280" height="800" fill="#fff"/><g id="holes"></g></mask></defs>
             <rect width="1280" height="800" fill="rgba(0,0,0,.58)" mask="url(#holes-m)"/>
@@ -1155,6 +1163,11 @@ button{font:inherit;cursor:pointer}
     { c:4, s:'site', tag:'04 · 기록 자동화',
       title:'순위와 전적은 웹에서 봅니다',
       body:'올라간 기록으로 순위표가 바로 바뀝니다. 각자 휴대폰으로 봅니다.',
+      next:'패보 보기 ▶' },
+
+    { c:4, s:'sitepf', tag:'04 · 기록 자동화',
+      title:'패보도 웹에서 다시 돌려 봅니다',
+      body:'대국마다 붙은 패보를 한 수씩 넘겨 보고, 복기 요약과 점수 결과도 함께 봅니다. 11/14 동2국, 진준형이 론한 마지막 장면입니다.',
       next:'마치기 ▶' },
 
     { c:5, s:'chap', sec:'end', tag:'체험 끝',
