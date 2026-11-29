@@ -595,6 +595,63 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
 .dh-notes span{font-size:14px;color:var(--ink2);line-height:1.6}
 .dh-notes em{font-style:normal;font-weight:800;color:var(--green2);font-size:16px}
 @media (max-width:900px){.dh{grid-template-columns:1fr}}
+/* CASE 01 판 기록 카드 넷 */
+.rec4 .card{display:flex;flex-direction:column;gap:8px}
+.rec4 .card h3{font-size:16.5px;margin:0}
+.rec4 .card p{font-size:14px;line-height:1.6}
+.rec4-t{display:flex;align-items:center;gap:3px;min-height:40px}
+.rec4-t b{color:var(--green2);margin:0 4px}
+.rec4-ri{transform:rotate(90deg);margin:0 8px}
+.rec4-more{margin:18px 0 0;font-size:15px}
+.rec4-more a{color:var(--green);font-weight:700;text-decoration:none}
+@media (max-width:900px){.rec4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.rec4{grid-template-columns:1fr}}
+/* CASE 02 패보 = ① + ② */
+.pf-eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin:4px 0 30px}
+.pf-eq>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.pf-eq>div.hi{border-color:var(--green2);box-shadow:0 0 0 2px var(--green-soft)}
+.pf-eq b{font-size:16px}
+.pf-eq span{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.pf-eq>i{font-style:normal;font-size:24px;font-weight:800;color:var(--green2);align-self:center}
+@media (max-width:900px){.pf-eq{grid-template-columns:1fr}.pf-eq>i{justify-self:center}}
+.dh-step{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;margin:30px 0 0}
+.dh-step span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green2);color:#fff;font-size:15px}
+.dh-step + .dh{margin-top:14px}
+.hd-vid{aspect-ratio:904/400}
+.hd-lab{font-size:12.5px;color:#c3e66e;font-weight:700;margin:2px 0 6px}
+.hd-hand{display:flex;gap:2px;flex-wrap:nowrap}
+.hd-hand .dh-t{transition:transform .35s ease,opacity .35s ease,filter .35s ease}
+.hd-hand .dh-t.out{transform:translateY(-12px);opacity:.35;filter:drop-shadow(0 0 4px #c3e66e)}
+.hd-hand .dh-t.in{animation:hdin .7s ease both;filter:drop-shadow(0 0 3px #e8c780) drop-shadow(0 0 3px #e8c780)}
+@keyframes hdin{0%{transform:translateY(-16px);opacity:0}100%{transform:none;opacity:1}}
+.dh-t.qm{width:18px;height:24px;background:#2a3a33;border:1px dashed #5d7268;border-radius:3px}
+.hd-turns{display:flex;flex-direction:column;gap:4px}
+.hd-t{display:grid;grid-template-columns:54px 1fr;gap:6px;align-items:center;padding:4px 8px;border-radius:9px;background:#1c2a25}
+.hd-t.new{animation:hdnew .8s ease}
+@keyframes hdnew{0%{background:#3d5a2a}100%{background:#1c2a25}}
+.hd-t>b{font-size:14px;color:#eef2ea}
+.hd-t .q{font-size:12.5px;color:#e8c780;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hd-t .r{display:flex;align-items:center;gap:5px;font-size:12px;color:#a9b8b0;margin-top:2px;flex-wrap:wrap}
+.hd-t .q .dh-t,.hd-t .r .dh-t{width:17px;height:23px}
+.hd-t .r1{display:inline-flex;gap:2px;margin-left:4px;vertical-align:middle}
+.hd-t .wait{color:#7d8f86;font-size:12px}
+.hd-t .tag{font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:4px;background:#c3e66e;color:#0e2620}
+.hd-t.now{background:#22352d;border:1px solid #c3e66e}
+.hd-t.now .q{color:#c3e66e}
+@media (max-width:520px){.hd-hand .dh-t{width:17px;height:23px}}
+/* CASE 01 2차 검증 */
+.vx{display:grid;grid-template-columns:1fr auto 1fr auto 1.2fr;gap:12px;align-items:stretch;margin:0 0 18px}
+.vx>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.vx>div.hi{border-color:var(--green2);box-shadow:0 0 0 2px var(--green-soft)}
+.vx b{font-size:16px}
+.vx span{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.vx>i{font-style:normal;font-size:24px;font-weight:800;color:var(--green2);align-self:center}
+@media (max-width:900px){.vx{grid-template-columns:1fr}.vx>i{justify-self:center}}
+.vx-ex{margin-top:18px;background:var(--paper);border-radius:14px;padding:16px 18px}
+.vx-ex>b{display:block;font-size:14.5px;margin-bottom:8px}
+.vx-ex ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.vx-ex li{font-size:14px;color:var(--ink2);line-height:1.55;display:flex;gap:10px;align-items:baseline}
+.vx-ex li span{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:999px;padding:1px 9px}
 </style>
 </head>
 <body>
@@ -611,7 +668,6 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
       <a href="#case3">AI 리뷰</a>
       <a href="#case4">기록 자동화</a>
       <a href="#journey">과정</a>
-      <a href="#how">일하는 방식</a>
       <a href="#next">설치 설계</a>
     </nav>
   </div>
@@ -686,31 +742,6 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
           <div class="pair"><div><b>사람</b><span>1위가 휴대폰으로 기록 사이트에 이름 · 점수 · 별 · 공탁금을 하나하나 넣었습니다.</span></div><div class="to"><b>앱</b><span>앱 안 브라우저가 입력 칸을 자동으로 채웁니다. 등록 버튼만 사람이 누릅니다.</span></div></div>
           <span class="more">자세히 →</span></div>
       </a>
-    </div>
-
-    <div class="how3" id="how">
-      <div class="how3-h rv"><span class="sub-h" style="margin:0"><span class="tag">HOW I WORK</span></span><h3>숫자를 부풀리지 않으려고 지킨 규칙 여섯 개</h3></div>
-      <p class="how3-lede rv">네 기능 모두 이 규칙대로 만들고 쟀습니다. 대부분 한 번 틀리고 나서 생긴 규칙입니다.</p>
-      <div class="grid g3">
-        <div class="card rule-card rv"><span class="n">RULE 01</span><h3>연습한 사진으로 시험 보지 않습니다</h3>
-          <p>설정을 고를 때 본 사진으로 채점하면 실제보다 잘 나옵니다. 채점용 사진은 따로 떼어 둡니다.</p>
-          <div class="evi"><span>고를 때 본 6장 <b>12 / 12</b></span><i>→</i><span class="bad">처음 보는 매장 사진 15장 <b>0 / 15</b></span></div></div>
-        <div class="card rule-card rv"><span class="n">RULE 02</span><h3>합격선은 재기 전에 정합니다</h3>
-          <p>결과를 보고 나서 기준을 낮추면 무엇이든 통과합니다. 기준을 먼저 적고, 못 넘으면 쓰지 않습니다.</p>
-          <div class="evi"><span class="bad">기준을 못 넘어 버린 학습 설정 <b>2 / 3</b></span></div></div>
-        <div class="card rule-card rv"><span class="n">RULE 03</span><h3>뺄 사진도 채점 전에 정합니다</h3>
-          <p>틀린 사진만 골라 빼면 점수가 오릅니다. 빼는 기준을 먼저 정하고, 새 사진은 결과 말고 사진만 보고 판단합니다.</p>
-          <div class="evi"><span>빼는 기준 · 손이나 팔이 패를 가린 사진</span></div></div>
-        <div class="card rule-card rv"><span class="n">RULE 04</span><h3>집에서 잰 숫자는 매장에서 다시 잽니다</h3>
-          <p>준비한 사진에서 잘 되던 것이 실제 매장의 조명 · 각도에서는 달랐습니다.</p>
-          <div class="evi"><span>점수 판독 · 준비한 사진 <b>12 / 12</b></span><i>→</i><span class="bad">매장 <b>5 / 10</b></span></div></div>
-        <div class="card rule-card rv"><span class="n">RULE 05</span><h3>실패한 실험도 지우지 않습니다</h3>
-          <p>같은 실패를 두 번 하지 않으려고, 못 풀었거나 접은 문제도 문제 · 해결 기록에 남깁니다.</p>
-          <div class="evi"><span>기록 <b>88</b>항목 · 아직 못 푼 것 13 · 접은 것 5</span></div></div>
-        <div class="card rule-card rv"><span class="n">RULE 06</span><h3>내가 잘못 짚은 것도 적습니다</h3>
-          <p>모델이 빨간 5를 못 읽는다고 닷새 동안 믿었는데, 확대해 보니 정답표가 틀려 있었습니다.</p>
-          <div class="evi"><span>틀린 점수를 그대로 반영한 횟수 <b>5 → 1</b>건</span></div></div>
-      </div>
     </div>
   </div>
 </section>
@@ -934,6 +965,32 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
     </div>
 
     <div class="sub">
+      <div class="sub-h rv"><span class="tag">DURING THE HAND</span><h3>판 중에 적은 기록과 모델 셋의 사진 판독을 맞대 보아, 한 번 더 확인합니다</h3><p>탁자를 계속 찍는 영상으로 판 중에 네 가지를 미리 적어 둡니다. 이긴 순간에는 모델 셋이 사진 한 장을 다시 읽고, 두 결과를 맞대 봅니다. 같으면 그대로 쓰고, 다르면 판 중에 확정한 값을 쓰거나 결과 화면 맨 위에 확인할 것으로 알립니다.</p></div>
+      <div class="vx rv">
+        <div><b>판 기록</b><span>판 중 · 영상에서 미리 적어 둔 값</span></div>
+        <i>+</i>
+        <div><b>사진 판독</b><span>이긴 순간 · 모델 셋이 다시 읽은 값</span></div>
+        <i>→</i>
+        <div class="hi"><b>맞대 보기</b><span>같으면 그대로 · 다르면 판 중 확정값을 쓰거나 확인 표시</span></div>
+      </div>
+      <div class="grid g4 rec4">
+        <div class="card rv"><div class="rec4-t"><i class="mt" data-t="4z"></i><i class="mt" data-t="9s"></i><i class="mt" data-t="1p"></i></div><h3>버린 패(강)</h3><p>자리마다 버린 순서대로 적습니다. 이긴 손패가 13장으로 읽히면 강 끝 패로 쏜 사람과 이긴 패를 찾습니다.</p></div>
+        <div class="card rv"><div class="rec4-t"><i class="mt" data-t="7z"></i><i class="mt" data-t="7z"></i><i class="mt" data-t="7z"></i></div><h3>가져온 묶음(울기)</h3><p>모서리에 놓이는 순간 읽어 두어, 이긴 순간에는 손패만 읽으면 됩니다.</p></div>
+        <div class="card rv"><div class="rec4-t"><i class="mt rec4-ri" data-t="6m"></i></div><h3>선언(리치)</h3><p>선언 막대와 눕혀 버린 패로 적습니다. 사진에는 선언이 보이는데 기록에 없으면 선언 막대를 자동으로 넣습니다.</p></div>
+        <div class="card rv"><div class="rec4-t"><i class="mt" data-t="5m"></i><b>→</b><i class="mt" data-t="6m"></i></div><h3>보너스 표시패(도라)</h3><p>패산 위 표시패를 여러 번 읽어 확정합니다. 사진에서 읽은 표시패와 다르면 확정값을 쓰고 알립니다.</p></div>
+      </div>
+      <div class="vx-ex rv">
+        <b>실제 예 · 11/14 동1국 결과 화면 맨 위의 "확인할 것"</b>
+        <ul>
+          <li><span>쏜 사람</span>손패가 13장이라, 위 자리 강 끝의 8萬으로 론이라고 봤습니다.</li>
+          <li><span>선언</span>사진에는 눕혀 버린 패가 보이는데 기록에 없어, 선언 막대 2개를 자동으로 넣었습니다.</li>
+          <li><span>도라</span>사진은 표시패를 南으로 잘못 읽었지만, 판 중에 확정한 5萬을 썼습니다.</li>
+        </ul>
+      </div>
+      <p class="rec4-more rv"><a href="#case2">판 기록이 쌓이는 모습은 CASE 02에서 재생해 볼 수 있습니다 →</a></p>
+    </div>
+
+    <div class="sub">
       <div class="sub-h rv"><span class="tag">STRUCTURE</span><h3>AI는 사진만 읽고, 점수는 코드가 계산합니다</h3><p>사진 한 장을 세 가지 질문으로 나눠, 질문마다 작은 모델을 하나씩 직접 학습했습니다.</p></div>
       <div class="split">
         <div class="vflow rv">
@@ -1086,7 +1143,15 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
   <div class="case-body"><div class="wrap">
 
     <div class="sub">
-      <div class="sub-h rv"><span class="tag">IDEA</span><h3>점수 계산을 위해 이미 찍고 있던 영상을, 버리지 않고 이으면 대국 기록이 됩니다</h3></div>
+      <div class="sub-h rv"><span class="tag">IDEA</span><h3>점수 계산을 위해 이미 찍고 있던 영상을, 버리지 않고 이으면 대국 기록이 됩니다</h3><p>패보는 두 가지를 합쳐 만듭니다. 버린 패 · 울기 · 리치 · 도라는 점수 계산을 위해 판 중에 이미 적던 판 기록(CASE 01)에서 필요한 것만 가져오고, 뒷면만 보이는 손패의 변화는 대국 뒤 LLM이 녹화를 읽어 채웁니다.</p></div>
+      <div class="pf-eq rv">
+        <div><b>① 판 기록</b><span>점수 계산에 쓰던 기록에서 필요한 것만 · 네 사람의 버린 패 · 울기 · 리치 · 도라</span></div>
+        <i>+</i>
+        <div><b>② 손패 LLM 분석</b><span>대국 뒤 녹화에서 · 한 사람의 매 순 손패</span></div>
+        <i>=</i>
+        <div class="hi"><b>패보</b><span>한 판을 처음부터 한 수씩 다시 돌려 볼 기록</span></div>
+      </div>
+      <h4 class="dh-step rv"><span>①</span>판 기록 — 점수 계산에 쓰던 기록에서 필요한 것만 가져옵니다</h4>
       <div class="dh rv">
         <div class="dh-left">
         <div class="dh-vid">
@@ -1095,9 +1160,7 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
           <div class="dh-bar"><i id="dhProg"></i></div>
         </div>
         <ol class="dh-notes">
-          <li><b>새로 생긴 패만 이어 붙입니다</b><span>점수 계산을 위해 이미 탁자를 계속 찍고 있습니다. 장면마다 새로 생긴 패만 골라 차례대로 적으면 "앱이 적는 판 기록"이 되고, 판이 끝나면 한 수씩 다시 돌려 보는 패보가 됩니다.</span></li>
-          <li><b>네 사람의 버린 패와 한 사람의 손패를 적습니다</b><span>플레이를 평가할 때는 그 순간 본인에게 보이던 정보면 충분합니다.</span></li>
-          <li><b>손패는 뒷면만 보여, 끝에서 거꾸로 되짚습니다</b><span>이겨서 펼친 끝 손패에서 LLM 에이전트가 되짚습니다. 처음 손패는 몰라도 됩니다.</span></li>
+          <li><b>새로 찍거나 적는 것은 없습니다</b><span>판 기록은 원래 점수 계산을 위해 판 중에 적던 것입니다(CASE 01). 패보에는 그중 버린 패 순서 · 울기 · 리치 · 도라만 가져옵니다. 장면마다 새로 생긴 패를 차례대로 이어 붙인 것이 "앱이 적는 판 기록"입니다.</span></li>
           <li><b>버린 패는 하나도 빠뜨리지 않았습니다</b><span>처음 보는 아홉 판 <em>421 / 421장</em> · 태블릿에서 다시 읽혀도 같은 답입니다.</span></li>
         </ol>
         </div>
@@ -1107,7 +1170,28 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
           <div class="dh-sec"><em>울기</em><div class="dh-rows" id="dhMeld"></div></div>
           <div class="dh-sec"><em>리치</em><div class="dh-rch" id="dhRiichi"></div></div>
           <div class="dh-sec"><em>도라</em><div class="dh-dora" id="dhDora"></div></div>
-          <div class="dh-foot">11/14 매장 2반장 동1국에서 앱이 판 중에 적은 값입니다. 시각은 매장 녹화에 맞췄습니다. 이 기록이 그대로 패보의 버린 패 · 울기 · 리치 · 도라가 됩니다.</div>
+          <div class="dh-foot">11/14 매장 2반장 동1국에서 앱이 판 중에 적은 값입니다. 시각은 매장 녹화에 맞췄습니다. 점수 계산에 쓰던 이 기록에서 패보의 버린 패 · 울기 · 리치 · 도라를 가져옵니다.</div>
+        </aside>
+      </div>
+      <h4 class="dh-step rv"><span>②</span>손패 LLM 분석 — 대국 뒤 녹화를 읽어 매 순 손패를 채웁니다</h4>
+      <div class="dh rv">
+        <div class="dh-left">
+        <div class="dh-vid hd-vid">
+          <video id="hdVid" src="tour/hand2.mp4" poster="tour/hand2_poster.jpg" muted playsinline preload="none"></video>
+          <button type="button" class="dh-play" id="hdPlay">▶ 손패 읽기 재생 <small>2배속 · 약 30초</small></button>
+          <div class="dh-bar"><i id="hdProg"></i></div>
+        </div>
+        <ol class="dh-notes">
+          <li><b>한 사람의 손패면 충분합니다</b><span>11/14 동2국 진준형의 손패 줄 녹화입니다. 위에서 찍어 세운 패는 등만 보여, 패 종류는 보이지 않습니다. 플레이를 평가할 때는 그 순간 본인에게 보이던 정보면 됩니다.</span></li>
+          <li><b>LLM은 칸 번호만 읽습니다</b><span>차례마다 이 영상 구간을 Claude Opus 5.5에 하나씩 맡깁니다. 몇 번 칸을 버렸고 뽑은 패를 몇 번 칸에 넣었는지만 답합니다.</span></li>
+          <li><b>코드가 끝 손패에서 거꾸로 되짚습니다</b><span>영상이 끝나면 이겨서 펼친 끝 손패에서 한 순씩 되돌려, 패 종류를 채우고 처음 손패까지 갑니다. 6차례 모두 최종 패보와 같았습니다.</span></li>
+        </ol>
+        </div>
+        <aside class="dh-rec" aria-label="LLM이 읽은 매순 기록">
+          <div class="dh-h"><b>LLM이 읽은 매순 기록</b><span>동2국 · 진준형</span></div>
+          <div class="dh-sec"><em>손패</em><div><div class="hd-lab" id="hdLab"></div><div class="hd-hand" id="hdHand"></div></div></div>
+          <div class="hd-turns" id="hdTurns"></div>
+          <div class="dh-foot">초록 = 그 순에 뽑아 넣은 패(빼냄) · 노랑 = 그 순에 버린 패(원래 칸으로 되돌림)</div>
         </aside>
       </div>
     </div>
@@ -1153,22 +1237,6 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
         <span class="arrow">→</span>
         <span style="color:var(--ink2)">끝 손패에서 거꾸로 되짚어 매 순 손패가 됩니다</span>
         <span style="margin-left:auto" class="big">32<small>/ 32차례 · 원본 영상만, 처음 보는 두 판</small></span>
-      </div>
-    </div>
-
-    <div class="sub">
-      <div class="sub-h rv"><span class="tag">BACKWARD</span><h3>LLM은 칸 번호만 읽고, 코드가 끝 손패에서 거꾸로 되짚습니다</h3><p>11/14 동2국 진준형의 손패입니다. 화료 때 펼친 끝 손패에서 시작해, 차례마다 받은 답대로 한 순씩 되돌리면 처음 손패까지 나옵니다. 패 종류는 버린 패 기록과 끝 손패에서 채웁니다.</p></div>
-      <div class="c3x rv">
-        <div class="bkc">
-          <div class="bk-r end"><b>끝 손패<small>화료 때 펼침 · 8~14순은 리치 뒤라 그대로</small></b><div><div class="bk-h"><i class="mt" data-t="2m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="9p"></i></div></div></div>
-          <div class="bk-r"><b>7순 전<small>리치한 차례</small></b><div><div class="q">"9번 칸을 버리고, 뽑은 패는 5번 칸에" <span>→ 5번 칸 <i class="mt" data-t="4m"></i> 빼고, 버린 <i class="mt" data-t="3p"></i>을 9번 칸에 되돌림</span></div><div class="bk-h"><i class="mt" data-t="2m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt in" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="9p"></i></div></div></div>
-          <div class="bk-skip">5 · 6순 "뽑은 패를 그대로 버림" — 손패 그대로</div>
-          <div class="bk-r"><b>4순 전<small></small></b><div><div class="q">"13번 칸을 버리고, 뽑은 패는 1번 칸에" <span>→ 1번 칸 <i class="mt" data-t="2m"></i> 빼고, 버린 <i class="mt" data-t="4s"></i>을 13번 칸에 되돌림</span></div><div class="bk-h"><i class="mt" data-t="3m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="9p"></i><i class="mt in" data-t="4s"></i></div></div></div>
-          <div class="bk-skip">3순 "뽑은 패를 그대로 버림" — 손패 그대로</div>
-          <div class="bk-r"><b>2순 전<small></small></b><div><div class="q">"5번 칸을 버리고, 뽑은 패는 12번 칸에" <span>→ 12번 칸 <i class="mt" data-t="9p"></i> 빼고, 버린 <i class="mt" data-t="9m"></i>을 5번 칸에 되돌림</span></div><div class="bk-h"><i class="mt" data-t="3m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt in" data-t="9m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="4s"></i></div></div></div>
-          <div class="bk-r"><b>처음 손패<small>1순은 읽기 시작 전 차례</small></b><div><div class="q">1순은 손패 줄 읽기 전이라 LLM 답이 없습니다 <span>→ 1번 칸 <i class="mt" data-t="3m"></i> 빼고, 버린 <i class="mt" data-t="4z"></i>을 13번 칸에 되돌림</span></div><div class="bk-h"><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt" data-t="9m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="4s"></i><i class="mt in" data-t="4z"></i></div></div></div>
-        </div>
-        <div class="bk-leg"><span><i style="background:#e8c780"></i>그 순에 버렸던 패를 원래 칸으로 되돌린 자리</span><span>순마다 손패 13장 · 6차례 모두 최종 패보와 같음</span></div>
       </div>
     </div>
 
@@ -1639,7 +1707,7 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
   var secs=[].slice.call(document.querySelectorAll('[data-dot]')),dots=document.getElementById('dots');
   secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+s.dataset.dot+'</span>';dots.appendChild(a)});
   var dotLinks=[].slice.call(dots.children),navLinks=[].slice.call(document.querySelectorAll('.nav a'));
-  var navMap={tour:'tour',overview:'overview',context:'overview',arch:'overview',case1:'case1',case2:'case2',case3:'case3',case4:'case4',journey:'journey',how:'how',next:'next',closing:'next'};
+  var navMap={tour:'tour',overview:'overview',context:'overview',arch:'overview',case1:'case1',case2:'case2',case3:'case3',case4:'case4',journey:'journey',next:'next',closing:'next'};
   function active(){
     var y=innerHeight*.35,cur=secs[0];
     secs.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s});
@@ -1763,6 +1831,87 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
     btn.hidden = true; key = ''; render(T0, false); prog.style.width = '0%';
     const go = () => { vid.currentTime = T0; vid.playbackRate = RATE; vid.play().catch(() => stop(false)); clearInterval(timer); timer = setInterval(tick, 120); };
     if (vid.readyState >= 1) go(); else { vid.preload = 'auto'; vid.addEventListener('loadedmetadata', go, {once: true}); vid.load(); }
+  });
+})();
+</script>
+<script>
+/* 손패 LLM 분석 — 체험 9번째 장면과 같은 값(11/14 2반장 동2국 진준형, E2E B 의 차례 답 + 최종 패보 w12, 시각은 tour/hand2.mp4 기준) */
+(() => {
+  const hv = document.getElementById('hdVid'); if (!hv) return;
+  const HT = {"seg":[[2,0.0,3.85],[3,3.85,8.65],[4,8.65,16.8],[5,16.8,19.35],[6,19.35,22.3],[7,22.3,36.7]],"H":{"0":["3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s","4z"],"1":["3m","3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s"],"2":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"],"3":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"],"4":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"],"5":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"],"6":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"],"7":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},"T":{"1":{"k":13,"j":1,"d":"3m","x":"4z"},"2":{"k":5,"j":12,"d":"9p","x":"9m","p":72},"3":{"d":"5z","x":"5z","p":85},"4":{"k":13,"j":1,"d":"2m","x":"4s","p":85},"5":{"d":"9m","x":"9m","p":80},"6":{"d":"7p","x":"7p","p":88},"7":{"k":9,"j":5,"d":"4m","x":"3p","p":75,"ri":1}},"late":["2z","1p","8m","4s","5s","3z","6m"]};
+  const TILES = '0m,0p,0s,1m,1p,1s,1z,2m,2p,2s,2z,3m,3p,3s,3z,4m,4p,4s,4z,5m,5p,5s,5z,6m,6p,6s,6z,7m,7p,7s,7z,8m,8p,8s,9m,9p,9s'.split(',');
+  const HON = {1:'東',2:'南',3:'西',4:'北',5:'白',6:'發',7:'中'}, SU = {m:'萬', p:'筒', s:'索'};
+  const tileName = c => c[1] === 'z' ? HON[+c[0]] : (c[0] === '0' ? '빨간 5' : c[0]) + SU[c[1]];
+  const tl = (c, cls = '') => `<i class="dh-t ${cls}" style="background-position:${(TILES.indexOf(c) / 36 * 100).toFixed(3)}% 0" title="${tileName(c)}"></i>`;
+  const $ = id => document.getElementById(id);
+  const QT = '<i class="dh-t qm"></i>';
+  const HEND = HT.seg[HT.seg.length - 1][2], RATE = 2;
+  const FIRST = '끝 손패 · 화료 때 펼쳐서 알게 된 13장';
+  const hs = { phase: 'read', open: new Set(), cur: null, hand: HT.H[7], out: -1, ins: -1, lab: FIRST };
+  let key = '';
+  function rowFor(n, t, readDone) {
+    const a = HT.T[n], open = hs.open.has(n), cls = hs.cur === n ? ' now' : '';
+    const tag = a.ri ? '<span class="tag">리치</span>' : '';
+    let q;
+    if (n === 1) q = '손패 줄 읽기 시작 전 차례 — 끝까지 되짚어 채움';
+    else if (!readDone) return `<div class="hd-t now"><b>${n}순</b><div><div class="q">영상을 읽는 중…</div></div></div>`;
+    else q = a.k ? `"${a.k}번 칸을 버리고, 뽑은 패는 ${a.j}번 칸에"` : '"뽑은 패를 그대로 버림"';
+    const r = !open ? `<span class="wait">패 종류는 거꾸로 되짚을 때 채움</span> ${QT}`
+      : a.k ? `뽑음 ${tl(a.d)} → ${a.j}번 칸 · 버림 ${tl(a.x)}${tag}` : `뽑고 바로 버림 ${tl(a.d)}${tag}`;
+    const fresh = readDone && n > 1 && hs.phase === 'read' && t - HT.seg.find(x => x[0] === n)[2] < 1.2 ? ' new' : '';
+    if (!a.k) return `<div class="hd-t${cls}${fresh}"><b>${n}순</b><div><div class="q">${q}<span class="r1">${open ? tl(a.d) : QT}</span></div></div></div>`;
+    return `<div class="hd-t${cls}${fresh}"><b>${n}순</b><div><div class="q">${q}</div><div class="r">${r}</div></div></div>`;
+  }
+  function render(t) {
+    const done = HT.seg.filter(x => x[2] <= t + 0.05).map(x => x[0]);
+    const cur = HT.seg.find(x => x[1] <= t && t < x[2] - 0.05);
+    const rows = [rowFor(1, t, true)];
+    HT.seg.forEach(([n]) => { if (done.includes(n)) rows.push(rowFor(n, t, true)); else if (cur && cur[0] === n) rows.push(rowFor(n, t, false)); });
+    if (done.includes(7)) {
+      const open = hs.open.has(8);
+      rows.push(`<div class="hd-t${hs.cur === 8 ? ' now' : ''}"><b>8~14순</b><div><div class="q">리치 뒤 그대로 버림<span class="r1">${open ? HT.late.map(c => tl(c)).join('') : QT}</span></div></div></div>`);
+    }
+    const hand = hs.hand.map((c, k) => tl(c, k === hs.out ? 'out' : k === hs.ins ? 'in' : '')).join('');
+    const k = hs.lab + hand + rows.join('');
+    if (k === key) return; key = k;
+    $('hdLab').textContent = hs.lab; $('hdHand').innerHTML = hand; $('hdTurns').innerHTML = rows.join('');
+  }
+  const finalState = () => { Object.assign(hs, { phase: 'done', open: new Set([1, 2, 3, 4, 5, 6, 7, 8]), cur: null, hand: HT.H[0], out: -1, ins: -1, lab: '처음 손패(배패)까지 되짚음' }); key = ''; render(HEND); };
+  finalState();  // 재생 전에는 다 되짚은 끝 상태
+  const btn = $('hdPlay'), prog = $('hdProg');
+  let timer = 0, run = 0;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function backCalc(id) {
+    hs.phase = 'back'; hs.cur = 8; hs.open.add(8); hs.lab = '거꾸로 되짚는 중 · 리치 뒤는 손패 그대로'; render(HEND);
+    await sleep(1100); if (id !== run) return;
+    for (let n = 7; n >= 1; n--) {
+      const a = HT.T[n];
+      hs.cur = n; hs.open.add(n); hs.lab = `거꾸로 되짚는 중 · ${n}순 전 손패`;
+      if (a.k) {
+        hs.hand = HT.H[n]; hs.out = a.j - 1; hs.ins = -1; render(HEND);
+        await sleep(650); if (id !== run) return;
+        hs.hand = HT.H[n - 1]; hs.out = -1; hs.ins = a.k - 1; render(HEND);
+        await sleep(850); if (id !== run) return;
+      } else {
+        hs.out = -1; hs.ins = -1; render(HEND);
+        await sleep(700); if (id !== run) return;
+      }
+    }
+    finalState();
+    btn.innerHTML = '↻ 다시 재생 <small>2배속 · 약 30초</small>'; btn.hidden = false;
+  }
+  function tick(id) {
+    const t = hv.currentTime;
+    render(t);
+    prog.style.width = Math.min(100, t / HEND * 100) + '%';
+    if (t >= HEND - 0.05 || hv.ended) { clearInterval(timer); hv.pause(); render(HEND); backCalc(id); }
+  }
+  btn.addEventListener('click', () => {
+    const id = ++run;
+    btn.hidden = true; prog.style.width = '0%';
+    Object.assign(hs, { phase: 'read', open: new Set(), cur: null, hand: HT.H[7], out: -1, ins: -1, lab: FIRST }); key = ''; render(0);
+    const go = () => { hv.currentTime = 0; hv.playbackRate = RATE; hv.play().catch(() => { btn.hidden = false; }); clearInterval(timer); timer = setInterval(() => tick(id), 120); };
+    if (hv.readyState >= 1) go(); else { hv.preload = 'auto'; hv.addEventListener('loadedmetadata', go, {once: true}); hv.load(); }
   });
 })();
 </script>
