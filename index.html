@@ -551,6 +551,43 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
   .dia-scroll .ag-map{min-width:700px}
   .dia-scroll.card{padding:14px!important}
 }
+/* 판 중 기록(체험 4번째 장면과 같은 구성) */
+.dh{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:22px;align-items:start}
+.dh-vid{position:relative;border-radius:16px;overflow:hidden;background:#0e1a16;aspect-ratio:16/10}
+.dh-vid video{display:block;width:100%;height:100%;object-fit:cover}
+.dh-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:999px;background:#c3e66e;color:#0e2620;font:inherit;font-size:16px;font-weight:800;padding:12px 22px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);line-height:1.3}
+.dh-play small{display:block;font-size:12px;font-weight:600;opacity:.75}
+.dh-play[hidden]{display:none}
+.dh-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
+.dh-bar i{display:block;height:100%;width:0;background:#c3e66e}
+.dh-rec{background:#16211d;border:2px solid #2e4a40;border-radius:16px;padding:16px;color:#eef2ea;display:flex;flex-direction:column;gap:14px}
+.dh-h{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #2e4a40;padding-bottom:8px}
+.dh-h b{font-size:18px}
+.dh-h span{margin-left:auto;font-size:13.5px;color:#c3e66e;font-weight:700}
+.dh-sec{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:start}
+.dh-sec>em{font-style:normal;font-size:14px;font-weight:800;color:#c3e66e;padding-top:4px;border-right:3px solid #2e4a40;min-height:100%}
+.dh-rows{display:flex;flex-direction:column;gap:6px}
+.dh-row{display:grid;grid-template-columns:58px 1fr;gap:6px;align-items:start}
+.dh-row>small{font-size:12px;color:#a9b8b0;line-height:1.25;white-space:nowrap}
+.dh-row>small b{display:block;font-size:14px;color:#eef2ea}
+.dh-tls{display:flex;flex-wrap:wrap;gap:2px;min-height:28px;align-items:flex-end}
+.dh-t{flex:0 0 auto;display:block;width:20px;height:27px;background:url(tour/tiles_fl.png) no-repeat;background-size:3700% 100%}
+.dh-t.ri{transform:rotate(90deg);margin:0 4px;filter:drop-shadow(0 0 2px #c3e66e) drop-shadow(0 0 1px #c3e66e)}
+.dh-t.gone{opacity:.28}
+.dh-t.new{animation:dhnew .9s ease}
+.dh-t.ri.new{animation:none}
+@keyframes dhnew{0%{transform:translateY(-6px);filter:drop-shadow(0 0 4px #c3e66e)}100%{transform:none;filter:none}}
+.dh-meld{display:flex;align-items:center;gap:2px}
+.dh-meld i.from{font-style:normal;font-size:12px;color:#a9b8b0;margin-left:8px}
+.dh-none{font-size:13px;color:#7d8f86;padding-top:4px}
+.dh-rch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dh-rch div{border:2px solid #3a5248;border-radius:9px;padding:5px 3px;text-align:center;font-size:12px;color:#8fa39a;transition:.35s}
+.dh-rch div b{display:block;font-size:13px;color:#c9d4cd}
+.dh-rch div.on{background:#c3e66e;border-color:#c3e66e;color:#0e2620}
+.dh-rch div.on b{color:#0e2620}
+.dh-dora{display:flex;align-items:center;gap:10px;font-size:13px;color:#a9b8b0}
+.dh-foot{margin-top:auto;font-size:12px;color:#7d8f86;line-height:1.45}
+@media (max-width:900px){.dh{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1020,16 +1057,6 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
       </div>
     </div>
 
-    <div class="sub">
-      <div class="sub-h rv"><span class="tag">DURING THE HAND</span><h3>이긴 순간(화료)의 사진 한 장으로 부족한 것은 판 중에 미리 읽어 둡니다</h3><p>선언(리치) 여부, 가져온 묶음(울기), 보너스 표시패(도라 표시패)는 점수에 들어가지만 마지막 사진 한 장에서는 빠지거나 잘못 읽히기 쉽습니다. 그래서 펠트 격자로 탁자를 나눠 두고, 판 중에 구역마다 따로 읽습니다.</p></div>
-      <div class="grid g2">
-          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="천 색, 가운데 기기, 패산 위치로 탁자 구역을 나누는 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#eef2ee"/><rect x="96" y="10" width="160" height="160" rx="10" fill="#2a6e55"/><g stroke="#c3e66e" stroke-width="1.6" stroke-dasharray="5 4"><line x1="138" y1="10" x2="138" y2="170"/><line x1="214" y1="10" x2="214" y2="170"/><line x1="96" y1="52" x2="256" y2="52"/><line x1="96" y1="128" x2="256" y2="128"/></g><rect x="150" y="60" width="52" height="7" rx="2" fill="#f2b8c6"/><rect x="150" y="113" width="52" height="7" rx="2" fill="#f2b8c6"/><rect x="160" y="74" width="32" height="32" rx="5" fill="#2b3136"/><circle cx="176" cy="90" r="7" fill="#46524e"/><g fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle"><text x="176" y="35">위 자리</text><text x="176" y="152">아래 자리</text><text x="117" y="72">왼쪽</text><text x="235" y="72">오른쪽</text></g><g font-size="10.5" fill="#18201c" font-weight="700"><text x="8" y="30">① 천 색</text><text x="8" y="94">② 가운데 기기</text><text x="8" y="150">③ 패산 위치</text></g><g stroke="#47505a" stroke-width="1.1" fill="none"><path d="M50 26 L104 22"/><path d="M76 90 L158 90"/><path d="M68 146 L150 118"/></g><rect x="262" y="66" width="52" height="48" rx="8" fill="#17513f"/><text x="288" y="86" font-size="10.5" fill="#c3e66e" font-weight="800" text-anchor="middle">구역</text><text x="288" y="101" font-size="10.5" fill="#c3e66e" font-weight="800" text-anchor="middle">자동</text></svg><span class="num-badge">1</span><h3>펠트 격자</h3><p>사람이 선을 긋던 탁자 구역을, 탁자 천의 색과 가운데 기기 · 쌓인 패의 위치로 자동으로 잡습니다.</p><div class="big">2.3<small>초</small></div><span class="cap">맞추는 시간 · 카메라가 밀려도 약 18초 뒤 복구</span></div>
-          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="가운데 기기 홈에 꽂힌 리치봉을 보는 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#2a6e55"/><rect x="112" y="26" width="120" height="116" rx="12" fill="#2b3136"/><circle cx="172" cy="84" r="17" fill="#46524e"/><rect x="137" y="36" width="70" height="9" rx="3" fill="#161a1c"/><rect x="137" y="124" width="70" height="9" rx="3" fill="#161a1c"/><rect x="122" y="50" width="10" height="68" rx="3" fill="#161a1c"/><rect x="212" y="50" width="10" height="68" rx="3" fill="#161a1c"/><rect x="213.5" y="53" width="7" height="62" rx="2.5" fill="#3a7bea"/><rect x="206" y="45" width="22" height="78" rx="6" fill="none" stroke="#c3e66e" stroke-width="2.5"/><path d="M228 60 L252 40" stroke="#c3e66e" stroke-width="1.5" fill="none"/><rect x="240" y="16" width="74" height="40" rx="7" fill="#c3e66e"/><text x="277" y="33" font-size="10.5" font-weight="800" fill="#0e2620" text-anchor="middle">막대 꽂힘</text><text x="277" y="48" font-size="10" font-weight="700" fill="#0e2620" text-anchor="middle">→ 이 자리 선언</text><rect x="14" y="136" width="16" height="22" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="32" y="136" width="16" height="22" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="50" y="136" width="16" height="22" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="68" y="139" width="22" height="16" rx="2.5" fill="#fbfaf5" stroke="#cfcabb"/><path d="M66 134 L94 162 M94 134 L66 162" stroke="#e08a7a" stroke-width="2"/><text x="14" y="114" font-size="10" fill="#dfe7e2" font-weight="600">버린 패 줄의</text><text x="14" y="128" font-size="10" fill="#dfe7e2" font-weight="600">가로 패 대신</text><text x="14" y="175" font-size="10" fill="#dfe7e2">기기의 막대로 판단</text></svg><span class="num-badge">2</span><h3>선언 막대(리치봉) 읽기</h3><p>버린 패 줄의 가로 패 대신, 가운데 기기에 꽂힌 선언 막대를 판 중에 봅니다. 카메라를 옮긴 뒤 구역을 다시 맞추지 않아 놓치던 것도 고쳤습니다.</p><div class="big">6 → 13<small>/ 16회</small></div><span class="cap">11/14 장면 재생에서 잡은 선언</span></div>
-          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="모서리 칸의 가져온 묶음을 판 중에 미리 읽는 흐름 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#eef2ee"/><path d="M196 10 H306 a8 8 0 0 1 8 8 V170 H196 Z" fill="#2a6e55"/><rect x="210" y="112" width="96" height="52" rx="6" fill="none" stroke="#c3e66e" stroke-width="2" stroke-dasharray="5 4"/><text x="258" y="106" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">모서리 칸</text><rect x="222" y="128" width="18" height="24" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="241" y="128" width="18" height="24" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="260" y="134" width="24" height="18" rx="2.5" fill="#fbfaf5" stroke="#cfcabb"/><g fill="#c2452f"><circle cx="231" cy="140" r="3"/><circle cx="250" cy="140" r="3"/><circle cx="272" cy="143" r="3"/></g><g font-size="10.5" font-weight="700"><rect x="10" y="14" width="168" height="36" rx="8" fill="#fff" stroke="#d3cfc2"/><text x="22" y="36" fill="#18201c">① 모서리 칸이 바뀌면</text><rect x="10" y="72" width="168" height="36" rx="8" fill="#17513f"/><text x="22" y="94" fill="#c3e66e">② 묶음을 미리 읽어 두기</text><rect x="10" y="130" width="168" height="36" rx="8" fill="#fff" stroke="#d3cfc2"/><text x="22" y="152" fill="#18201c">③ 이길 때는 손패만 읽기</text></g><g stroke="#2a8f6e" stroke-width="1.8" fill="none"><path d="M94 52 V68"/><path d="M94 110 V126"/><path d="M180 90 C200 90 205 120 214 126" stroke-dasharray="4 3"/></g><g fill="#2a8f6e"><path d="M89 64 L94 71 L99 64 Z"/><path d="M89 122 L94 129 L99 122 Z"/></g></svg><span class="num-badge">3</span><h3>가져온 묶음(울기) 읽기</h3><p>모서리 칸이 바뀌면 그 자리의 가져온 묶음을 판 중에 미리 읽어 두고, 이긴 순간에는 손패만 읽습니다. 위아래로 붙여 쌓은 묶음은 먼저 읽고 나중에 나눕니다.</p><div class="big">0 → 12<small>/ 12회</small></div><span class="cap">쌓아 둔 묶음에서 장수를 맞힌 수</span></div>
-          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="패산 위 표시패를 15초마다 읽어 여러 번 본 답으로 확정하는 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#eef2ee"/><rect x="40" y="12" width="240" height="48" rx="8" fill="#2a6e55"/><rect x="52" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="76" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="100" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="124" y="22" width="20" height="28" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><text x="134" y="35" font-size="9" fill="#c2452f" font-weight="800" text-anchor="middle">三</text><text x="134" y="46" font-size="9" fill="#c2452f" font-weight="800" text-anchor="middle">萬</text><rect x="120" y="18" width="28" height="36" rx="5" fill="none" stroke="#c3e66e" stroke-width="2.5"/><rect x="148" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="172" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="196" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="220" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="244" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><text x="10" y="40" font-size="10" font-weight="700" fill="#18201c">패산</text><line x1="34" y1="104" x2="286" y2="104" stroke="#d3cfc2" stroke-width="2"/><circle cx="50" cy="104" r="4.5" fill="#2a8f6e"/><rect x="31" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="50" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="50" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">0초</text><circle cx="105" cy="104" r="4.5" fill="#2a8f6e"/><rect x="86" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="105" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="105" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">15초</text><circle cx="160" cy="104" r="4.5" fill="#aeb6bd"/><rect x="141" y="76" width="38" height="20" rx="5" fill="#f1efe8" stroke="#d3cfc2"/><text x="160" y="90" font-size="10" font-weight="800" fill="#7a847e" text-anchor="middle">–</text><text x="160" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">30초</text><circle cx="215" cy="104" r="4.5" fill="#2a8f6e"/><rect x="196" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="215" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="215" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">45초</text><circle cx="270" cy="104" r="4.5" fill="#2a8f6e"/><rect x="251" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="270" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="270" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">60초</text><rect x="62" y="136" width="196" height="32" rx="8" fill="#17513f"/><text x="160" y="157" font-size="11" font-weight="800" fill="#c3e66e" text-anchor="middle">여러 번 본 답으로 확정 → 三萬</text></svg><span class="num-badge">4</span><h3>보너스 표시패(도라) 읽기</h3><p>쌓아 둔 패(패산) 위의 표시패는 판 내내 그대로라, 15초마다 고해상 장면으로 읽고 여러 번 본 답으로 확정합니다. 선언하고 이겼을 때 탁자에 내놓은 짝은 돌려 가며 읽습니다.</p><div class="big">10<small>/ 10회</small></div><span class="cap">11/07 매장에서 값이 잡힌 판</span></div>
-        </div>
-      <figure class="rv" style="max-width:720px;margin:28px auto 0"><div class="shot"><img src="img/ref_zones.jpg" width="1000" height="750" alt="판 중에 따로 읽는 구역" loading="lazy"></div><figcaption>실제 매장 사진 위에 펠트 격자로 나눈 구역입니다. 네 자리와 가운데를 나누고, 가운데 기기의 선언 막대(청록), 보너스 표시패, 버린 패 줄의 끝을 따로 봅니다.</figcaption></figure>
-    </div>
 
   </div></div>
 </section>
@@ -1070,7 +1097,21 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
         <div class="card mini rv"><h3>뒷면만 보이는 손패</h3><p>이겨서 펼친 끝 손패에서 거꾸로 되짚어 적습니다. 처음 손패는 몰라도 됩니다. 이 단계를 LLM 에이전트가 맡습니다.</p></div>
         <div class="card mini rv"><h3>판 중 버린 패 기록</h3><p>처음 보는 아홉 판에서 버린 패를 하나도 빠뜨리지 않았습니다. 태블릿에서 다시 읽혀도 같은 답입니다.</p><div class="big">421<small>/ 421장</small></div></div>
       </div>
-      <figure class="rv" style="margin-top:22px"><div class="shot"><img src="img/tour_rec.jpg" width="1600" height="983" alt="판 중에 앱이 적는 기록 — 매장 녹화와 강 · 울기 · 리치 · 도라" loading="lazy"></div><figcaption>11/14 2반장 동1국을 판 중에 적은 기록입니다. 왼쪽 매장 녹화가 지나가는 동안 버린 패(강) · 가져온 묶음(울기) · 선언(리치) · 보너스 표시패(도라)가 쌓이고, 대국이 끝나면 그대로 패보가 됩니다. 체험의 4번째 장면과 같은 값입니다.</figcaption></figure>
+      <div class="dh rv">
+        <div class="dh-vid">
+          <video id="dhVid" src="tour/game1.mp4" poster="tour/game1_poster.jpg" muted playsinline preload="none"></video>
+          <button type="button" class="dh-play" id="dhPlay">▶ 판 중 기록 재생 <small>16배속 · 약 23초</small></button>
+          <div class="dh-bar"><i id="dhProg"></i></div>
+        </div>
+        <aside class="dh-rec" aria-label="앱이 판 중에 적는 기록">
+          <div class="dh-h"><b>앱이 적는 판 기록</b><span id="dhClock">동1국</span></div>
+          <div class="dh-sec"><em>강</em><div class="dh-rows" id="dhRiver"></div></div>
+          <div class="dh-sec"><em>울기</em><div class="dh-rows" id="dhMeld"></div></div>
+          <div class="dh-sec"><em>리치</em><div class="dh-rch" id="dhRiichi"></div></div>
+          <div class="dh-sec"><em>도라</em><div class="dh-dora" id="dhDora"></div></div>
+          <div class="dh-foot">11/14 매장 2반장 동1국에서 앱이 판 중에 적은 값입니다. 시각은 왼쪽 녹화에 맞췄습니다. 이 기록이 그대로 패보의 버린 패 · 울기 · 리치 · 도라가 됩니다.</div>
+        </aside>
+      </div>
     </div>
 
     <div class="sub">
@@ -1670,6 +1711,60 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
   addEventListener('keydown', function(e){
     if(!inTour || /INPUT|TEXTAREA/.test((e.target||{}).tagName||'')) return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); fr.contentWindow.postMessage({type:'key', key:e.key}, '*'); }
+  });
+})();
+</script>
+<script>
+/* 판 중 기록 — 체험 4번째 장면과 같은 값(11/14 2반장 동1국, 앱 재생 기록의 칸별 처음 본 시각, 영상 0초 = 13:07:12.7) */
+(() => {
+  const vid = document.getElementById('dhVid'); if (!vid) return;
+  const REC = {"river":{"top":[["3z",36.3,0,null],["4z",62.3,0,null],["1z",86.3,0,null],["9s",114.3,0,null],["6s",144.3,0,null],["4z",164.3,0,null],["5s",192.3,0,null],["6z",222.3,0,null],["5z",266.3,0,276.3],["1s",336.3,0,null],["1s",366.3,0,null],["8p",396.3,0,null],["8p",422.3,0,null],["3s",450.3,0,null],["1p",468.3,0,null],["1s",494.3,0,null],["8m",540.3,0,null]],"left":[["4z",44.3,0,null],["2z",68.3,0,null],["1z",90.3,0,null],["2p",120.3,0,null],["2z",146.3,0,null],["1p",168.3,0,null],["9m",198.3,0,null],["9p",228.3,0,null],["9s",272.3,0,null],["4p",342.3,0,null],["7z",372.3,0,null],["8s",408.3,0,null],["4m",432.3,0,null],["3s",452.3,0,null],["5s",476.3,0,null],["8s",500.3,0,null]],"bottom":[["1z",48.3,0,null],["1s",74.3,0,null],["9s",96.3,0,null],["7s",126.3,0,null],["2p",152.3,0,null],["3p",174.3,0,null],["5z",204.3,0,null],["6m",240.3,1,null],["4p",276.3,0,null],["1m",344.3,0,null],["3z",374.3,0,null],["7p",410.3,0,null],["8s",438.3,0,null],["9m",456.3,0,null],["4p",480.3,0,null],["4s",500.3,0,null]],"right":[["9m",56.3,0,null],["1z",78.3,0,null],["1p",102.3,0,null],["1p",134.3,0,null],["6z",158.3,0,null],["2p",186.3,0,null],["4p",216.3,0,null],["9p",260.3,0,null],["4m",324.3,1,null],["7z",350.3,0,366.3],["5s",378.3,0,null],["6z",416.3,0,null],["0s",444.3,0,null],["6p",462.3,0,null],["3p",488.3,0,null],["7s",506.3,0,null]]},"melds":[{"side":"left","tiles":["5z","5z","5z"],"from":"top","t":276.3},{"side":"top","tiles":["7z","7z","7z"],"from":"right","t":366.3}],"riichi":{"bottom":240.3,"right":324.3},"dora":{"tile":"5m","t":174.4}};
+  const SIDES = [['top','동','박듬직'],['left','남','조성환'],['bottom','서','진준형'],['right','북','삿삐']];
+  const NAME = Object.fromEntries(SIDES.map(x => [x[0], x[1] + ' ' + x[2]]));
+  const LABEL = Object.fromEntries(SIDES.map(x => [x[0], `<b>${x[1]}</b>${x[2]}`]));
+  const TILES = '0m,0p,0s,1m,1p,1s,1z,2m,2p,2s,2z,3m,3p,3s,3z,4m,4p,4s,4z,5m,5p,5s,5z,6m,6p,6s,6z,7m,7p,7s,7z,8m,8p,8s,9m,9p,9s'.split(',');
+  const HON = {1:'東',2:'南',3:'西',4:'北',5:'白',6:'發',7:'中'}, SU = {m:'萬', p:'筒', s:'索'};
+  const tileName = c => c[1] === 'z' ? HON[+c[0]] : (c[0] === '0' ? '빨간 5' : c[0]) + SU[c[1]];
+  const tileHTML = (c, cls = '') => `<i class="dh-t ${cls}" style="background-position:${(TILES.indexOf(c) / 36 * 100).toFixed(3)}% 0" title="${tileName(c)}"></i>`;
+  const $ = id => document.getElementById(id);
+  const T0 = 2.6, T1 = 376, RATE = 16;
+  let key = '';
+  function render(now, anim) {
+    const fresh = x => anim && now - x < 2 ? ' new' : '';
+    let n = 0;
+    const river = SIDES.map(([sd]) => {
+      const tl = REC.river[sd].filter(x => x[1] <= now); n += tl.length;
+      return `<div class="dh-row"><small>${LABEL[sd]}</small><div class="dh-tls">${tl.map(x =>
+        tileHTML(x[0], (x[2] ? 'ri' : '') + (x[3] != null && x[3] <= now ? ' gone' : '') + fresh(x[1]))).join('')}</div></div>`;
+    }).join('');
+    const ms = REC.melds.filter(m => m.t <= now);
+    const meld = ms.length ? ms.map(m => `<div class="dh-row"><small>${LABEL[m.side]}</small><div class="dh-meld">${m.tiles.map(c => tileHTML(c, fresh(m.t))).join('')}<i class="from">퐁 ← ${NAME[m.from].split(' ')[0]}</i></div></div>`).join('')
+      : '<div class="dh-none">아직 없음</div>';
+    const ri = SIDES.map(([sd, w, nm]) => `<div class="${REC.riichi[sd] != null && REC.riichi[sd] <= now ? 'on' : ''}"><b>${w}</b>${nm}</div>`).join('');
+    const dora = REC.dora.t <= now ? `${tileHTML(REC.dora.tile, fresh(REC.dora.t))}<span>표시패 확정 → 도라</span>${tileHTML('6m', fresh(REC.dora.t))}` : '<span class="dh-none">표시패 읽는 중…</span>';
+    const k = river + meld + ri + dora;
+    if (k === key) return; key = k;
+    $('dhRiver').innerHTML = river; $('dhMeld').innerHTML = meld; $('dhRiichi').innerHTML = ri; $('dhDora').innerHTML = dora;
+    $('dhClock').textContent = `동1국 · 버린 패 ${n}장`;
+  }
+  render(T1, false);  // 재생 전에는 끝 상태를 보여 줌
+  const btn = $('dhPlay'), prog = $('dhProg');
+  let timer = 0;
+  function stop(done) {
+    clearInterval(timer); vid.pause();
+    if (done) { render(T1, false); prog.style.width = '100%'; }
+    btn.innerHTML = '↻ 다시 재생 <small>16배속 · 약 23초</small>'; btn.hidden = false;
+  }
+  function tick() {
+    const now = vid.currentTime;
+    render(now, true);
+    prog.style.width = Math.max(0, Math.min(100, (now - T0) / (T1 - T0) * 100)) + '%';
+    if (now >= T1 || vid.ended) stop(true);
+  }
+  btn.addEventListener('click', () => {
+    btn.hidden = true; key = ''; render(T0, false); prog.style.width = '0%';
+    const go = () => { vid.currentTime = T0; vid.playbackRate = RATE; vid.play().catch(() => stop(false)); clearInterval(timer); timer = setInterval(tick, 120); };
+    if (vid.readyState >= 1) go(); else { vid.preload = 'auto'; vid.addEventListener('loadedmetadata', go, {once: true}); vid.load(); }
   });
 })();
 </script>
