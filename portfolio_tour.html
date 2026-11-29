@@ -589,6 +589,61 @@ button{font:inherit;cursor:pointer}
 .ht.now{background:#22352d;border:1px solid #c3e66e}
 .ht.now .q{color:#c3e66e}
 
+
+/* ---------- AI 리뷰: 해설 과정 · 수비 ---------- */
+.scr-x{background:#0e1a16}
+.xleft{position:absolute;left:30px;top:70px;width:670px;bottom:40px;display:flex;flex-direction:column;gap:14px}
+.xleft .xlab{font-size:19px;font-weight:800;color:#c3e66e}
+.xleft .xlab small{display:block;font-size:15px;font-weight:500;color:#a9b8b0;margin-top:2px}
+.xboard{height:560px;width:auto;border-radius:14px;align-self:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.scr-x .rec{opacity:1;transform:none;gap:12px}
+.stg{border-radius:14px;background:#1c2a25;padding:12px 14px;opacity:0;transform:translateY(10px)}
+.scr.on .stg{animation:stgin .5s ease forwards}
+.scr.on .stg.s2{animation-delay:1.1s} .scr.on .stg.s3{animation-delay:2.6s}
+.scr.on .stg.s1{animation-delay:.2s}
+@keyframes stgin{to{opacity:1;transform:none}}
+.stg h4{margin:0 0 8px;font-size:15px;color:#c3e66e;display:flex;align-items:center;gap:8px}
+.stg h4 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c3e66e;color:#0e2620;font-size:13px}
+.stg h4 small{margin-left:auto;color:#a9b8b0;font-size:13px;font-weight:600}
+.xf{display:flex;align-items:center;gap:6px;font-size:14.5px;color:#dfe7e2;margin:4px 0;flex-wrap:wrap}
+.xf .tl{width:22px;height:29px}
+.xf .k{color:#a9b8b0;min-width:52px}
+.xf b{color:#fff}
+.xf .xbad{color:#ff9a86;font-weight:800} .xf .xgood{color:#c3e66e;font-weight:800}
+.xllm{font-size:16px;line-height:1.6;color:#f2efe6}
+.xllm mark{background:rgba(232,199,128,.22);color:#f4d590;border-radius:4px;padding:0 3px}
+.xchk{display:flex;flex-wrap:wrap;gap:6px}
+.xchk span{font-size:13.5px;border:1px solid #3d5a4c;border-radius:999px;padding:3px 10px;color:#dfe7e2}
+.xchk span::after{content:" ✓";color:#c3e66e;font-weight:800}
+.pass{margin-top:8px;font-size:14px;color:#a9b8b0}
+.pass b{color:#c3e66e}
+.down{text-align:center;color:#5d7268;font-size:13px;margin:-4px 0}
+/* 수비 */
+.thr{background:#1c2a25;border-radius:14px;padding:14px 16px}
+.thr h4{margin:0 0 10px;font-size:17px;color:#fff}
+.thr h4 span{color:#ff9a86}
+.thr .row{display:flex;gap:3px;align-items:flex-end}
+.thr .row .tl{width:30px;height:40px}
+.thr .row .tl.ri{transform:rotate(90deg);margin:0 6px}
+.thr .row .tl.gb{filter:drop-shadow(0 0 3px #6fd07f) drop-shadow(0 0 3px #6fd07f)}
+.thr p{margin:10px 0 0;font-size:14.5px;color:#a9b8b0;line-height:1.55}
+.thr p b{color:#6fd07f}
+.thr.win h4 span{color:#c3e66e}
+.rk{background:#1c2a25;border-radius:14px;padding:12px 12px 10px}
+.rk h4{margin:0 0 10px;font-size:16px;color:#fff;display:flex;gap:8px;align-items:baseline}
+.rk h4 small{font-size:13.5px;color:#a9b8b0;font-weight:500}
+.rkrow{display:flex;gap:3px}
+.rkt{display:flex;flex-direction:column;align-items:center;gap:3px;width:31px}
+.rkt .tl{width:30px;height:40px}
+.rkt .rkbar{width:26px;height:5px;border-radius:3px}
+.rkt em{font-style:normal;font-size:11.5px;font-weight:800;color:#dfe7e2;white-space:nowrap}
+.rkt.ract .tl{filter:drop-shadow(0 0 3px #e8c780) drop-shadow(0 0 2px #e8c780);transform:translateY(-4px)}
+.rkt.rbest .tl{filter:drop-shadow(0 0 3px #6fd07f) drop-shadow(0 0 2px #6fd07f)}
+.rkline{margin-top:10px;font-size:14px;color:#dfe7e2;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rkline .tl{width:20px;height:27px}
+.rkline .y{color:#e8c780;font-weight:800} .rkline .g{color:#6fd07f;font-weight:800}
+.scr.on .rk{animation:stgin .5s ease both} .scr.on .rk.r2{animation-delay:.8s}
+
 /* ---------- 11-29 검토 반영 ---------- */
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .me-card{display:none;margin-bottom:6px;padding:14px 16px;border-radius:14px;background:var(--felt2);border:1px solid var(--onl)}
@@ -804,6 +859,55 @@ button{font:inherit;cursor:pointer}
             </div>
           </div>
 
+          <!-- ===== 03 해설이 만들어지는 과정(동1국 3순 — 운영 해설 라우트 실제 응답 11-29, metrics 표 15-21) ===== -->
+          <div class="scr scr-x" data-s="explain">
+            <div class="xleft">
+              <div class="xlab">동1국 3순 · 플레이어 4<small>이 차례의 판과 손패입니다. 1통을 버렸습니다.</small></div>
+              <img class="xboard" src="tour/r11_review_board.jpg" width="693" height="728" alt="동1국 3순 복기 판">
+            </div>
+            <aside class="rec" aria-label="해설이 만들어지는 과정">
+              <div class="rec-h"><b>해설이 만들어지는 과정</b><span>3순 · 실제 응답</span></div>
+              <div class="stg s1"><h4><i>1</i>앱 코드가 계산한 사실<small>LLM은 계산하지 않음</small></h4>
+                <div class="xf"><span class="k">버린 패</span><i class="tl" data-t="1p"></i> → <b>2샹텐</b> · 유효패 45장 <span class="xbad">큰 실수</span></div>
+                <div class="xf"><span class="k">최선</span><i class="tl" data-t="6m"></i> → <b>1샹텐</b> · 유효패 8장 <span class="xgood">(또는 9통)</span></div>
+                <div class="xf"><span class="k">모양</span>버린 1통 = 변짱(1 · 2통) · 6만 = 뜬 패</div>
+              </div>
+              <div class="down">↓ 이 숫자만 보냄 · 이름과 사진은 보내지 않음</div>
+              <div class="stg s2"><h4><i>2</i>LLM이 쓴 해설<small>Gemini 3.8 Flash</small></h4>
+                <div class="xllm">"패효율 기준 큰 실수다. 뜬 패인 <mark>[6만]</mark>을 버리면 <mark>1샹텐</mark>이 되었으나, 변짱인 <mark>[1통]</mark>을 버려 <mark>2샹텐</mark>으로 물러섰다. 버린 뒤 유효패는 <mark>45장</mark>이 되었다."</div>
+              </div>
+              <div class="down">↓</div>
+              <div class="stg s3"><h4><i>3</i>코드가 글을 사실표와 대조<small>패 이름 · 숫자</small></h4>
+                <div class="xchk"><span>[6만]</span><span>[1통]</span><span>1샹텐</span><span>2샹텐</span><span>45장</span></div>
+                <div class="pass"><b>첫 시도에 통과 · 7.6초.</b> 틀린 패 · 숫자가 있으면 다시 쓰게 하고, 또 틀리면 코드가 만든 문장으로 바꿉니다.</div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- ===== 03 수비 판단(동1국 8 · 9순 — 앱 계산값 reviewPaifu withEngine + 화면 보정, 11-29 tool/_tmp_tour_risk.dart) ===== -->
+          <div class="scr scr-x" data-s="defense">
+            <div class="xleft" style="top:110px;gap:16px">
+              <div class="thr"><h4><span>서 · 플레이어 3</span>이 리치했습니다</h4>
+                <div class="row"><i class="tl" data-t="1z"></i><i class="tl" data-t="1s"></i><i class="tl" data-t="9s"></i><i class="tl" data-t="7s"></i><i class="tl" data-t="2p"></i><i class="tl" data-t="3p"></i><i class="tl" data-t="5z"></i><i class="tl ri gb" data-t="6m"></i></div>
+                <p>리치 선언패 6만은 <b>현물</b>입니다. 리치한 사람이 이미 버린 패라, 그 사람에게는 쏘이지 않습니다.</p></div>
+              <div class="thr"><h4><span>남 · 플레이어 2</span>도 白을 퐁했습니다</h4>
+                <div class="row"><i class="tl" data-t="5z"></i><i class="tl" data-t="5z"></i><i class="tl" data-t="5z"></i></div>
+                <p>가져온 묶음이 있는 자리도 위협으로 셉니다. 그래서 9순에는 6만도 "모두에게 안전" 하지 않습니다.</p></div>
+              <div class="thr win"><h4><span>결과</span> — 위험을 안고 밀어서 이겼습니다</h4>
+                <p style="margin-top:0">9순에 리치하고 끝까지 버텨, 동 플레이어 1의 8만으로 론. 복기는 이런 차례를 패효율 등급에서 빼고, 위험 숫자만 보여 줍니다.</p></div>
+            </div>
+            <aside class="rec" aria-label="버린 패마다 쏘일 위험">
+              <div class="rec-h"><b>버린 패마다 쏘일 위험</b><span>앱 계산 · %</span></div>
+              <div class="rk"><h4>8순 <small>1샹텐 · 리치 상대 1명</small></h4>
+                <div class="rkrow"><div class="rkt"><i class="tl" data-t="1m"></i><span class="rkbar" style="background:#e0965a"></span><em>7.3</em></div><div class="rkt"><i class="tl" data-t="2m"></i><span class="rkbar" style="background:#e0965a"></span><em>8.5</em></div><div class="rkt"><i class="tl" data-t="3m"></i><span class="rkbar" style="background:#e8c780"></span><em>5.2</em></div><div class="rkt"><i class="tl" data-t="4m"></i><span class="rkbar" style="background:#d9574a"></span><em>11.3</em></div><div class="rkt rbest"><i class="tl" data-t="6m"></i><span class="rkbar" style="background:#5fb36b"></span><em>안전</em></div><div class="rkt"><i class="tl" data-t="7m"></i><span class="rkbar" style="background:#e0965a"></span><em>8.7</em></div><div class="rkt"><i class="tl" data-t="7p"></i><span class="rkbar" style="background:#e0965a"></span><em>8.7</em></div><div class="rkt"><i class="tl" data-t="7p"></i><span class="rkbar" style="background:#e0965a"></span><em>8.7</em></div><div class="rkt ract"><i class="tl" data-t="9p"></i><span class="rkbar" style="background:#e0965a"></span><em>7.3</em></div><div class="rkt"><i class="tl" data-t="2s"></i><span class="rkbar" style="background:#e0965a"></span><em>8.5</em></div><div class="rkt"><i class="tl" data-t="3s"></i><span class="rkbar" style="background:#e0965a"></span><em>8.7</em></div><div class="rkt"><i class="tl" data-t="4s"></i><span class="rkbar" style="background:#8fc4a8"></span><em>2.6</em></div><div class="rkt"><i class="tl" data-t="6s"></i><span class="rkbar" style="background:#e0965a"></span><em>7.1</em></div><div class="rkt"><i class="tl" data-t="8s"></i><span class="rkbar" style="background:#e8c780"></span><em>3.2</em></div></div>
+                <div class="rkline">버림 <i class="tl" data-t="9p"></i> <span class="y">약 7.3%</span> · 가장 안전 <i class="tl" data-t="6m"></i> <span class="g">모두에게 안전</span></div></div>
+              <div class="rk r2"><h4>9순 <small>텐파이 · 리치 선언</small></h4>
+                <div class="rkrow"><div class="rkt"><i class="tl" data-t="1m"></i><span class="rkbar" style="background:#e0965a"></span><em>6.2</em></div><div class="rkt"><i class="tl" data-t="2m"></i><span class="rkbar" style="background:#e0965a"></span><em>7.4</em></div><div class="rkt"><i class="tl" data-t="3m"></i><span class="rkbar" style="background:#e8c780"></span><em>4.7</em></div><div class="rkt ract"><i class="tl" data-t="4m"></i><span class="rkbar" style="background:#d9574a"></span><em>9.6</em></div><div class="rkt"><i class="tl" data-t="6m"></i><span class="rkbar" style="background:#8fc4a8"></span><em>1.5</em></div><div class="rkt"><i class="tl" data-t="7m"></i><span class="rkbar" style="background:#e0965a"></span><em>8.2</em></div><div class="rkt"><i class="tl" data-t="7p"></i><span class="rkbar" style="background:#e8c780"></span><em>4.1</em></div><div class="rkt"><i class="tl" data-t="7p"></i><span class="rkbar" style="background:#e8c780"></span><em>4.1</em></div><div class="rkt"><i class="tl" data-t="2s"></i><span class="rkbar" style="background:#e0965a"></span><em>7.4</em></div><div class="rkt"><i class="tl" data-t="3s"></i><span class="rkbar" style="background:#e0965a"></span><em>8.2</em></div><div class="rkt"><i class="tl" data-t="4s"></i><span class="rkbar" style="background:#e8c780"></span><em>3.2</em></div><div class="rkt"><i class="tl" data-t="6s"></i><span class="rkbar" style="background:#e8c780"></span><em>6.0</em></div><div class="rkt rbest"><i class="tl" data-t="7s"></i><span class="rkbar" style="background:#8fc4a8"></span><em>1.2</em></div><div class="rkt"><i class="tl" data-t="8s"></i><span class="rkbar" style="background:#e8c780"></span><em>3.3</em></div></div>
+                <div class="rkline">리치 선언패 <i class="tl" data-t="4m"></i> <span class="y">약 9.6%</span> · 가장 안전 <i class="tl" data-t="7s"></i> <span class="g">1.2%</span></div></div>
+              <div class="rec-foot">위험 %는 엔진 값을 온라인 상위권 대국 200판으로 보정한 값입니다. 처음 보는 599판에서 예측 2.25% · 실제 2.27%였습니다.</div>
+            </aside>
+          </div>
+
           <!-- ===== 04 앱 안 브라우저 — 기록 사이트 입력 칸 ===== -->
           <div class="scr light" data-s="mavely">
             <div class="sbar dark">2:33 &nbsp;11월 14일 토요일<span class="r">◔ ▾ <span class="bat">72</span></span></div>
@@ -936,7 +1040,17 @@ button{font:inherit;cursor:pointer}
     { c:3, s:'review', tag:'03 · AI 리뷰',
       title:'무엇이 더 나았는지 알려 줍니다',
       body:'3순에 1통을 버려 완성에서 한 걸음 멀어졌습니다. 6만이나 9통이 최선이었습니다.',
-      hlSel:['.rv-card'], next:'04 기록 자동화 ▶' },
+      hlSel:['.rv-card'], next:'해설 보기 ▶' },
+
+    { c:3, s:'explain', tag:'03 · AI 리뷰 — 해설',
+      title:'숫자는 코드가, 글은 LLM이, 검사는 다시 코드가',
+      body:'앱이 계산한 사실표만 LLM에 보내 2~3문장 해설을 받습니다. 글에 나온 패 이름과 숫자는 코드가 사실표와 다시 맞춰 봅니다. 동1국 사실표를 운영 서버 해설 기능에 보내 받은 실제 응답입니다.',
+      next:'수비 보기 ▶' },
+
+    { c:3, s:'defense', tag:'03 · AI 리뷰 — 수비',
+      title:'상대가 리치하면, 버릴 패마다 쏘일 위험을 셉니다',
+      body:'플레이어 3이 리치한 뒤의 두 차례입니다. 8순에 버린 9통은 약 7.3%, 손에 있던 6만은 모두에게 안전했습니다. 9순에는 9.6%짜리 4만으로 리치해 밀었고, 이 판을 이겼습니다.',
+      next:'04 기록 자동화 ▶' },
 
     { c:4, s:'mavely', tag:'04 · 기록 자동화', enter:'fill',
       title:'기록 사이트 입력은 앱이 채웁니다',
@@ -1117,6 +1231,9 @@ button{font:inherit;cursor:pointer}
       hint.className = 'hint ' + pos;
     }
   }
+
+  // 정적 HTML 의 패(data-t) 를 그림 묶음 위치로
+  document.querySelectorAll('.tl[data-t]').forEach(e => { e.style.backgroundPosition = `${(TILES.indexOf(e.dataset.t) / 36 * 100).toFixed(3)}% 0`; e.title = tileName(e.dataset.t); });
 
   function showScreen(name, st) {
     let shown = null;
