@@ -528,6 +528,9 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 .how3-h a{font-size:14px;font-weight:700;color:var(--green);text-decoration:none;margin-left:auto}
 .how3 .rule-card{padding:20px}
 .how3 .rule-card h3{font-size:16.5px}
+.how3{scroll-margin-top:80px}
+.how3-lede{margin:-8px 0 18px;color:var(--ink2);font-size:15px}
+.how3 .rule-card p{font-size:14.5px;line-height:1.6}
 /* 코드 한 토막 */
 pre.code{margin:0;background:#0b1512;color:#d8e6dd;border-radius:12px;padding:16px 18px;font:13px/1.6 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-x:auto;white-space:pre}
 pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
@@ -641,15 +644,28 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
       </a>
     </div>
 
-    <div class="how3">
-      <div class="how3-h rv"><span class="sub-h" style="margin:0"><span class="tag">HOW I WORK</span></span><h3>네 기능 모두 이 규칙 셋으로 만들고 쟀습니다</h3><a href="#how">규칙 여섯 개와 그 계기 보기 →</a></div>
+    <div class="how3" id="how">
+      <div class="how3-h rv"><span class="sub-h" style="margin:0"><span class="tag">HOW I WORK</span></span><h3>숫자를 부풀리지 않으려고 지킨 규칙 여섯 개</h3></div>
+      <p class="how3-lede rv">네 기능 모두 이 규칙대로 만들고 쟀습니다. 대부분 한 번 틀리고 나서 생긴 규칙입니다.</p>
       <div class="grid g3">
-        <div class="card rule-card rv"><span class="n">RULE 01</span><h3>고른 자료와 채점하는 자료를 나눕니다</h3>
-          <div class="evi"><span>고른 6장 <b>12 / 12</b></span><i>→</i><span class="bad">매장 사진 15장 <b>0 / 15</b></span></div></div>
-        <div class="card rule-card rv"><span class="n">RULE 02</span><h3>합격 기준은 재기 전에 적습니다</h3>
-          <div class="evi"><span>결과를 본 뒤에는 기준을 바꾸지 않습니다</span></div></div>
-        <div class="card rule-card rv"><span class="n">RULE 04</span><h3>책상의 숫자를 매장에서 다시 잽니다</h3>
-          <div class="evi"><span>준비한 사진 <b>12 / 12</b></span><i>→</i><span class="bad">매장 <b>5 / 10</b></span></div></div>
+        <div class="card rule-card rv"><span class="n">RULE 01</span><h3>연습한 사진으로 시험 보지 않습니다</h3>
+          <p>설정을 고를 때 본 사진으로 채점하면 실제보다 잘 나옵니다. 채점용 사진은 따로 떼어 둡니다.</p>
+          <div class="evi"><span>고를 때 본 6장 <b>12 / 12</b></span><i>→</i><span class="bad">처음 보는 매장 사진 15장 <b>0 / 15</b></span></div></div>
+        <div class="card rule-card rv"><span class="n">RULE 02</span><h3>합격선은 재기 전에 정합니다</h3>
+          <p>결과를 보고 나서 기준을 낮추면 무엇이든 통과합니다. 기준을 먼저 적고, 못 넘으면 쓰지 않습니다.</p>
+          <div class="evi"><span class="bad">기준을 못 넘어 버린 학습 설정 <b>2 / 3</b></span></div></div>
+        <div class="card rule-card rv"><span class="n">RULE 03</span><h3>뺄 사진도 채점 전에 정합니다</h3>
+          <p>틀린 사진만 골라 빼면 점수가 오릅니다. 빼는 기준을 먼저 정하고, 새 사진은 결과 말고 사진만 보고 판단합니다.</p>
+          <div class="evi"><span>빼는 기준 · 손이나 팔이 패를 가린 사진</span></div></div>
+        <div class="card rule-card rv"><span class="n">RULE 04</span><h3>집에서 잰 숫자는 매장에서 다시 잽니다</h3>
+          <p>준비한 사진에서 잘 되던 것이 실제 매장의 조명 · 각도에서는 달랐습니다.</p>
+          <div class="evi"><span>점수 판독 · 준비한 사진 <b>12 / 12</b></span><i>→</i><span class="bad">매장 <b>5 / 10</b></span></div></div>
+        <div class="card rule-card rv"><span class="n">RULE 05</span><h3>실패한 실험도 지우지 않습니다</h3>
+          <p>같은 실패를 두 번 하지 않으려고, 못 풀었거나 접은 문제도 문제 · 해결 기록에 남깁니다.</p>
+          <div class="evi"><span>기록 <b>88</b>항목 · 아직 못 푼 것 13 · 접은 것 5</span></div></div>
+        <div class="card rule-card rv"><span class="n">RULE 06</span><h3>내가 잘못 짚은 것도 적습니다</h3>
+          <p>모델이 빨간 5를 못 읽는다고 닷새 동안 믿었는데, 확대해 보니 정답표가 틀려 있었습니다.</p>
+          <div class="evi"><span>틀린 점수를 그대로 반영한 횟수 <b>5 → 1</b>건</span></div></div>
       </div>
     </div>
   </div>
@@ -1504,35 +1520,6 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
       <div class="rv"><b>33</b><span>날짜별 개발일지</span></div>
       <div class="rv"><b>1,767</b><span>앱 자동 시험</span></div>
       <div class="rv"><b>636</b><span>서버 자동 시험</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 09 일하는 방식 -->
-<section class="sec" id="how" data-dot="일하는 방식">
-  <div class="wrap">
-    <p class="eyebrow rv">How I Work <i>· 일하는 방식</i></p>
-    <h2 class="title rv">네 기능에 공통으로 깔린 규칙은, <em>대부분 한 번씩 틀리고 나서</em> 생겼습니다</h2>
-    <p class="lede rv">규칙마다 그 규칙을 만들게 한 일이 있습니다. 위는 규칙, 숫자는 그 일입니다.</p>
-    <div class="grid g3">
-      <div class="card rule-card rv"><span class="n">RULE 01</span><h3>고른 자료와 채점하는 자료를 나눕니다</h3>
-        <div class="evi"><span>고른 6장 채점 <b>12 / 12</b></span><i>→</i><span class="bad">매장 사진 15장 채점 <b>0 / 15</b></span></div>
-        <p>같은 사진으로 고르고 채점하면 숫자가 부풀었습니다.</p></div>
-      <div class="card rule-card rv"><span class="n">RULE 02</span><h3>합격 기준은 재기 전에 적습니다</h3>
-        <div class="evi"><span class="bad">"불채택"으로 남은 학습 설정 <b>2 / 3</b></span></div>
-        <p>결과를 본 뒤에는 기준을 바꾸지 않았습니다. 그래서 실패도 그대로 남았습니다.</p></div>
-      <div class="card rule-card rv"><span class="n">RULE 03</span><h3>뺄 사진은 결과를 보기 전에 정합니다</h3>
-        <div class="evi"><span>뺄 사진 기준 · 손이나 팔이 패를 가린 사진</span></div>
-        <p>목록은 하나로 관리하고, 새 사진은 사진만 보고 판단합니다.</p></div>
-      <div class="card rule-card rv"><span class="n">RULE 04</span><h3>책상의 숫자를 매장에서 다시 잽니다</h3>
-        <div class="evi"><span>선언 막대 · 준비한 사진 <b>6 / 6</b></span><i>→</i><span class="bad">실제 대국 <b>0 / 5</b></span></div>
-        <p>점수 판독도 12/12회 · 8.7초가 매장에서 5/10회 · 17.3초였습니다.</p></div>
-      <div class="card rule-card rv"><span class="n">RULE 05</span><h3>채택하지 않은 실험도 같은 표에 남깁니다</h3>
-        <div class="evi"><span><b>88</b>항목 문제 · 해결 기록 — 미해결 · 불채택 13 · 폐기 5</span></div>
-        <p>같은 실험을 두 번 하지 않기 위해서입니다.</p></div>
-      <div class="card rule-card rv"><span class="n">RULE 06</span><h3>잘못 짚은 원인과 틀린 정답도 적습니다</h3>
-        <div class="evi"><span>틀린 자동 반영 <b>5 → 1</b>건</span></div>
-        <p>닷새 동안 "체계적 오류"로 다룬 빨간 5 오독은, 확대해 보니 정답이 틀린 것이었습니다.</p></div>
     </div>
   </div>
 </section>
