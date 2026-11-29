@@ -4,14 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>진준형 포트폴리오 — 오프라인 마작을 위한 AI</title>
-<meta name="description" content="탁자 위 카메라 한 대로 오프라인 마작의 점수 계산, 대국 기록, 복기, 전적 정리를 대신하는 1인 프로젝트">
+<meta name="description" content="진준형 · AI 엔지니어(에이전트) 지원. 탁자 위 카메라 한 대로 오프라인 마작의 점수 계산, 대국 기록, 복기, 전적 정리를 대신하는 1인 프로젝트">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="진준형 포트폴리오">
+<meta property="og:title" content="진준형 · AI 엔지니어(에이전트) 포트폴리오 — 오프라인 마작을 위한 AI">
+<meta property="og:description" content="탁자 위 카메라 한 대로 점수 계산 · 자동 패보 · AI 리뷰 · 기록 자동화. 직접 학습한 모델 3개와 LangGraph + LLM 에이전트, 매장 4회 방문으로 잰 1인 프로젝트입니다.">
+<meta property="og:url" content="https://jjh7757.github.io/mahjong-portfolio/">
+<meta property="og:image" content="https://jjh7757.github.io/mahjong-portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jjh7757.github.io/mahjong-portfolio/img/og.jpg">
+<meta name="theme-color" content="#0e2620">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2620'/%3E%3Crect x='14' y='8' width='36' height='48' rx='6' fill='%23fbfaf5' stroke='%23c3e66e' stroke-width='3'/%3E%3Cpath d='M32 17v30M22 25h20v12H22z' stroke='%23c2452f' stroke-width='4.5' fill='none'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   --felt:#0e2620; --felt2:#13332a; --felt3:#1a4136;
-  --on:#f2f0e6; --on2:#b8c4bc; --on3:#82928a; --onl:rgba(242,240,230,.12);
-  --paper:#f5f3ec; --card:#ffffff; --ink:#18201c; --ink2:#46504a; --muted:#7a847e; --line:#e3e0d5; --line2:#d3cfc2;
-  --green:#17513f; --green2:#2a8f6e; --green-soft:#e4f1eb;
+  --on:#f2f0e6; --on2:#b8c4bc; --on3:#9aaba2; --onl:rgba(242,240,230,.12);
+  --paper:#f5f3ec; --card:#ffffff; --ink:#18201c; --ink2:#46504a; --muted:#5f6963; --line:#e3e0d5; --line2:#d3cfc2;
+  --green:#17513f; --green2:#1f7054; --green-soft:#e4f1eb;
   --lime:#c3e66e; --lime-soft:#eef6d8;
   --red:#c2452f; --amber:#a4520a;
   --r:16px; --wrap:1120px;
@@ -22,7 +36,7 @@ body{margin:0;background:var(--paper);color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
   font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 
@@ -441,14 +455,60 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 .top.away{transform:translateY(-100%)}
 .progress.away,.dots.away{opacity:0;pointer-events:none}
 .dots{transition:opacity .3s}
+
+/* ---------- 11-29 검토 반영 ---------- */
+.brand{letter-spacing:.02em;font-size:15px}
+.hero .eyebrow{color:var(--lime)} .hero .eyebrow i{color:var(--on2)}
+.hero .stack{font-size:14px;color:var(--on2);margin:0 0 28px;max-width:600px;border-left:2px solid var(--lime);padding-left:12px}
+.hero .btns a[href^="mailto"]{white-space:nowrap}
+/* 키보드 초점 */
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.sec:not(.dark) :focus-visible,.case-body :focus-visible{outline-color:var(--green)}
+/* 작은 글씨 하한 12px */
+.dots a span,.sub-h .tag,.pair b,.vnode .lab,.hnode .k,.rung .step,.sw-v small,.ba-box .k,.trio b,.tl-item h3 small,.scroll-cue{font-size:12px}
+.sw-q span,.sw-v span{font-size:12.5px}
+/* 모바일 메뉴 */
+.menu-btn{display:none;margin-left:auto;font:inherit;font-size:14px;font-weight:700;color:var(--on);background:transparent;border:1px solid var(--onl);border-radius:999px;padding:7px 14px;cursor:pointer}
+.menu-btn span{margin-left:4px;color:var(--lime)}
+/* 구성도: 좁은 화면에서는 옆으로 밀어 보기 */
+.dia-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dia-hint{display:none;font-size:13px;color:var(--muted);margin:0 0 10px}
+/* 일하는 방식 요약(개요 바로 아래) */
+.how3{margin-top:56px}
+.how3-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.how3-h h3{margin:0;font-size:clamp(19px,2vw,23px);font-weight:800}
+.how3-h a{font-size:14px;font-weight:700;color:var(--green);text-decoration:none;margin-left:auto}
+.how3 .rule-card{padding:20px}
+.how3 .rule-card h3{font-size:16.5px}
+/* 코드 한 토막 */
+pre.code{margin:0;background:#0b1512;color:#d8e6dd;border-radius:12px;padding:16px 18px;font:13px/1.6 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-x:auto;white-space:pre}
+pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
+.model-chip{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);margin-left:6px;vertical-align:2px;white-space:nowrap}
+.dark .model-chip{background:rgba(195,230,110,.16);color:var(--lime)}
+.code-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.code-links a{font-size:13.5px;font-weight:700;color:var(--green);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;background:var(--card)}
+.code-links a:hover{border-color:var(--green2)}
+@media (max-width:720px){
+  .menu-btn{display:inline-block}
+  .top .wrap{gap:12px}
+  .nav{display:none;position:fixed;top:60px;left:0;right:0;flex-direction:column;gap:2px;padding:10px 16px 16px;
+    background:rgba(14,38,32,.97);border-bottom:1px solid var(--onl);max-height:calc(100vh - 60px);overflow-y:auto}
+  .nav.open{display:flex}
+  .nav a{font-size:16px;padding:12px 14px;border-radius:10px}
+  .dia-hint{display:block}
+  .dia-scroll .archsvg{min-width:900px}
+  .dia-scroll .ag-map{min-width:700px}
+  .dia-scroll.card{padding:14px!important}
+}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#tour">JIN JUNHYEONG <b>·</b> PORTFOLIO</a>
-    <nav class="nav" aria-label="섹션">
+    <a class="brand" href="#tour">진준형 <b>·</b> AI 엔지니어 포트폴리오</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">메뉴 <span aria-hidden="true">☰</span></button>
+    <nav class="nav" id="siteNav" aria-label="섹션">
       <a href="#tour">체험</a>
       <a href="#overview">개요</a>
       <a href="#case1">점수 계산</a>
@@ -457,7 +517,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
       <a href="#case4">기록 자동화</a>
       <a href="#journey">과정</a>
       <a href="#how">일하는 방식</a>
-      <a href="#next">다음</a>
+      <a href="#next">설치 설계</a>
     </nav>
   </div>
 </header>
@@ -475,15 +535,15 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 <section class="hero" id="hello" data-dot="인사">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Portfolio <i>· 1인 프로젝트 · 2026.10.22 ~ 11.27 (완료)</i></p>
+      <p class="eyebrow">진준형 <i>· AI 엔지니어(에이전트) 지원 · 1인 프로젝트 2026.10.22 ~ 11.27 (완료)</i></p>
       <h1>사람이 손으로 하던 일을,<br><em>재 보고 고쳐 가며</em><br>AI로 바꿉니다.</h1>
       <p class="proj"><b>오프라인 마작을 위한 AI</b> — 탁자 위 카메라 한 대로 점수 계산, 대국 기록, 복기까지</p>
-      <p class="intro">오프라인 마작에서는 점수 계산도, 대국 기록도, 끝난 뒤의 복기도, 전적 정리도 모두 사람이 손으로 합니다. 이 프로젝트는 탁자 위에 거치한 카메라 한 대와 AI로 그 일을 대신하는 앱입니다.</p>
-      <div class="steps3"><span><b>01</b>예상</span><i>→</i><span><b>02</b>측정</span><i>→</i><span><b>03</b>수정</span></div>
+      <p class="stack">Python · PyTorch(YOLO · MobileNetV3 · Transformer) · ONNX Runtime · Flutter · FastAPI · PostgreSQL · LangGraph · Claude / Gemini API · AWS · GitHub Actions</p>
       <div class="btns">
         <a class="btn pri" href="https://youtu.be/4LbvlWbvBe0" target="_blank" rel="noopener">▶ 매장 실제 대국 영상</a>
         <a class="btn" href="https://github.com/jjh7757/mahjong_calc" target="_blank" rel="noopener">GitHub · 앱과 개발 기록</a>
         <a class="btn" href="https://github.com/jjh7757/mahjong-recognizer" target="_blank" rel="noopener">GitHub · 판독 서버</a>
+        <a class="btn" href="mailto:junhyeong7757@gmail.com">✉ junhyeong7757@gmail.com</a>
       </div>
       <dl class="facts">
         <div><dt>형태</dt><dd>1인 프로젝트 · 37일, 완료</dd></div>
@@ -493,7 +553,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
       </dl>
     </div>
     <figure>
-      <div class="tablet"><img src="img/scr_live.jpg" alt="대국 중 태블릿 화면" data-cap="11/14 매장 대국 중의 태블릿 화면입니다. 탁자 위 약 80cm에 거치한 휴대폰의 영상 위에 네 사람 점수가 겹쳐 보입니다."></div>
+      <div class="tablet"><img src="img/scr_live.jpg" width="1100" height="614" alt="대국 중 태블릿 화면" data-cap="11/14 매장 대국 중의 태블릿 화면입니다. 탁자 위 약 80cm에 거치한 휴대폰의 영상 위에 네 사람 점수가 겹쳐 보입니다."></div>
       <figcaption>11/14 매장 대국 중의 태블릿 화면입니다. 탁자 위 약 80cm에 거치한 휴대폰의 영상 위에 네 사람 점수가 겹쳐 보입니다.</figcaption>
     </figure>
   </div>
@@ -503,34 +563,46 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 <!-- 01 개요 -->
 <section class="sec" id="overview" data-dot="개요">
   <div class="wrap">
-    <p class="eyebrow rv">01 / Overview <i>· 기능 네 가지</i></p>
+    <p class="eyebrow rv">Overview <i>· 기능 네 가지</i></p>
     <h2 class="title rv">사람이 손으로 하던 <em>네 가지 일</em>을 앱이 대신합니다</h2>
     <p class="lede rv">점수 계산에서 시작해, 그때 찍던 영상으로 기록을 만들고, 그 기록 위에 복기와 전적 관리를 올렸습니다. 실제 패 사진 0장에서 시작해 마작 카페를 네 번 오가며 만들고 쟀습니다.</p>
     <div class="grid g4">
       <a class="card feat rv" href="#case1">
-        <div class="ph"><img src="img/scr_result2.jpg" alt="점수 계산 결과 화면"></div>
+        <div class="ph"><img src="img/scr_result2.jpg" width="1100" height="614" alt="점수 계산 결과 화면"></div>
         <div class="bd"><span class="no">CASE 01</span><h3>오프라인 마작 점수 자동 계산기</h3>
           <div class="pair"><div><b>사람</b><span>이긴 사람이 자기 점수를 직접 계산합니다.</span></div><div class="to"><b>앱</b><span>탁자 사진 한 장으로 손패와 탁자 상태를 읽어 점수를 계산하고 대국 기록에 반영합니다.</span></div></div>
           <span class="more">자세히 →</span></div>
       </a>
       <a class="card feat rv" href="#case2">
-        <div class="ph"><img src="img/pf_replay_crop.jpg" alt="패보 재생 화면"></div>
+        <div class="ph"><img src="img/pf_replay_crop.jpg" width="760" height="482" alt="패보 재생 화면"></div>
         <div class="bd"><span class="no">CASE 02</span><h3>패보 자동 생성 에이전트</h3>
           <div class="pair"><div><b>사람</b><span>오프라인 대국은 끝나면 기록이 남지 않습니다.</span></div><div class="to"><b>앱</b><span>버린 패는 앱이 판 중에 적고, 손패의 변화는 대국 뒤 영상에서 LLM 에이전트가 복원합니다.</span></div></div>
           <span class="more">자세히 →</span></div>
       </a>
       <a class="card feat rv" href="#case3">
-        <div class="ph"><img src="img/rv_review_land.jpg" alt="복기 화면"></div>
+        <div class="ph"><img src="img/rv_review_land.jpg" width="1750" height="984" alt="복기 화면"></div>
         <div class="bd"><span class="no">CASE 03</span><h3>패보 AI 리뷰</h3>
           <div class="pair"><div><b>사람</b><span>잘 치는 사람이 옆에서 봐 주지 않으면 복기할 수 없습니다.</span></div><div class="to"><b>앱</b><span>버린 패 하나하나를 평가해 등급을 매기고, 수비 판단과 해설을 붙입니다.</span></div></div>
           <span class="more">자세히 →</span></div>
       </a>
       <a class="card feat rv" href="#case4">
-        <div class="ph"><img src="img/mavely_fill.jpg" alt="기록 사이트 자동 입력 화면"></div>
+        <div class="ph"><img src="img/mavely_fill.jpg" width="1920" height="760" alt="기록 사이트 자동 입력 화면"></div>
         <div class="bd"><span class="no">CASE 04</span><h3>기록 등록 자동화</h3>
           <div class="pair"><div><b>사람</b><span>1위가 휴대폰으로 기록 사이트에 이름 · 점수 · 별 · 공탁금을 하나하나 넣었습니다.</span></div><div class="to"><b>앱</b><span>앱 안 브라우저가 입력 칸을 자동으로 채웁니다. 등록 버튼만 사람이 누릅니다.</span></div></div>
           <span class="more">자세히 →</span></div>
       </a>
+    </div>
+
+    <div class="how3">
+      <div class="how3-h rv"><span class="sub-h" style="margin:0"><span class="tag">HOW I WORK</span></span><h3>네 기능 모두 이 규칙 셋으로 만들고 쟀습니다</h3><a href="#how">규칙 여섯 개와 그 계기 보기 →</a></div>
+      <div class="grid g3">
+        <div class="card rule-card rv"><span class="n">RULE 01</span><h3>고른 자료와 채점하는 자료를 나눕니다</h3>
+          <div class="evi"><span>고른 6장 <b>12 / 12</b></span><i>→</i><span class="bad">매장 사진 15장 <b>0 / 15</b></span></div></div>
+        <div class="card rule-card rv"><span class="n">RULE 02</span><h3>합격 기준은 재기 전에 적습니다</h3>
+          <div class="evi"><span>결과를 본 뒤에는 기준을 바꾸지 않습니다</span></div></div>
+        <div class="card rule-card rv"><span class="n">RULE 04</span><h3>책상의 숫자를 매장에서 다시 잽니다</h3>
+          <div class="evi"><span>준비한 사진 <b>12 / 12</b></span><i>→</i><span class="bad">매장 <b>5 / 10</b></span></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -538,12 +610,12 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 <!-- 02 배경 -->
 <section class="sec tint" id="context" data-dot="배경">
   <div class="wrap">
-    <p class="eyebrow rv">02 / Context <i>· 마작을 모르는 분을 위한 설명</i></p>
+    <p class="eyebrow rv">Context <i>· 마작을 모르는 분을 위한 설명</i></p>
     <h2 class="title rv">마작을 모르셔도 됩니다. 알아 두실 것은 <em>세 가지</em>입니다</h2>
     <p class="lede rv">마작은 네 명이 패 136장으로 하는 게임입니다. 각자 13장을 세워 들고, 차례마다 한 장을 뽑고 한 장을 버리며 14장으로 정해진 조합을 먼저 완성한 사람이 이깁니다.</p>
     <div class="ctx">
       <figure class="rv">
-        <div class="shot"><img src="img/table_terms.jpg" alt="거치한 카메라로 위에서 찍은 탁자" data-cap="거치한 카메라로 위에서 찍은 탁자입니다. 눕혀서 공개한 손패, 모서리의 가져온 묶음, 보너스를 정하는 패, 버린 패, 선언 막대를 모두 읽어야 점수가 나옵니다."></div>
+        <div class="shot"><img src="img/table_terms.jpg" width="1100" height="1061" alt="거치한 카메라로 위에서 찍은 탁자" data-cap="거치한 카메라로 위에서 찍은 탁자입니다. 눕혀서 공개한 손패, 모서리의 가져온 묶음, 보너스를 정하는 패, 버린 패, 선언 막대를 모두 읽어야 점수가 나옵니다."></div>
         <figcaption>거치한 카메라로 위에서 찍은 탁자입니다. 눕혀서 공개한 손패, 모서리의 가져온 묶음, 보너스를 정하는 패, 버린 패, 선언 막대를 모두 읽어야 점수가 나옵니다.</figcaption>
       </figure>
       <div class="rv">
@@ -567,7 +639,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
           <p>선이 지면 선은 다음 자리로 넘어갑니다. 보통 여덟 판 이상을 치고, 끝났을 때 가진 점수로 순위를 정합니다. 이긴 사람이 선이면 같은 판수·부수라도 1.5배입니다.</p>
         </div></div>
         <details class="glossary">
-          <summary>이 문서의 말 (괄호는 마작 용어)</summary>
+          <summary>이 문서의 말 (괄호는 마작 용어) — 뒤에서 처음 나오는 용어도 여기에 있습니다</summary>
           <div class="gl">
             <div><b>손패</b> 각자 가진 패 13장입니다. 이기면 눕혀서 공개합니다.</div>
             <div><b>가져온 묶음</b> <i>(울기)</i> 남이 버린 패를 가져와 만든 묶음입니다.</div>
@@ -577,6 +649,14 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
             <div><b>쏘임</b> <i>(방총)</i> 내가 버린 패로 남이 이기는 것입니다.</div>
             <div><b>대국 기록</b> <i>(패보)</i> 뽑고 버린 패를 차례대로 적은 기록입니다.</div>
             <div><b>선</b> <i>(친)</i> 판마다 돌아가며 맡는 자리입니다.</div>
+            <div><b>이김</b> <i>(화료)</i> 14장 조합을 완성해 판을 이기는 것입니다.</div>
+            <div><b>선언</b> <i>(리치)</i> 완성 직전임을 알리고 막대를 내는 것입니다. 1판이 붙습니다.</div>
+            <div><b>완성 직전</b> <i>(텐파이)</i> 한 장만 더 오면 이기는 상태입니다.</div>
+            <div><b>완성까지 남은 단계</b> <i>(샹텐)</i> 몇 장을 더 바꿔야 완성 직전이 되는지의 수입니다.</div>
+            <div><b>뽑은 패 그대로 버림</b> <i>(쯔모기리)</i> 방금 뽑은 패를 손패에 넣지 않고 버리는 것입니다.</div>
+            <div><b>무승부</b> <i>(유국)</i> 아무도 이기지 못하고 패가 다 떨어진 판입니다.</div>
+            <div><b>쌓아 둔 패</b> <i>(패산)</i> 아직 뽑지 않은 패를 쌓아 둔 줄입니다.</div>
+            <div><b>순</b> 네 사람이 한 번씩 뽑고 버리는 한 바퀴입니다.</div>
           </div>
         </details>
       </div>
@@ -587,10 +667,15 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 <!-- 03 구성 -->
 <section class="sec" id="arch" data-dot="전체 구성">
   <div class="wrap">
-    <p class="eyebrow rv">03 / Architecture <i>· 전체 구성</i></p>
+    <p class="eyebrow rv">Architecture <i>· 전체 구성</i></p>
     <h2 class="title rv">휴대폰이 찍고, 태블릿이 계산하고, <em>서버는 사진만 읽습니다</em></h2>
     <p class="lede rv">점수 계산, 버린 패 기록, 복기 계산, 전적 집계는 모두 태블릿 앱 안의 코드가 합니다. 패보 에이전트는 판독 서버와 나눠, 대국 뒤에만 켜는 서버에서 돕니다. 동그라미 번호는 기능 번호입니다.</p>
-    <div class="card rv zoomable" data-cap="전체 구성도" style="padding:28px">
+    <div class="card rv" style="margin:-24px 0 28px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;max-width:860px">
+      <span class="chip" style="background:var(--green-soft);border-color:transparent;color:var(--green);white-space:nowrap">사진 판독 경로</span>
+      <p style="margin:0;flex:1 1 260px">기본은 <b>판독 서버</b>입니다. 같은 모델 셋을 태블릿 앱 안에 넣어 서버 없이 읽는 방식도 만들었고, 11/14 매장 시험(CASE 01의 14 / 14장면 · 중앙 8.2초)은 이 <b>태블릿 안 판독</b>으로 쟀습니다.</p>
+    </div>
+    <p class="dia-hint">← 그림을 옆으로 밀어 보거나, 눌러서 크게 보세요 →</p>
+    <div class="card rv zoomable dia-scroll" data-cap="전체 구성도" style="padding:28px">
       <svg class="archsvg" viewBox="0 0 1160 448" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#47505a"/></marker>
@@ -697,7 +782,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
       <div class="trio rv">
         <div><b>PROBLEM</b><p>판이 끝나면 이긴 사람이 자기 점수를 직접 계산해 말해야 합니다. 초보자는 숙련자 없이 한 판을 끝내기 어렵습니다.</p></div>
         <div><b>WHAT I DID</b><p>이긴 순간 탁자 사진 한 장을 직접 학습한 모델 셋이 읽고, 점수는 코드가 계산해 대국 기록에 반영합니다.</p></div>
-        <div><b>RESULT</b><p>11/14 매장 대국에서 14 / 14장면을 점수까지 맞혔습니다. 서버 없이 태블릿 안에서 한 장면에 중앙 8.2초가 걸렸습니다.</p></div>
+        <div><b>RESULT</b><p>11/14 매장 대국에서 14 / 14장면을 점수까지 맞혔습니다. 같은 모델을 태블릿 안에 넣어 서버 없이 읽었고, 한 장면에 중앙 8.2초가 걸렸습니다.</p></div>
       </div>
     </div>
   </div>
@@ -730,12 +815,12 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
       <div class="gal-wrap rv">
         <div class="gal-ctl"><small>옆으로 넘기면 다음 화면이 나오고, 누르면 크게 볼 수 있습니다</small><button type="button" data-gal="-1" aria-label="이전">←</button><button type="button" data-gal="1" aria-label="다음">→</button></div>
         <div class="gal">
-          <figure><div class="shot"><img src="img/scr_start.jpg" alt="대국 시작 화면" loading="lazy"></div><div class="cap"><span class="num-badge">1</span><div><b>대국 시작</b><span>자리 순서와 카메라 쪽 자리를 정합니다.</span></div></div></figure>
-          <figure><div class="shot"><img src="img/scr_live_ov.jpg" alt="대국 중 화면" loading="lazy"></div><div class="cap"><span class="num-badge">2</span><div><b>대국 중</b><span>카메라 영상 위에 네 사람 점수와, 판 중에 읽은 패를 상자로 겹쳐 보여 줍니다.</span></div></div></figure>
-          <figure><div class="shot"><img src="img/scr_read.jpg" alt="판독 중 화면" loading="lazy"></div><div class="cap"><span class="num-badge">3</span><div><b>판독 중</b><span>"화료 촬영"을 누르면 읽는 동안 걸린 시간을 보여 주고, 취소하고 직접 넣을 수도 있습니다.</span></div></div></figure>
-          <figure><div class="shot"><img src="img/scr_result2.jpg" alt="결과 화면" loading="lazy"></div><div class="cap"><span class="num-badge">4</span><div><b>결과</b><span>읽은 손패와 점수 근거를 보여 줍니다. 확인할 것이 있으면 맨 위에 알려 줍니다.</span></div></div></figure>
-          <figure><div class="shot"><img src="img/scr_confirm.jpg" alt="대국에 반영 화면" loading="lazy"></div><div class="cap"><span class="num-badge">5</span><div><b>대국에 반영</b><span>이긴 사람과 점수 이동을 확인하고 기록합니다.</span></div></div></figure>
-          <figure><div class="shot"><img src="img/scr_draw_tab.jpg" alt="유국 화면" loading="lazy"></div><div class="cap"><span class="num-badge">6</span><div><b>유국(무승부)</b><span>패를 공개한 자리를 화면에서 찾아 텐파이(완성 직전)로 자동 체크합니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_start.jpg" width="1100" height="614" alt="대국 시작 화면" loading="lazy"></div><div class="cap"><span class="num-badge">1</span><div><b>대국 시작</b><span>자리 순서와 카메라 쪽 자리를 정합니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_live_ov.jpg" width="1100" height="614" alt="대국 중 화면" loading="lazy"></div><div class="cap"><span class="num-badge">2</span><div><b>대국 중</b><span>카메라 영상 위에 네 사람 점수와, 판 중에 읽은 패를 상자로 겹쳐 보여 줍니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_read.jpg" width="1100" height="614" alt="판독 중 화면" loading="lazy"></div><div class="cap"><span class="num-badge">3</span><div><b>판독 중</b><span>"화료 촬영"을 누르면 읽는 동안 걸린 시간을 보여 주고, 취소하고 직접 넣을 수도 있습니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_result2.jpg" width="1100" height="614" alt="결과 화면" loading="lazy"></div><div class="cap"><span class="num-badge">4</span><div><b>결과</b><span>읽은 손패와 점수 근거를 보여 줍니다. 확인할 것이 있으면 맨 위에 알려 줍니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_confirm.jpg" width="1100" height="614" alt="대국에 반영 화면" loading="lazy"></div><div class="cap"><span class="num-badge">5</span><div><b>대국에 반영</b><span>이긴 사람과 점수 이동을 확인하고 기록합니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_draw_tab.jpg" width="1100" height="614" alt="유국 화면" loading="lazy"></div><div class="cap"><span class="num-badge">6</span><div><b>유국(무승부)</b><span>패를 공개한 자리를 화면에서 찾아 텐파이(완성 직전)로 자동 체크합니다.</span></div></div></figure>
         </div>
       </div>
     </div>
@@ -754,7 +839,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
           <p class="note">세 모델은 GPU 없는 2코어 · 메모리 2GB 서버에서 ONNX Runtime만으로 돌아갑니다.</p>
         </div>
         <figure class="rv">
-          <div class="shot"><img src="img/model_roles.jpg" alt="역할 정답을 그린 매장 사진" loading="lazy" data-cap="AI ③이 맞혀야 하는 정답을 실제 매장 사진 위에 그린 것입니다."></div>
+          <div class="shot"><img src="img/model_roles.jpg" width="1100" height="1214" alt="역할 정답을 그린 매장 사진" loading="lazy" data-cap="AI ③이 맞혀야 하는 정답을 실제 매장 사진 위에 그린 것입니다."></div>
           <figcaption>AI ③이 맞혀야 하는 정답을 실제 매장 사진 위에 그린 것입니다. 같은 패라도 놓인 자리에 따라 이긴 사람의 손패, 가져온 묶음, 보너스 표시패, 버린 패로 나뉩니다.</figcaption>
         </figure>
       </div>
@@ -827,7 +912,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
               <div class="card"><div class="big">37<small>/ 37장면</small></div><p>라벨을 고친 뒤 LLM 없이 맞은 장면 · 경고 없이 틀린 반영 0</p></div>
             </div>
           </div>
-          <figure><div class="shot"><img src="img/det_label_final.jpg" alt="검출 라벨의 예" loading="lazy"></div><figcaption>라벨의 예입니다. 앞면이 보이는 패를 모두 상자로 감쌉니다. 검출 모델은 상자가 없는 패를 "패 아님"으로 배우기 때문입니다.</figcaption></figure>
+          <figure><div class="shot"><img src="img/det_label_final.jpg" width="1400" height="1050" alt="검출 라벨의 예" loading="lazy"></div><figcaption>라벨의 예입니다. 앞면이 보이는 패를 모두 상자로 감쌉니다. 검출 모델은 상자가 없는 패를 "패 아님"으로 배우기 때문입니다.</figcaption></figure>
         </div>
         <div class="panel" id="m2" role="tabpanel">
           <div>
@@ -847,7 +932,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
               <div class="card"><div class="big">19 → 0</div><p>거꾸로 놓인 삼만을 이만으로 읽은 수(37장 중)</p></div>
             </div>
           </div>
-          <figure><div class="shot"><img src="img/cls_samples.jpg" alt="분류 학습 조각의 예" loading="lazy"></div><figcaption>위 네 줄은 매장 사진에서 잘라 낸 실제 조각, 아래 네 줄은 합성 조각입니다. 합성 조각은 색 · 밝기 · 흐림 · 크기를 일부러 흔들어 실제 사진에서 생길 모습을 미리 보여 줍니다.</figcaption></figure>
+          <figure><div class="shot"><img src="img/cls_samples.jpg" width="1740" height="852" alt="분류 학습 조각의 예" loading="lazy"></div><figcaption>위 네 줄은 매장 사진에서 잘라 낸 실제 조각, 아래 네 줄은 합성 조각입니다. 합성 조각은 색 · 밝기 · 흐림 · 크기를 일부러 흔들어 실제 사진에서 생길 모습을 미리 보여 줍니다.</figcaption></figure>
         </div>
         <div class="panel" id="m3" role="tabpanel">
           <div>
@@ -866,20 +951,20 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
               <div class="card"><div class="big" style="color:var(--muted)">91.4<small>%</small></div><p>같은 사진에서 손으로 짠 규칙의 비율</p></div>
             </div>
           </div>
-          <figure><div class="shot"><img src="img/model_synth_v3_top.jpg" alt="역할 모델 학습 입력의 예" loading="lazy"></div><figcaption>윗줄은 실제 매장 사진에서 뽑은 배치, 아랫줄은 생성기가 만든 합성 배치입니다. 색은 역할입니다(파랑 손패, 하늘색 가져온 묶음, 주황 버린 패, 빨강 보너스 표시패, 회색 뒷면 패).</figcaption></figure>
+          <figure><div class="shot"><img src="img/model_synth_v3_top.jpg" width="1440" height="720" alt="역할 모델 학습 입력의 예" loading="lazy"></div><figcaption>윗줄은 실제 매장 사진에서 뽑은 배치, 아랫줄은 생성기가 만든 합성 배치입니다. 색은 역할입니다(파랑 손패, 하늘색 가져온 묶음, 주황 버린 패, 빨강 보너스 표시패, 회색 뒷면 패).</figcaption></figure>
         </div>
       </div>
     </div>
 
     <div class="sub">
-      <div class="sub-h rv"><span class="tag">DURING THE HAND</span><h3>화료 사진 한 장으로 부족한 것은 판 중에 미리 읽어 둡니다</h3><p>리치 여부, 가져온 묶음, 도라 표시패는 점수에 들어가지만 마지막 사진 한 장에서는 빠지거나 잘못 읽히기 쉽습니다. 그래서 펠트 격자로 탁자를 나눠 두고, 판 중에 구역마다 따로 읽습니다.</p></div>
+      <div class="sub-h rv"><span class="tag">DURING THE HAND</span><h3>이긴 순간(화료)의 사진 한 장으로 부족한 것은 판 중에 미리 읽어 둡니다</h3><p>선언(리치) 여부, 가져온 묶음(울기), 보너스 표시패(도라 표시패)는 점수에 들어가지만 마지막 사진 한 장에서는 빠지거나 잘못 읽히기 쉽습니다. 그래서 펠트 격자로 탁자를 나눠 두고, 판 중에 구역마다 따로 읽습니다.</p></div>
       <div class="grid g2">
           <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="천 색, 가운데 기기, 패산 위치로 탁자 구역을 나누는 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#eef2ee"/><rect x="96" y="10" width="160" height="160" rx="10" fill="#2a6e55"/><g stroke="#c3e66e" stroke-width="1.6" stroke-dasharray="5 4"><line x1="138" y1="10" x2="138" y2="170"/><line x1="214" y1="10" x2="214" y2="170"/><line x1="96" y1="52" x2="256" y2="52"/><line x1="96" y1="128" x2="256" y2="128"/></g><rect x="150" y="60" width="52" height="7" rx="2" fill="#f2b8c6"/><rect x="150" y="113" width="52" height="7" rx="2" fill="#f2b8c6"/><rect x="160" y="74" width="32" height="32" rx="5" fill="#2b3136"/><circle cx="176" cy="90" r="7" fill="#46524e"/><g fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle"><text x="176" y="35">위 자리</text><text x="176" y="152">아래 자리</text><text x="117" y="72">왼쪽</text><text x="235" y="72">오른쪽</text></g><g font-size="10.5" fill="#18201c" font-weight="700"><text x="8" y="30">① 천 색</text><text x="8" y="94">② 가운데 기기</text><text x="8" y="150">③ 패산 위치</text></g><g stroke="#47505a" stroke-width="1.1" fill="none"><path d="M50 26 L104 22"/><path d="M76 90 L158 90"/><path d="M68 146 L150 118"/></g><rect x="262" y="66" width="52" height="48" rx="8" fill="#17513f"/><text x="288" y="86" font-size="10.5" fill="#c3e66e" font-weight="800" text-anchor="middle">구역</text><text x="288" y="101" font-size="10.5" fill="#c3e66e" font-weight="800" text-anchor="middle">자동</text></svg><span class="num-badge">1</span><h3>펠트 격자</h3><p>사람이 선을 긋던 탁자 구역을, 탁자 천의 색과 가운데 기기 · 쌓인 패의 위치로 자동으로 잡습니다.</p><div class="big">2.3<small>초</small></div><span class="cap">맞추는 시간 · 카메라가 밀려도 약 18초 뒤 복구</span></div>
-          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="가운데 기기 홈에 꽂힌 리치봉을 보는 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#2a6e55"/><rect x="112" y="26" width="120" height="116" rx="12" fill="#2b3136"/><circle cx="172" cy="84" r="17" fill="#46524e"/><rect x="137" y="36" width="70" height="9" rx="3" fill="#161a1c"/><rect x="137" y="124" width="70" height="9" rx="3" fill="#161a1c"/><rect x="122" y="50" width="10" height="68" rx="3" fill="#161a1c"/><rect x="212" y="50" width="10" height="68" rx="3" fill="#161a1c"/><rect x="213.5" y="53" width="7" height="62" rx="2.5" fill="#3a7bea"/><rect x="206" y="45" width="22" height="78" rx="6" fill="none" stroke="#c3e66e" stroke-width="2.5"/><path d="M228 60 L252 40" stroke="#c3e66e" stroke-width="1.5" fill="none"/><rect x="240" y="16" width="74" height="40" rx="7" fill="#c3e66e"/><text x="277" y="33" font-size="10.5" font-weight="800" fill="#0e2620" text-anchor="middle">리치봉 꽂힘</text><text x="277" y="48" font-size="10" font-weight="700" fill="#0e2620" text-anchor="middle">→ 이 자리 리치</text><rect x="14" y="136" width="16" height="22" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="32" y="136" width="16" height="22" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="50" y="136" width="16" height="22" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="68" y="139" width="22" height="16" rx="2.5" fill="#fbfaf5" stroke="#cfcabb"/><path d="M66 134 L94 162 M94 134 L66 162" stroke="#e08a7a" stroke-width="2"/><text x="14" y="114" font-size="10" fill="#dfe7e2" font-weight="600">버린 패 줄의</text><text x="14" y="128" font-size="10" fill="#dfe7e2" font-weight="600">가로 패 대신</text><text x="14" y="175" font-size="10" fill="#dfe7e2">기기의 막대로 판단</text></svg><span class="num-badge">2</span><h3>리치봉 읽기</h3><p>버린 패 줄의 가로 패 대신, 가운데 기기에 꽂힌 리치봉을 판 중에 봅니다. 카메라를 옮긴 뒤 구역을 다시 맞추지 않아 놓치던 것도 고쳤습니다.</p><div class="big">6 → 13<small>/ 16회</small></div><span class="cap">11/14 장면 재생에서 잡은 리치</span></div>
-          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="모서리 칸의 가져온 묶음을 판 중에 미리 읽는 흐름 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#eef2ee"/><path d="M196 10 H306 a8 8 0 0 1 8 8 V170 H196 Z" fill="#2a6e55"/><rect x="210" y="112" width="96" height="52" rx="6" fill="none" stroke="#c3e66e" stroke-width="2" stroke-dasharray="5 4"/><text x="258" y="106" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">모서리 칸</text><rect x="222" y="128" width="18" height="24" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="241" y="128" width="18" height="24" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="260" y="134" width="24" height="18" rx="2.5" fill="#fbfaf5" stroke="#cfcabb"/><g fill="#c2452f"><circle cx="231" cy="140" r="3"/><circle cx="250" cy="140" r="3"/><circle cx="272" cy="143" r="3"/></g><g font-size="10.5" font-weight="700"><rect x="10" y="14" width="168" height="36" rx="8" fill="#fff" stroke="#d3cfc2"/><text x="22" y="36" fill="#18201c">① 모서리 칸이 바뀌면</text><rect x="10" y="72" width="168" height="36" rx="8" fill="#17513f"/><text x="22" y="94" fill="#c3e66e">② 묶음을 미리 읽어 두기</text><rect x="10" y="130" width="168" height="36" rx="8" fill="#fff" stroke="#d3cfc2"/><text x="22" y="152" fill="#18201c">③ 화료 때는 손패만 읽기</text></g><g stroke="#2a8f6e" stroke-width="1.8" fill="none"><path d="M94 52 V68"/><path d="M94 110 V126"/><path d="M180 90 C200 90 205 120 214 126" stroke-dasharray="4 3"/></g><g fill="#2a8f6e"><path d="M89 64 L94 71 L99 64 Z"/><path d="M89 122 L94 129 L99 122 Z"/></g></svg><span class="num-badge">3</span><h3>울기 읽기</h3><p>모서리 칸이 바뀌면 그 자리의 가져온 묶음을 판 중에 미리 읽어 두고, 화료 때는 손패만 읽습니다. 위아래로 붙여 쌓은 묶음은 먼저 읽고 나중에 나눕니다.</p><div class="big">0 → 12<small>/ 12회</small></div><span class="cap">쌓아 둔 묶음에서 장수를 맞힌 수</span></div>
-          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="패산 위 표시패를 15초마다 읽어 여러 번 본 답으로 확정하는 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#eef2ee"/><rect x="40" y="12" width="240" height="48" rx="8" fill="#2a6e55"/><rect x="52" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="76" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="100" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="124" y="22" width="20" height="28" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><text x="134" y="35" font-size="9" fill="#c2452f" font-weight="800" text-anchor="middle">三</text><text x="134" y="46" font-size="9" fill="#c2452f" font-weight="800" text-anchor="middle">萬</text><rect x="120" y="18" width="28" height="36" rx="5" fill="none" stroke="#c3e66e" stroke-width="2.5"/><rect x="148" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="172" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="196" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="220" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="244" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><text x="10" y="40" font-size="10" font-weight="700" fill="#18201c">패산</text><line x1="34" y1="104" x2="286" y2="104" stroke="#d3cfc2" stroke-width="2"/><circle cx="50" cy="104" r="4.5" fill="#2a8f6e"/><rect x="31" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="50" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="50" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">0초</text><circle cx="105" cy="104" r="4.5" fill="#2a8f6e"/><rect x="86" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="105" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="105" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">15초</text><circle cx="160" cy="104" r="4.5" fill="#aeb6bd"/><rect x="141" y="76" width="38" height="20" rx="5" fill="#f1efe8" stroke="#d3cfc2"/><text x="160" y="90" font-size="10" font-weight="800" fill="#7a847e" text-anchor="middle">–</text><text x="160" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">30초</text><circle cx="215" cy="104" r="4.5" fill="#2a8f6e"/><rect x="196" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="215" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="215" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">45초</text><circle cx="270" cy="104" r="4.5" fill="#2a8f6e"/><rect x="251" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="270" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="270" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">60초</text><rect x="62" y="136" width="196" height="32" rx="8" fill="#17513f"/><text x="160" y="157" font-size="11" font-weight="800" fill="#c3e66e" text-anchor="middle">여러 번 본 답으로 확정 → 三萬</text></svg><span class="num-badge">4</span><h3>도라 표시패 읽기</h3><p>패산 위 표시패는 판 내내 그대로라, 15초마다 고해상 장면으로 읽고 여러 번 본 답으로 확정합니다. 리치 화료 때 탁자에 내놓은 짝은 돌려 가며 읽습니다.</p><div class="big">10<small>/ 10회</small></div><span class="cap">11/07 매장에서 값이 잡힌 판</span></div>
+          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="가운데 기기 홈에 꽂힌 리치봉을 보는 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#2a6e55"/><rect x="112" y="26" width="120" height="116" rx="12" fill="#2b3136"/><circle cx="172" cy="84" r="17" fill="#46524e"/><rect x="137" y="36" width="70" height="9" rx="3" fill="#161a1c"/><rect x="137" y="124" width="70" height="9" rx="3" fill="#161a1c"/><rect x="122" y="50" width="10" height="68" rx="3" fill="#161a1c"/><rect x="212" y="50" width="10" height="68" rx="3" fill="#161a1c"/><rect x="213.5" y="53" width="7" height="62" rx="2.5" fill="#3a7bea"/><rect x="206" y="45" width="22" height="78" rx="6" fill="none" stroke="#c3e66e" stroke-width="2.5"/><path d="M228 60 L252 40" stroke="#c3e66e" stroke-width="1.5" fill="none"/><rect x="240" y="16" width="74" height="40" rx="7" fill="#c3e66e"/><text x="277" y="33" font-size="10.5" font-weight="800" fill="#0e2620" text-anchor="middle">막대 꽂힘</text><text x="277" y="48" font-size="10" font-weight="700" fill="#0e2620" text-anchor="middle">→ 이 자리 선언</text><rect x="14" y="136" width="16" height="22" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="32" y="136" width="16" height="22" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="50" y="136" width="16" height="22" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="68" y="139" width="22" height="16" rx="2.5" fill="#fbfaf5" stroke="#cfcabb"/><path d="M66 134 L94 162 M94 134 L66 162" stroke="#e08a7a" stroke-width="2"/><text x="14" y="114" font-size="10" fill="#dfe7e2" font-weight="600">버린 패 줄의</text><text x="14" y="128" font-size="10" fill="#dfe7e2" font-weight="600">가로 패 대신</text><text x="14" y="175" font-size="10" fill="#dfe7e2">기기의 막대로 판단</text></svg><span class="num-badge">2</span><h3>선언 막대(리치봉) 읽기</h3><p>버린 패 줄의 가로 패 대신, 가운데 기기에 꽂힌 선언 막대를 판 중에 봅니다. 카메라를 옮긴 뒤 구역을 다시 맞추지 않아 놓치던 것도 고쳤습니다.</p><div class="big">6 → 13<small>/ 16회</small></div><span class="cap">11/14 장면 재생에서 잡은 선언</span></div>
+          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="모서리 칸의 가져온 묶음을 판 중에 미리 읽는 흐름 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#eef2ee"/><path d="M196 10 H306 a8 8 0 0 1 8 8 V170 H196 Z" fill="#2a6e55"/><rect x="210" y="112" width="96" height="52" rx="6" fill="none" stroke="#c3e66e" stroke-width="2" stroke-dasharray="5 4"/><text x="258" y="106" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">모서리 칸</text><rect x="222" y="128" width="18" height="24" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="241" y="128" width="18" height="24" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><rect x="260" y="134" width="24" height="18" rx="2.5" fill="#fbfaf5" stroke="#cfcabb"/><g fill="#c2452f"><circle cx="231" cy="140" r="3"/><circle cx="250" cy="140" r="3"/><circle cx="272" cy="143" r="3"/></g><g font-size="10.5" font-weight="700"><rect x="10" y="14" width="168" height="36" rx="8" fill="#fff" stroke="#d3cfc2"/><text x="22" y="36" fill="#18201c">① 모서리 칸이 바뀌면</text><rect x="10" y="72" width="168" height="36" rx="8" fill="#17513f"/><text x="22" y="94" fill="#c3e66e">② 묶음을 미리 읽어 두기</text><rect x="10" y="130" width="168" height="36" rx="8" fill="#fff" stroke="#d3cfc2"/><text x="22" y="152" fill="#18201c">③ 이길 때는 손패만 읽기</text></g><g stroke="#2a8f6e" stroke-width="1.8" fill="none"><path d="M94 52 V68"/><path d="M94 110 V126"/><path d="M180 90 C200 90 205 120 214 126" stroke-dasharray="4 3"/></g><g fill="#2a8f6e"><path d="M89 64 L94 71 L99 64 Z"/><path d="M89 122 L94 129 L99 122 Z"/></g></svg><span class="num-badge">3</span><h3>가져온 묶음(울기) 읽기</h3><p>모서리 칸이 바뀌면 그 자리의 가져온 묶음을 판 중에 미리 읽어 두고, 이긴 순간에는 손패만 읽습니다. 위아래로 붙여 쌓은 묶음은 먼저 읽고 나중에 나눕니다.</p><div class="big">0 → 12<small>/ 12회</small></div><span class="cap">쌓아 둔 묶음에서 장수를 맞힌 수</span></div>
+          <div class="card mini rv"><svg class="cfig" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" font-family="inherit" role="img" aria-label="패산 위 표시패를 15초마다 읽어 여러 번 본 답으로 확정하는 그림"><rect x="0" y="0" width="320" height="180" rx="12" fill="#eef2ee"/><rect x="40" y="12" width="240" height="48" rx="8" fill="#2a6e55"/><rect x="52" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="76" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="100" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="124" y="22" width="20" height="28" rx="2.5" fill="#fbfaf5" stroke="#cfcabb" stroke-width="1"/><text x="134" y="35" font-size="9" fill="#c2452f" font-weight="800" text-anchor="middle">三</text><text x="134" y="46" font-size="9" fill="#c2452f" font-weight="800" text-anchor="middle">萬</text><rect x="120" y="18" width="28" height="36" rx="5" fill="none" stroke="#c3e66e" stroke-width="2.5"/><rect x="148" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="172" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="196" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="220" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><rect x="244" y="22" width="20" height="28" rx="2.5" fill="#f2b8c6" stroke="#e29aac" stroke-width="1"/><text x="10" y="40" font-size="10" font-weight="700" fill="#18201c">패산</text><line x1="34" y1="104" x2="286" y2="104" stroke="#d3cfc2" stroke-width="2"/><circle cx="50" cy="104" r="4.5" fill="#2a8f6e"/><rect x="31" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="50" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="50" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">0초</text><circle cx="105" cy="104" r="4.5" fill="#2a8f6e"/><rect x="86" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="105" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="105" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">15초</text><circle cx="160" cy="104" r="4.5" fill="#aeb6bd"/><rect x="141" y="76" width="38" height="20" rx="5" fill="#f1efe8" stroke="#d3cfc2"/><text x="160" y="90" font-size="10" font-weight="800" fill="#7a847e" text-anchor="middle">–</text><text x="160" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">30초</text><circle cx="215" cy="104" r="4.5" fill="#2a8f6e"/><rect x="196" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="215" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="215" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">45초</text><circle cx="270" cy="104" r="4.5" fill="#2a8f6e"/><rect x="251" y="76" width="38" height="20" rx="5" fill="#fff" stroke="#2a8f6e"/><text x="270" y="90" font-size="10" font-weight="800" fill="#c2452f" text-anchor="middle">三萬</text><text x="270" y="121" font-size="9.5" fill="#7a847e" text-anchor="middle">60초</text><rect x="62" y="136" width="196" height="32" rx="8" fill="#17513f"/><text x="160" y="157" font-size="11" font-weight="800" fill="#c3e66e" text-anchor="middle">여러 번 본 답으로 확정 → 三萬</text></svg><span class="num-badge">4</span><h3>보너스 표시패(도라) 읽기</h3><p>쌓아 둔 패(패산) 위의 표시패는 판 내내 그대로라, 15초마다 고해상 장면으로 읽고 여러 번 본 답으로 확정합니다. 선언하고 이겼을 때 탁자에 내놓은 짝은 돌려 가며 읽습니다.</p><div class="big">10<small>/ 10회</small></div><span class="cap">11/07 매장에서 값이 잡힌 판</span></div>
         </div>
-      <figure class="rv" style="max-width:720px;margin:28px auto 0"><div class="shot"><img src="img/ref_zones.jpg" alt="판 중에 따로 읽는 구역" loading="lazy"></div><figcaption>실제 매장 사진 위에 펠트 격자로 나눈 구역입니다. 네 자리와 가운데를 나누고, 가운데 기기의 리치봉(청록), 도라 표시패, 버린 패 줄의 끝을 따로 봅니다.</figcaption></figure>
+      <figure class="rv" style="max-width:720px;margin:28px auto 0"><div class="shot"><img src="img/ref_zones.jpg" width="1000" height="750" alt="판 중에 따로 읽는 구역" loading="lazy"></div><figcaption>실제 매장 사진 위에 펠트 격자로 나눈 구역입니다. 네 자리와 가운데를 나누고, 가운데 기기의 선언 막대(청록), 보너스 표시패, 버린 패 줄의 끝을 따로 봅니다.</figcaption></figure>
     </div>
 
   </div></div>
@@ -905,7 +990,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
     <div class="sub">
       <div class="sub-h rv"><span class="tag">IDEA</span><h3>점수 계산을 위해 이미 찍고 있던 영상을, 버리지 않고 이으면 대국 기록이 됩니다</h3></div>
       <div class="hflow rv">
-        <div class="hnode"><span class="k">STEP 1 · 대국 중</span><div class="shot"><img src="img/pf_live_crop.jpg" alt="대국 중 판독 화면" loading="lazy"></div><p>점수 계산을 위해 탁자를 계속 찍고, 장면마다 패를 읽어 화면에 그립니다.</p></div>
+        <div class="hnode"><span class="k">STEP 1 · 대국 중</span><div class="shot"><img src="img/pf_live_crop.jpg" width="880" height="560" alt="대국 중 판독 화면" loading="lazy"></div><p>점수 계산을 위해 탁자를 계속 찍고, 장면마다 패를 읽어 화면에 그립니다.</p></div>
         <div class="arrow">→</div>
         <div class="hnode"><span class="k">STEP 2 · 이어 붙이기</span>
           <div style="display:flex;flex-direction:column;gap:8px;margin:6px 0">
@@ -914,7 +999,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
           </div>
           <p>버리던 읽기 결과에서 새로 생긴 패만 골라 차례대로 적습니다.</p></div>
         <div class="arrow">→</div>
-        <div class="hnode hi"><span class="k">STEP 3 · 패보</span><div class="shot"><img src="img/pf_replay_crop.jpg" alt="패보 재생 화면" loading="lazy"></div><p>끝난 판을 처음부터 한 수씩 다시 돌려 봅니다.</p></div>
+        <div class="hnode hi"><span class="k">STEP 3 · 패보</span><div class="shot"><img src="img/pf_replay_crop.jpg" width="760" height="482" alt="패보 재생 화면" loading="lazy"></div><p>끝난 판을 처음부터 한 수씩 다시 돌려 봅니다.</p></div>
       </div>
       <div class="grid g3" style="margin-top:22px">
         <div class="card mini rv"><h3>무엇을 적나</h3><p>네 사람이 버린 패와 한 사람의 손패입니다. 플레이를 평가할 때는 그 순간 본인에게 보이던 정보면 충분합니다.</p></div>
@@ -952,11 +1037,11 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
     <div class="sub">
       <div class="sub-h rv"><span class="tag">AGENT</span><h3>에이전트가 손패를 읽으며 스스로 만들어 본 그림입니다</h3><p>11/14 대국 세 번째 게임의 한 판에서 LLM 에이전트가 도구로 만든 그림 그대로입니다. 어느 장면을 열고 어디를 키울지는 에이전트가 정합니다.</p></div>
       <div class="hflow tall rv">
-        <div class="hnode"><span class="k">① 장면 골라 열기</span><div class="shot"><img src="img/ag3_frames.jpg" alt="에이전트가 고른 장면" loading="lazy"></div><p>손이 손패 줄에 닿는 구간의 장면을 나란히 엽니다.</p></div>
+        <div class="hnode"><span class="k">① 장면 골라 열기</span><div class="shot"><img src="img/ag3_frames.jpg" width="1416" height="992" alt="에이전트가 고른 장면" loading="lazy"></div><p>손이 손패 줄에 닿는 구간의 장면을 나란히 엽니다.</p></div>
         <div class="arrow">→</div>
-        <div class="hnode"><span class="k">② 잘라서 키우기</span><div class="shot"><img src="img/ag3_zoom.jpg" alt="에이전트가 키운 자리" loading="lazy"></div><p>패를 빼고 넣는 자리를 확대합니다.</p></div>
+        <div class="hnode"><span class="k">② 잘라서 키우기</span><div class="shot"><img src="img/ag3_zoom.jpg" width="720" height="840" alt="에이전트가 키운 자리" loading="lazy"></div><p>패를 빼고 넣는 자리를 확대합니다.</p></div>
         <div class="arrow">→</div>
-        <div class="hnode"><span class="k">③ 같은 자리 쌓아 비교하기</span><div class="shot"><img src="img/ag3_strip.jpg" alt="같은 자리를 쌓은 그림" loading="lazy"></div><p>어느 칸이 비었다가 채워졌는지 봅니다.</p></div>
+        <div class="hnode"><span class="k">③ 같은 자리 쌓아 비교하기</span><div class="shot"><img src="img/ag3_strip.jpg" width="1000" height="1381" alt="같은 자리를 쌓은 그림" loading="lazy"></div><p>어느 칸이 비었다가 채워졌는지 봅니다.</p></div>
       </div>
       <div class="card rv" style="margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
         <span class="chip" style="background:var(--green-soft);border-color:transparent;color:var(--green)">답의 예</span>
@@ -982,8 +1067,9 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
     </div>
 
     <div class="sub">
-      <div class="sub-h rv"><span class="tag">ARCHITECTURE</span><h3>흐름은 코드가 굴리고, LLM은 판마다 손패 칸 읽기와 다시 읽을 곳 고르기만 맡습니다</h3><p>제가 단계마다 하던 지휘를, 순서와 실행은 코드에, 판단은 LLM에 나눠 옮겼습니다. 전체를 LLM에게 맡기지 않았습니다.</p></div>
-      <div class="card rv zoomable" data-cap="자동 패보 에이전트 구조" style="padding:28px;max-width:900px;margin:0 auto 18px"><svg class="ag-map" viewBox="0 0 760 484" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+      <div class="sub-h rv"><span class="tag">ARCHITECTURE</span><h3>흐름은 코드가 굴리고, LLM은 판마다 손패 칸 읽기와 다시 읽을 곳 고르기만 맡습니다</h3><p>제가 단계마다 하던 지휘를, 순서와 실행은 코드(LangGraph)에, 판단은 LLM에 나눠 옮겼습니다. 전체를 LLM에게 맡기지 않았습니다. 손패 줄 찾기 · 판 지휘 · 차례 읽기 LLM은 모두 Claude Opus 5.5(API)입니다.</p></div>
+      <p class="dia-hint">← 그림을 옆으로 밀어 보거나, 눌러서 크게 보세요 →</p>
+      <div class="card rv zoomable dia-scroll" data-cap="자동 패보 에이전트 구조" style="padding:28px;max-width:900px;margin:0 auto 18px"><svg class="ag-map" viewBox="0 0 760 484" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
           <defs>
             <marker id="agA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#78818a"/></marker>
             <marker id="agG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17513f"/></marker>
@@ -1067,6 +1153,21 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
           <div class="card rv"><span class="chip" style="background:var(--green);color:#fff;border-color:var(--green)">LLM</span><h3 style="margin-top:10px;font-size:17px">LLM이 정하는 것</h3><p>한 차례의 영상 안에서 어느 장면을 열고 어디를 키울지, 한 판에서 어느 차례를 다시 읽힐지를 LLM이 정합니다.</p></div>
           <div class="card rv" style="background:var(--lime-soft);border-color:transparent"><h3 style="font-size:17px">왜 이 둘만 LLM인가</h3><p>볼 곳을 규칙으로 정한 방식은 처음 보는 판에서 9차례 중 0이었습니다. 나머지 단계는 규칙대로 하면 되는 일이라 코드에 남겼습니다.</p></div>
         </div>
+        <div class="card rv" style="margin-top:18px">
+          <h3 style="font-size:17px">판 지휘 LLM이 받는 도구 정의 <span class="model-chip">Claude Opus 5.5</span></h3>
+          <p style="margin:6px 0 12px">판 지휘 LLM에는 영상을 여는 도구가 없습니다. 차례를 다시 읽히고, 답을 고르고, 검사하고, 마감하는 도구만 줍니다. 아래는 실제 코드의 한 토막입니다(설명 문장은 줄임).</p>
+<pre class="code"><span class="c"># experiments/paifu_frames/paifu_apihand.py — game_tool_defs()</span>
+{<span class="k">"name"</span>: <span class="s">"reread"</span>,  <span class="k">"description"</span>: <span class="s">"그 차례를 독립으로 다시 읽힌다(코드가 순 호출을 냄) …"</span>,
+ <span class="k">"input_schema"</span>: {<span class="s">"turn"</span>, <span class="s">"frames"</span>(더 볼 장면 범위 또는 null), <span class="s">"why"</span>}},
+{<span class="k">"name"</span>: <span class="s">"take"</span>,    <span class="k">"description"</span>: <span class="s">"그 차례의 초안 답을 first · r1 · r2 가운데 하나로 고른다."</span>},
+{<span class="k">"name"</span>: <span class="s">"check"</span>,   <span class="k">"description"</span>: <span class="s">"지금 초안으로 이 판을 거꾸로 복원 · 검사한다."</span>},
+{<span class="k">"name"</span>: <span class="s">"finish"</span>,  <span class="k">"description"</span>: <span class="s">"마감(판 보고 한 단락). 마감 검사를 통과 못 하면 까닭이 돌아온다."</span>}</pre>
+          <div class="code-links">
+            <a href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/experiments/paifu_frames/paifu_graph.py" target="_blank" rel="noopener">LangGraph 흐름 · paifu_graph.py</a>
+            <a href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/experiments/paifu_frames/paifu_apihand.py" target="_blank" rel="noopener">LLM 호출 · 도구 · 지시문 · paifu_apihand.py</a>
+            <a href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/experiments/paifu_frames/paifu_run.py" target="_blank" rel="noopener">명령 하나로 실행 · paifu_run.py</a>
+          </div>
+        </div>
     </div>
 
     <div class="sub">
@@ -1096,7 +1197,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 
     <div class="sub">
       <div class="sec dark rv" style="padding:48px;border-radius:24px">
-        <div class="sub-h" style="margin-bottom:28px"><span class="tag">FINAL TEST · 11/27</span><h3>11/14 매장 두 번째 게임을 처음부터 끝까지 LLM API로 돌린 결과입니다</h3><p>매장의 녹화 폴더 하나(녹화 영상 · 앱 기록)에 명령 하나를 실행하면 끝까지 갑니다. 멈춤도, 확인 페이지도 없습니다. 이 시험을 끝으로 프로젝트를 마쳤습니다.</p></div>
+        <div class="sub-h" style="margin-bottom:28px"><span class="tag">FINAL TEST · 11/27</span><h3>11/14 매장 두 번째 게임을 처음부터 끝까지 LLM API(Claude Opus 5.5)로 돌린 결과입니다</h3><p>매장의 녹화 폴더 하나(녹화 영상 · 앱 기록)에 명령 하나를 실행하면 끝까지 갑니다. 멈춤도, 확인 페이지도 없습니다. 이 시험을 끝으로 프로젝트를 마쳤습니다.</p></div>
         <div class="board">
           <div class="card"><span class="lab">걸린 시간</span><div class="big">30<small>분</small></div><p>대국 종료 후</p></div>
           <div class="card"><span class="lab">사람이 손댄 횟수</span><div class="big">0<small>회</small></div><p>자동 확정</p></div>
@@ -1140,9 +1241,9 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
     <div class="sub">
       <div class="sub-h rv"><span class="tag">SCREENS</span><h3>기록된 판을 다시 돌려 보고, 복기는 배울 장면부터 보여 줍니다</h3><p>태블릿에서 찍은 화면입니다(①은 11/25, ②③은 11/23). 판은 11/14 매장 대국입니다.</p></div>
       <div class="phones">
-        <figure class="rv"><div class="shot"><img src="img/rv_replay.jpg" alt="패보 재생 화면" loading="lazy"></div><div class="cap" style="display:flex;gap:10px;margin-top:12px"><span class="num-badge">1</span><div><b>패보 재생</b><br><span style="font-size:14px;color:var(--ink2)">네 사람의 버린 패와 내 손패를 한 걸음씩 넘겨 봅니다.</span></div></div></figure>
-        <figure class="rv"><div class="shot"><img src="img/rv_summary.jpg" alt="요약 화면" loading="lazy"></div><div class="cap" style="display:flex;gap:10px;margin-top:12px"><span class="num-badge">2</span><div><b>요약</b><br><span style="font-size:14px;color:var(--ink2)">등급별 개수와 "배울 장면"을 먼저 보여 줍니다.</span></div></div></figure>
-        <figure class="rv"><div class="shot"><img src="img/rv_review.jpg" alt="복기 평가 화면" loading="lazy"></div><div class="cap" style="display:flex;gap:10px;margin-top:12px"><span class="num-badge">3</span><div><b>복기 평가</b><br><span style="font-size:14px;color:var(--ink2)">카드가 한 문장으로 먼저 말하고, 판을 한 걸음씩 넘겨 봅니다.</span></div></div></figure>
+        <figure class="rv"><div class="shot"><img src="img/rv_replay.jpg" width="760" height="1130" alt="패보 재생 화면" loading="lazy"></div><div class="cap" style="display:flex;gap:10px;margin-top:12px"><span class="num-badge">1</span><div><b>패보 재생</b><br><span style="font-size:14px;color:var(--ink2)">네 사람의 버린 패와 내 손패를 한 걸음씩 넘겨 봅니다.</span></div></div></figure>
+        <figure class="rv"><div class="shot"><img src="img/rv_summary.jpg" width="760" height="1130" alt="요약 화면" loading="lazy"></div><div class="cap" style="display:flex;gap:10px;margin-top:12px"><span class="num-badge">2</span><div><b>요약</b><br><span style="font-size:14px;color:var(--ink2)">등급별 개수와 "배울 장면"을 먼저 보여 줍니다.</span></div></div></figure>
+        <figure class="rv"><div class="shot"><img src="img/rv_review.jpg" width="760" height="1130" alt="복기 평가 화면" loading="lazy"></div><div class="cap" style="display:flex;gap:10px;margin-top:12px"><span class="num-badge">3</span><div><b>복기 평가</b><br><span style="font-size:14px;color:var(--ink2)">카드가 한 문장으로 먼저 말하고, 판을 한 걸음씩 넘겨 봅니다.</span></div></div></figure>
       </div>
     </div>
 
@@ -1153,12 +1254,13 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
         <div class="arrow">→</div>
         <div class="hnode"><span class="k">② 사실표로 정리</span><p>차례마다 손패 · 버린 패 · 후보별 숫자를 정리합니다. 이름이나 사진은 보내지 않습니다.</p></div>
         <div class="arrow">→</div>
-        <div class="hnode"><span class="k">③ LLM이 글로 풂</span><p>사실표를 2~3문장의 해설과 총평으로 풉니다.</p></div>
+        <div class="hnode"><span class="k">③ LLM이 글로 풂</span><p>사실표를 2~3문장의 해설과 총평으로 풉니다. 모델은 Gemini 3.8 Flash입니다(판독 서버의 해설 라우트).</p></div>
         <div class="arrow">→</div>
         <div class="hnode hi"><span class="k">④ 코드가 글을 대조</span><p>글의 패 이름 · 숫자가 사실표에 없으면 다시 쓰게 하고, 또 틀리면 코드가 만든 문장으로 바꿉니다.</p></div>
       </div>
+      <div class="code-links rv"><a href="https://github.com/jjh7757/mahjong-recognizer/blob/master/app/review.py" target="_blank" rel="noopener">지시문 · 응답 형식 · 글 대조 코드 · app/review.py</a></div>
       <div class="split" style="margin-top:24px">
-        <figure class="rv"><div class="shot"><img src="img/rv_review_land.jpg" alt="가로 복기 화면" loading="lazy"></div><figcaption>복기 화면. 버린 패의 등급과 최선의 패를 한 문장으로 먼저 말하고, 아래에 후보별 숫자를 보여 줍니다.</figcaption></figure>
+        <figure class="rv"><div class="shot"><img src="img/rv_review_land.jpg" width="1750" height="984" alt="가로 복기 화면" loading="lazy"></div><figcaption>복기 화면. 버린 패의 등급과 최선의 패를 한 문장으로 먼저 말하고, 아래에 후보별 숫자를 보여 줍니다.</figcaption></figure>
         <div class="grid" style="grid-template-columns:1fr">
           <div class="card rv"><h3 style="font-size:16.5px">버린 패마다 붙는 등급</h3>
             <div class="grades" style="margin-top:10px"><span style="background:#17513f">최선</span><span style="background:#2a8f6e">좋음</span><span style="background:#9a9f6a">부정확</span><span style="background:#c98a2b">실수</span><span style="background:#c2452f">큰 실수</span></div></div>
@@ -1243,7 +1345,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
       <div class="sub-h rv"><span class="tag">FLOW</span><h3>정해진 칸을 채우는 브라우저 자동화입니다</h3></div>
       <div class="split" style="grid-template-columns:.7fr 2fr .7fr;align-items:center">
         <div class="hnode rv"><span class="k">정산 화면의 "올리기"</span><p>올릴 수 있는 대국인지 먼저 검사합니다.</p></div>
-        <figure class="rv"><div class="shot"><img src="img/mavely_fill.jpg" alt="앱 안 브라우저가 채운 입력 화면" loading="lazy"></div><figcaption>앱 안 브라우저가 채운 입력 화면입니다. 이름 · 최종 점수 · 별 · 공탁금을 자동으로 넣고, 맨 위에 한 줄로 요약합니다.</figcaption></figure>
+        <figure class="rv"><div class="shot"><img src="img/mavely_fill.jpg" width="1920" height="760" alt="앱 안 브라우저가 채운 입력 화면" loading="lazy"></div><figcaption>앱 안 브라우저가 채운 입력 화면입니다. 이름 · 최종 점수 · 별 · 공탁금을 자동으로 넣고, 맨 위에 한 줄로 요약합니다.</figcaption></figure>
         <div class="hnode hi rv"><span class="k">마지막 "등록"</span><p>앱은 제출 버튼을 누르지 않고, 사람이 누릅니다.</p></div>
       </div>
     </div>
@@ -1263,7 +1365,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
     <div class="sub">
       <div class="sub-h rv"><span class="tag">RECORDS SITE</span><h3>끝난 대국은 앱이 기록 사이트에 올리고, 순위와 전적은 웹에서 봅니다</h3><p>11/25에 따로 만들어 운영에 올린 대국 기록 사이트입니다. 태블릿을 돌려 보지 않고 각자 휴대폰으로 순위표와 대국을 봅니다.</p></div>
       <div class="split">
-        <figure class="rv"><div class="shot"><img src="img/web_rank.jpg" alt="대국 기록 사이트 순위표" loading="lazy"></div><figcaption>11/25에 캡처한 순위표입니다. 정산 합, 평균 순위, 1위율, 4위율, 별, 국 수를 보여 줍니다.</figcaption></figure>
+        <figure class="rv"><div class="shot"><img src="img/web_rank.jpg" width="1320" height="850" alt="대국 기록 사이트 순위표" loading="lazy"></div><figcaption>11/25에 캡처한 순위표입니다. 정산 합, 평균 순위, 1위율, 4위율, 별, 국 수를 보여 줍니다.</figcaption></figure>
         <div class="grid" style="grid-template-columns:1fr">
           <div class="card mini rv"><h3>실패하면 다시 올리기</h3><p>실패한 대국은 남겨 두었다가 앱을 켤 때 다시 올립니다.</p></div>
           <div class="card mini rv"><h3>두 번 올려도 한 대국</h3><p>같은 매장 키와 대국 번호는 한 대국으로 셉니다.</p></div>
@@ -1277,10 +1379,10 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
   </div></div>
 </section>
 
-<!-- 08 과정 -->
+<!-- 과정 -->
 <section class="sec dark" id="journey" data-dot="과정">
   <div class="wrap">
-    <p class="eyebrow rv">08 / Journey <i>· 진행 일정</i></p>
+    <p class="eyebrow rv">Journey <i>· 진행 일정</i></p>
     <h2 class="title rv">매장을 네 번 오갔고, <em>다녀올 때마다 방식이 바뀌었습니다</em></h2>
     <p class="lede rv">빛나는 점이 매장 방문입니다. 정답은 점수까지 맞은 수 / 전체, 시간은 한 장면을 읽는 데 걸린 시간입니다.</p>
     <div class="tl">
@@ -1288,7 +1390,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
       <div class="tl-item visit rv"><span class="d">10/24</span><h3><small>매장 1차</small>최신 비전 LLM에 사진을 통째로 맡겼습니다</h3><div class="m"><span>정답 <b>5 / 약 25회</b></span><span>60~70초</span></div></div>
       <div class="tl-item rv"><span class="d">10/25~28</span><h3>구역으로 잘라 위치는 검출 모델, 종류는 LLM에 맡겼습니다</h3><div class="m"><span>준비한 사진 <b>12 / 12회</b></span><span>중앙 8.7초</span></div></div>
       <div class="tl-item visit rv"><span class="d">10/31</span><h3><small>매장 2차</small>같은 방식으로, 카메라를 반듯하게 거치했습니다</h3><div class="m"><span>정답 <b>5 / 10회</b></span><span>중앙 17.3초 · 최대 41.2초</span></div></div>
-      <div class="tl-item rv"><span class="d">11/02</span><h3>LLM을 빼고 직접 학습한 모델 3개로 바꿨습니다</h3><div class="m"><span>정답 <b>26 / 37회</b> (LLM 방식 25)</span><span>중앙 5.8초 · 최대 7.3초</span></div></div>
+      <div class="tl-item rv"><span class="d">11/02</span><h3>LLM을 빼고 직접 학습한 모델 3개로 바꿨습니다</h3><div class="m"><span>중앙 5.8초 · 최대 7.3초</span></div></div>
       <div class="tl-item visit rv"><span class="d">11/07</span><h3><small>매장 3차</small>손님이 낀 실제 대국에서 쟀습니다</h3><div class="m"><span>정답 <b>10 / 11장면</b></span><span>중앙 8.6초 · 최대 14.6초</span></div></div>
       <div class="tl-item visit rv"><span class="d">11/14</span><h3><small>매장 4차</small>서버 없이 태블릿 안에서 판독했습니다</h3><div class="m"><span>정답 <b>14 / 14장면</b></span><span>중앙 8.2초 · 최대 12.9초</span></div></div>
       <div class="tl-item rv"><span class="d">11/17~20</span><h3>손패 복원 방식을 여러 가지로 견준 끝에 확정했습니다</h3><div class="m"></div></div>
@@ -1310,7 +1412,7 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 <!-- 09 일하는 방식 -->
 <section class="sec" id="how" data-dot="일하는 방식">
   <div class="wrap">
-    <p class="eyebrow rv">09 / How I Work <i>· 일하는 방식</i></p>
+    <p class="eyebrow rv">How I Work <i>· 일하는 방식</i></p>
     <h2 class="title rv">네 기능에 공통으로 깔린 규칙은, <em>대부분 한 번씩 틀리고 나서</em> 생겼습니다</h2>
     <p class="lede rv">규칙마다 그 규칙을 만들게 한 일이 있습니다. 위는 규칙, 숫자는 그 일입니다.</p>
     <div class="grid g3">
@@ -1339,12 +1441,12 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 <!-- 10 다음 -->
 <section class="sec tint" id="next" data-dot="설치 설계">
   <div class="wrap">
-    <p class="eyebrow rv">10 / Next Chapter <i>· 매장에 정식으로 설치한다면</i></p>
+    <p class="eyebrow rv">Next Chapter <i>· 매장에 정식으로 설치한다면</i></p>
     <span class="design-tag rv">만든 것이 아니라 설계안입니다</span>
     <h2 class="title rv">탁자마다 카메라 다섯 대로, <em>손패 앞면을 직접 보게</em> 하는 설계입니다</h2>
     <p class="lede rv">휴대폰 한 대를 스탠드에 달아 쓰면서 드러난 한계를 모아, 정식으로 설치한다면 어떤 모습이어야 하는지를 설계했습니다.</p>
     <div class="split">
-      <figure class="rv"><div class="shot"><img src="img/store_install.jpg" alt="매장 설치 구상도" loading="lazy"></div><figcaption>매장 설치 구상도(이미지 생성 모델로 그린 그림입니다).</figcaption></figure>
+      <figure class="rv"><div class="shot"><img src="img/store_install.jpg" width="1600" height="893" alt="매장 설치 구상도" loading="lazy"></div><figcaption>매장 설치 구상도(이미지 생성 모델로 그린 그림입니다).</figcaption></figure>
       <div class="grid g2">
         <div class="card mini rv"><div class="big">5<small>대</small></div><h3>탁자마다 카메라</h3><p>테두리 안쪽 네 대가 각자의 손패 앞면을, 위의 한 대가 버린 패를 봅니다.</p></div>
         <div class="card mini rv"><div class="big">1<small>선</small></div><h3>탁자에서 나가는 선</h3><p>랜선 한 가닥으로 전기와 데이터를 함께 받습니다. 카메라 20대를 합쳐도 약 96Mbps라 1GbE면 충분합니다.</p></div>
@@ -1368,17 +1470,19 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 <!-- 11 맺음 -->
 <section class="sec dark closing" id="closing" data-dot="맺으며">
   <div class="wrap">
-    <p class="eyebrow rv" style="justify-content:center">11 / Closing <i>· 맺으며</i></p>
+    <p class="eyebrow rv" style="justify-content:center">Closing <i>· 맺으며</i></p>
     <p class="q rv">가장 많이 한 일은 모델을 만드는 것이 아니라<br><b>예상을 재서 확인하고, 틀리면 고치는 것</b>이었습니다.</p>
     <div class="grid g3">
-      <div class="card rv"><div class="shot" style="margin-bottom:16px"><img src="img/scr_result2.jpg" alt="점수 결과 화면" loading="lazy"></div><h3>10초 안에 점수</h3><p>최신 LLM이면 될 줄 알았던 일은, 직접 학습한 작은 모델로 바뀌었습니다.</p></div>
-      <div class="card rv"><div class="shot" style="margin-bottom:16px;aspect-ratio:16/9"><img src="img/ag3_zoom.jpg" alt="에이전트가 키운 그림" loading="lazy" style="height:100%;object-fit:cover"></div><h3>추론이 필요한 손패 복원</h3><p>여기서는 LLM 에이전트가 다른 어떤 방법보다 나았습니다.</p></div>
-      <div class="card rv"><div class="shot" style="margin-bottom:16px;aspect-ratio:16/9"><img src="img/pf_replay_crop.jpg" alt="패보 재생 화면" loading="lazy" style="height:100%;object-fit:cover"></div><h3>사람 손 없이 패보까지</h3><p>녹화 폴더 하나로 한 게임을 패보로 만드는 것을 확인하고 마쳤습니다.</p></div>
+      <div class="card rv"><div class="shot" style="margin-bottom:16px"><img src="img/scr_result2.jpg" width="1100" height="614" alt="점수 결과 화면" loading="lazy"></div><h3>10초 안에 점수</h3><p>최신 LLM이면 될 줄 알았던 일은, 직접 학습한 작은 모델로 바뀌었습니다.</p></div>
+      <div class="card rv"><div class="shot" style="margin-bottom:16px;aspect-ratio:16/9"><img src="img/ag3_zoom.jpg" width="720" height="840" alt="에이전트가 키운 그림" loading="lazy" style="height:100%;object-fit:cover"></div><h3>추론이 필요한 손패 복원</h3><p>여기서는 LLM 에이전트가 다른 어떤 방법보다 나았습니다.</p></div>
+      <div class="card rv"><div class="shot" style="margin-bottom:16px;aspect-ratio:16/9"><img src="img/pf_replay_crop.jpg" width="760" height="482" alt="패보 재생 화면" loading="lazy" style="height:100%;object-fit:cover"></div><h3>사람 손 없이 패보까지</h3><p>녹화 폴더 하나로 한 게임을 패보로 만드는 것을 확인하고 마쳤습니다.</p></div>
     </div>
     <p class="end rv">어디에 무엇을 써야 하는지는 재 보기 전에는 알 수 없었습니다.</p>
     <div class="contact rv">
       <a class="btn pri" href="mailto:junhyeong7757@gmail.com">✉ junhyeong7757@gmail.com</a>
-      <a class="btn" href="https://github.com/jjh7757/mahjong_calc" target="_blank" rel="noopener">측정표 · 문제·해결 기록 · 설계서</a>
+      <a class="btn" href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/docs/metrics.md" target="_blank" rel="noopener">측정표 (metrics.md)</a>
+      <a class="btn" href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/docs/problem_log.md" target="_blank" rel="noopener">문제·해결 기록 (problem_log.md)</a>
+      <a class="btn" href="https://github.com/jjh7757/mahjong_calc/tree/exp/on-device-read/docs" target="_blank" rel="noopener">설계서 (docs/)</a>
       <a class="btn" href="https://github.com/jjh7757/mahjong-recognizer" target="_blank" rel="noopener">판독 서버</a>
       <a class="btn" href="https://youtu.be/4LbvlWbvBe0" target="_blank" rel="noopener">▶ 대국 영상</a>
     </div>
@@ -1418,6 +1522,13 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
     var k=navMap[cur.id];navLinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+k)});
   }
   addEventListener('scroll',active,{passive:true});active();
+
+  // 모바일 메뉴
+  var mb=document.getElementById('menuBtn'),nav=document.getElementById('siteNav');
+  function setMenu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)}
+  mb.addEventListener('click',function(){setMenu(!nav.classList.contains('open'))});
+  navLinks.forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
 
   // 탭
   [].slice.call(document.querySelectorAll('.tabs')).forEach(function(t){
