@@ -486,6 +486,24 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 @media (max-width:720px){.c3x{padding:16px}.c3x .rkrow{flex-wrap:wrap}}
 .c3x .dz>div{min-width:0}
 
+
+/* ---------- CASE 02 거꾸로 되짚기(본문) ---------- */
+.bkc{display:flex;flex-direction:column;gap:10px}
+.bk-r{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;background:var(--felt2);border:1px solid var(--onl);border-radius:14px;padding:12px 14px}
+.bk-r>b{font-size:15px;color:var(--on)}
+.bk-r>b small{display:block;font-size:12.5px;color:var(--on2);font-weight:500;margin-top:2px}
+.bk-r .q{font-size:14px;color:#f4d590;font-weight:700;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.bk-r .q span{color:var(--on2);font-weight:500}
+.bk-r .q .mt{width:22px;height:29px}
+.bk-h{display:flex;gap:2px;flex-wrap:wrap}
+.bk-h .mt{width:28px;height:38px}
+.bk-h .mt.in{filter:drop-shadow(0 0 3px #e8c780) drop-shadow(0 0 2px #e8c780)}
+.bk-r.end{border-color:var(--lime)}
+.bk-skip{font-size:13.5px;color:var(--on3);padding:0 14px}
+.bk-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--on2);margin-top:12px}
+.bk-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:720px){.bk-r{grid-template-columns:1fr}.bk-h .mt{width:22px;height:30px}}
+
 /* ---------- 11-29 검토 반영 ---------- */
 .brand{letter-spacing:.02em;font-size:15px}
 .hero .eyebrow{color:var(--lime)} .hero .eyebrow i{color:var(--on2)}
@@ -1036,6 +1054,7 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
         <div class="card mini rv"><h3>뒷면만 보이는 손패</h3><p>이겨서 펼친 끝 손패에서 거꾸로 되짚어 적습니다. 처음 손패는 몰라도 됩니다. 이 단계를 LLM 에이전트가 맡습니다.</p></div>
         <div class="card mini rv"><h3>판 중 버린 패 기록</h3><p>처음 보는 아홉 판에서 버린 패를 하나도 빠뜨리지 않았습니다. 태블릿에서 다시 읽혀도 같은 답입니다.</p><div class="big">421<small>/ 421장</small></div></div>
       </div>
+      <figure class="rv" style="margin-top:22px"><div class="shot"><img src="img/tour_rec.jpg" width="1600" height="983" alt="판 중에 앱이 적는 기록 — 매장 녹화와 강 · 울기 · 리치 · 도라" loading="lazy"></div><figcaption>11/14 2반장 동1국을 판 중에 적은 기록입니다. 왼쪽 매장 녹화가 지나가는 동안 버린 패(강) · 가져온 묶음(울기) · 선언(리치) · 보너스 표시패(도라)가 쌓이고, 대국이 끝나면 그대로 패보가 됩니다. 체험의 4번째 장면과 같은 값입니다.</figcaption></figure>
     </div>
 
     <div class="sub">
@@ -1079,6 +1098,22 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
         <span class="arrow">→</span>
         <span style="color:var(--ink2)">끝 손패에서 거꾸로 되짚어 매 순 손패가 됩니다</span>
         <span style="margin-left:auto" class="big">32<small>/ 32차례 · 원본 영상만, 처음 보는 두 판</small></span>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">BACKWARD</span><h3>LLM은 칸 번호만 읽고, 코드가 끝 손패에서 거꾸로 되짚습니다</h3><p>11/14 동2국 진준형의 손패입니다. 화료 때 펼친 끝 손패에서 시작해, 차례마다 받은 답대로 한 순씩 되돌리면 처음 손패까지 나옵니다. 패 종류는 버린 패 기록과 끝 손패에서 채웁니다.</p></div>
+      <div class="c3x rv">
+        <div class="bkc">
+          <div class="bk-r end"><b>끝 손패<small>화료 때 펼침 · 8~14순은 리치 뒤라 그대로</small></b><div><div class="bk-h"><i class="mt" data-t="2m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="9p"></i></div></div></div>
+          <div class="bk-r"><b>7순 전<small>리치한 차례</small></b><div><div class="q">"9번 칸을 버리고, 뽑은 패는 5번 칸에" <span>→ 5번 칸 <i class="mt" data-t="4m"></i> 빼고, 버린 <i class="mt" data-t="3p"></i>을 9번 칸에 되돌림</span></div><div class="bk-h"><i class="mt" data-t="2m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt in" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="9p"></i></div></div></div>
+          <div class="bk-skip">5 · 6순 "뽑은 패를 그대로 버림" — 손패 그대로</div>
+          <div class="bk-r"><b>4순 전<small></small></b><div><div class="q">"13번 칸을 버리고, 뽑은 패는 1번 칸에" <span>→ 1번 칸 <i class="mt" data-t="2m"></i> 빼고, 버린 <i class="mt" data-t="4s"></i>을 13번 칸에 되돌림</span></div><div class="bk-h"><i class="mt" data-t="3m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="9p"></i><i class="mt in" data-t="4s"></i></div></div></div>
+          <div class="bk-skip">3순 "뽑은 패를 그대로 버림" — 손패 그대로</div>
+          <div class="bk-r"><b>2순 전<small></small></b><div><div class="q">"5번 칸을 버리고, 뽑은 패는 12번 칸에" <span>→ 12번 칸 <i class="mt" data-t="9p"></i> 빼고, 버린 <i class="mt" data-t="9m"></i>을 5번 칸에 되돌림</span></div><div class="bk-h"><i class="mt" data-t="3m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt in" data-t="9m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="4s"></i></div></div></div>
+          <div class="bk-r"><b>처음 손패<small>1순은 읽기 시작 전 차례</small></b><div><div class="q">1순은 손패 줄 읽기 전이라 LLM 답이 없습니다 <span>→ 1번 칸 <i class="mt" data-t="3m"></i> 빼고, 버린 <i class="mt" data-t="4z"></i>을 13번 칸에 되돌림</span></div><div class="bk-h"><i class="mt" data-t="3m"></i><i class="mt" data-t="4m"></i><i class="mt" data-t="0m"></i><i class="mt" data-t="9m"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="4p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="8p"></i><i class="mt" data-t="4s"></i><i class="mt in" data-t="4z"></i></div></div></div>
+        </div>
+        <div class="bk-leg"><span><i style="background:#e8c780"></i>그 순에 버렸던 패를 원래 칸으로 되돌린 자리</span><span>순마다 손패 13장 · 6차례 모두 최종 패보와 같음</span></div>
       </div>
     </div>
 
@@ -1388,13 +1423,22 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
       <p class="fname rv">전적·순위 관리와 기록 등록 자동화</p>
       <h2 class="rv">손으로 옮겨 적던 결과를 입력 화면까지 자동으로 채우고, <em>등록은 사람이 누릅니다</em></h2>
       <div class="trio rv">
-        <div><b>PROBLEM</b><p>대국이 끝날 때마다 1위가 휴대폰으로 이름 · 점수 · 별 · 공탁금을 하나하나 넣었습니다. 별은 여덟 판이 넘는 동안 각자 기억해야 했습니다.</p></div>
+        <div><b>PROBLEM</b><p>대국이 끝날 때마다 1위가 휴대폰으로 사이트에 등록된 이름을 묻고, 점수 · 별 · 공탁금을 하나하나 넣었습니다. 별은 여덟 판이 넘는 동안 각자 기억해야 했습니다.</p></div>
         <div><b>WHAT I DID</b><p>앱 안 브라우저로 기록 사이트에 접속해 입력 칸을 채웁니다. 별은 이긴 판의 점수에서 앱이 셉니다. LLM은 쓰지 않습니다.</p></div>
         <div><b>RESULT</b><p>대국 기록 사이트를 따로 만들어 운영에 올렸고, 모임의 지난 기록 1,600판을 같은 순위 규칙으로 셉니다.</p></div>
       </div>
     </div>
   </div>
   <div class="case-body"><div class="wrap">
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">BEFORE → AFTER</span><h3>이름을 묻고, 점수를 불러 주고, 별을 기억으로 맞추던 일을 버튼 한 번으로</h3><p>왼쪽은 예전 방식을 재연한 것, 오른쪽은 앱 안 브라우저가 채운 입력 칸입니다. 값은 11/14 2반장 마블리 등록값입니다.</p></div>
+      <figure class="rv"><div class="shot"><img src="img/tour_compare.jpg" width="1600" height="983" alt="손 입력 대 앱 자동 입력" loading="lazy"></div></figure>
+      <div class="card rv" style="margin-top:18px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+        <span class="chip" style="background:var(--green-soft);border-color:transparent;color:var(--green);white-space:nowrap">실제로 빠진 별</span>
+        <p style="margin:0;flex:1 1 320px">이 반장은 마블리에 네 명 모두 별 0으로 올라갔습니다. 앱의 기록 화면에는 "동4국 1본장 진준형 쯔모 6판 20부 하네만"이 남아 있어, 앱으로 올렸다면 별 1이 들어갔을 것입니다.</p>
+      </div>
+    </div>
 
     <div class="sub">
       <div class="sub-h rv"><span class="tag">FLOW</span><h3>정해진 칸을 채우는 브라우저 자동화입니다</h3></div>
