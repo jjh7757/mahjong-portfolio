@@ -712,6 +712,21 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
   .vf-r .vf-x{display:none}
   .vf-res b{font-size:17px}
 }
+/* CASE 02 패보 정답 만들기 */
+.gt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.gt-shot{margin:0}
+.gt-shot figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55}
+.gt-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:gts}
+.gt-steps>li{counter-increment:gts;position:relative;padding-left:38px;display:flex;flex-direction:column;gap:4px}
+.gt-steps>li::before{content:counter(gts);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--green2);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.gt-steps b{font-size:15.5px}
+.gt-steps span{font-size:14px;color:var(--ink2);line-height:1.65}
+.gt-num{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.gt-num>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.gt-num b{font-size:28px;font-weight:800;color:var(--green2);letter-spacing:-.02em}
+.gt-num b small{font-size:14px;color:var(--ink2);margin-left:4px;font-weight:700}
+.gt-num span{font-size:13.5px;color:var(--ink2)}
+@media (max-width:900px){.gt{grid-template-columns:1fr}.gt-num{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1270,7 +1285,24 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
     </div>
 
     <div class="sub">
-      <div class="sub-h rv"><span class="tag">EXPERIMENT</span><h3>정답부터 직접 만들고, 같은 정답으로 방식 열 가지를 견줬습니다</h3><p>녹화 영상을 넘겨 보며 차례마다 패가 드나든 칸을 판독 결과를 보지 않은 채 적었습니다. 정답이 없으면 어느 방식이 나은지 가릴 수 없습니다.</p></div>
+      <div class="sub-h rv"><span class="tag">GROUND TRUTH</span><h3>패보 정답은 제가 영상을 한 차례씩 보며 직접 골랐습니다</h3><p>어느 읽기 방식이 나은지 가리려면 정답이 먼저 있어야 했습니다. 차례마다 손패 줄 영상을 넘겨 보는 정답 입력 페이지를 만들고, 자동 판정과 AI 읽기를 보지 않은 채 답을 골랐습니다.</p></div>
+      <div class="gt rv">
+        <figure class="gt-shot"><div class="shot"><img src="img/truth_page.jpg" width="1400" height="1000" alt="정답 입력 페이지 — 차례 목록, 손패 줄 영상, 동작과 칸을 고르는 판" loading="lazy"></div><figcaption>정답 입력 페이지. 왼쪽에서 차례를 고르고, 가운데 영상을 0.25~2배로 넘겨 보며, 아래 칸 판에서 동작과 칸을 누릅니다. 맨 아래 메모는 제가 적은 그대로입니다.</figcaption></figure>
+        <ol class="gt-steps">
+          <li><b>버림 하나를 한 차례로 잘라 둡니다</b><span>차례마다 버리기 전후 구간의 영상만 모아, 한 차례씩 넘겨 봅니다.</span></li>
+          <li><b>동작과 칸을 직접 고릅니다</b><span>뽑은 패를 그대로 버렸는지(쯔모기리), 손에서 몇 번 칸을 냈고 뽑은 패를 몇 번 칸에 넣었는지 칸 판에서 누릅니다. 칸은 "그 동작 직전에 보이는 줄에서" 셉니다.</span></li>
+          <li><b>제 답도 따로 맞대 봅니다</b><span>제 답을 못 본 AI의 두 번째 읽기와 비교하고, 갈린 차례는 영상을 확대해 다시 봤습니다. 구조를 고정한 뒤 처음 연 두 판 24차례에서 갈린 4건은 모두 제 답이 맞았습니다.</span></li>
+        </ol>
+      </div>
+      <div class="gt-num rv">
+        <div><b>119<small>차례</small></b><span>제가 직접 고른 답 · 10판</span></div>
+        <div><b>117<small>차례</small></b><span>채점에 쓴 정답 · 9판</span></div>
+        <div><b>24 / 24<small>차례</small></b><span>처음 연 두 판 · 다시 봐도 제 답이 맞은 차례</span></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">EXPERIMENT</span><h3>정답부터 직접 만들고, 같은 정답으로 방식 열 가지를 견줬습니다</h3><p>위의 정답 하나로 채점했습니다. 방식이 바뀌어도 정답은 바꾸지 않았습니다.</p></div>
       <div class="ladder">
         <div class="rung rv"><span class="step">TRY 1</span><h3>볼 곳을 규칙으로 정해 두기</h3>
           <div class="row"><span>화소 변화 규칙 · 처음 보는 판</span><b>0 / 9차례</b></div>
@@ -1310,20 +1342,6 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
         <span class="arrow">→</span>
         <span style="color:var(--ink2)">끝 손패에서 거꾸로 되짚어 매 순 손패가 됩니다</span>
         <span style="margin-left:auto" class="big">32<small>/ 32차례 · 원본 영상만, 처음 보는 두 판</small></span>
-      </div>
-    </div>
-
-    <div class="sub">
-      <div class="sub-h rv"><span class="tag">MANUAL FIRST</span><h3>앱 기록이 없던 한 게임을, 녹화 영상만으로 열한 판 복원했습니다</h3><p>11/14의 세 번째 게임은 구역을 잘못 맞춘 채 시작해 앱 기록이 없었습니다. 남은 것은 거치한 휴대폰의 녹화 영상뿐이었습니다(11/23 복원).</p></div>
-      <div class="grid g4">
-        <div class="card mini rv"><h3>패 종류</h3><p>장면을 두 배로 키워 판독기에 넣었습니다. 그대로는 170칸이었습니다.</p><div class="big">228<small>/ 228칸</small></div></div>
-        <div class="card mini rv"><h3>버린 패</h3><p>기록 코드가 적은 것과 눈으로 읽은 결과가 같았던 수입니다.</p><div class="big">543<small>/ 548장</small></div></div>
-        <div class="card mini rv"><h3>끝 손패</h3><p>두 번 읽어 결과가 같았던 판입니다.</p><div class="big">11<small>/ 11판</small></div></div>
-        <div class="card mini rv"><h3>직접 확인</h3><p>확신이 낮던 곳을 제가 영상으로 직접 봤습니다. 열 건 모두 결과가 같았습니다.</p><div class="big">10<small>/ 10건</small></div></div>
-      </div>
-      <div class="grid g2" style="margin-top:18px">
-        <div class="card rv"><h3 style="font-size:17px">짐작해 넘기면 틀렸습니다</h3><p>묶음을 가져간 차례를 "정렬했겠지"라고 넘기면 그 앞 순의 뽑은 패가 틀렸습니다. 그런 차례 일곱 번도 모두 읽게 했습니다.</p></div>
-        <div class="card rv" style="background:var(--felt);color:var(--on);border-color:var(--felt)"><h3 style="font-size:17px">제가 단계마다 지휘했습니다 <span style="color:var(--lime)">· 1,500만 토큰</span></h3><p style="color:var(--on2)">이 복원은 제가 단계마다 지휘해서 한 일입니다. 그 지휘를 코드와 LLM으로 옮긴 것이 아래의 자동 패보 에이전트입니다.</p></div>
       </div>
     </div>
 
