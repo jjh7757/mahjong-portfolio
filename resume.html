@@ -160,6 +160,42 @@ img{display:block}
 .end .qr2{width:78px;background:var(--felt2);border:1px solid var(--onl);border-radius:10px;padding:7px}
 .end .qr2 img{width:100%;height:auto}
 
+/* ── 자기소개서 ── */
+.pr-top{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--onl)}
+.pr-top .k{font-size:10.5px;font-weight:800;letter-spacing:.22em;color:var(--lime)}
+.pr-top .nm{margin-left:auto;font-size:11px;color:var(--on3);font-weight:600}
+.pr-top .dots{display:flex;gap:5px}
+.pr-top .dots i{width:22px;height:4px;border-radius:2px;background:var(--onl)}
+.pr-top .dots i.on{background:var(--lime)}
+.pr-q{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;margin-top:26px}
+.pr-q .qn{font-size:52px;font-weight:900;line-height:.9;color:var(--lime);letter-spacing:-.04em}
+.pr-q .qt{font-size:12.5px;font-weight:700;color:var(--on3);letter-spacing:.01em}
+.pr-q h2{font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.35;margin-top:5px}
+.pr-q h2 em{font-style:normal;color:var(--lime)}
+.pr{display:grid;grid-template-columns:1fr 200px;gap:28px;margin-top:28px}
+.pr-body p{font-size:13.4px;line-height:1.9;color:var(--on2);margin-bottom:12px}
+.pr-body p:first-child{color:var(--on);font-weight:600}
+.pr-body p:last-child{margin-bottom:0}
+.pr-body .lb{display:inline-block;font-size:10.5px;font-weight:800;color:#0e2620;background:var(--lime);border-radius:5px;padding:1px 7px;margin:4px 0 5px;letter-spacing:0}
+.pr-body b{color:var(--on);font-weight:700}
+.pr-side{display:flex;flex-direction:column;gap:9px}
+.pr-side .cap{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--lime);margin-top:4px}
+.kc{background:var(--felt2);border:1px solid var(--onl);border-radius:11px;padding:10px 12px}
+.kc b{display:block;font-size:19px;font-weight:800;color:var(--lime);letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+.kc b small{font-size:11px;font-weight:700;margin-left:1px}
+.kc b .ar{color:var(--on3);font-size:13px;margin:0 4px;font-weight:600;display:inline;white-space:nowrap}
+.pr-side .kc span.ar{display:inline;margin-top:0}
+.kc span{display:block;font-size:10.6px;color:var(--on2);line-height:1.4;margin-top:3px}
+.steps{list-style:none;border:1px solid var(--onl);border-radius:11px;overflow:hidden}
+.steps li{display:flex;gap:8px;align-items:flex-start;padding:8px 11px;font-size:11px;color:var(--on2);line-height:1.45;border-bottom:1px solid var(--onl2);background:rgba(19,51,42,.55)}
+.steps li:last-child{border-bottom:0}
+.steps li i{font-style:normal;flex:none;width:17px;height:17px;border-radius:50%;background:var(--lime);color:#0e2620;font-size:10px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.split{border:1px solid var(--onl);border-radius:11px;overflow:hidden}
+.split div{padding:8px 11px;font-size:10.8px;color:var(--on2);line-height:1.45;background:rgba(19,51,42,.55)}
+.split div+div{border-top:1px dashed var(--onl)}
+.split div b{display:block;font-size:10.5px;font-weight:800;color:var(--lime);letter-spacing:.06em;margin-bottom:1px}
+.cnt{margin-top:auto;font-size:10px;color:var(--on3);text-align:right;padding-top:6px}
+
 /* ── 폰 ── */
 @media screen and (max-width:840px){
   .sheets{padding:16px 0 40px;gap:16px}
@@ -183,6 +219,11 @@ img{display:block}
   .end .qr2{display:none}
   .sh .m{display:none}
   .pgno{display:none}
+  .pr{grid-template-columns:1fr}
+  .pr-q .qn{font-size:36px}
+  .pr-q h2{font-size:18px}
+  .pr-body p{font-size:13px;text-align:left}
+  .pr-top .dots,.pr-top .nm{display:none}
 }
 
 /* ── 인쇄 · PDF ── */
@@ -299,7 +340,7 @@ img{display:block}
       </article>
     </div>
   </div>
-  <div class="pgno">1 / 2</div>
+  <div class="pgno">1 / 5</div>
 </section>
 
 <!-- ═════════ 2쪽 ═════════ -->
@@ -415,7 +456,111 @@ img{display:block}
     <div class="qr2"><img src="img/resume_qr.svg" alt="포트폴리오 QR 코드" width="100" height="100"></div>
   </div>
 
-  <div class="pgno">2 / 2</div>
+  <div class="pgno">2 / 5</div>
+</section>
+
+<!-- ═════════ 3쪽 · 자기소개서 1 ═════════ -->
+<section class="sheet" aria-label="자기소개서 1">
+  <div class="pr-top"><span class="k">PR · 자기소개서</span><span class="dots"><i class="on"></i><i></i><i></i></span><span class="nm">진준형 · AI 엔지니어 (에이전트)</span></div>
+  <div class="pr-q">
+    <div class="qn">01</div>
+    <div>
+      <div class="qt">지원동기 및 입사 후 포부</div>
+      <h2>불편을 문제로 다시 정의하고, <em>현장에서 재서 확인하는</em><br>AI 엔지니어가 되겠습니다</h2>
+    </div>
+  </div>
+  <div class="pr">
+    <div class="pr-body">
+      <p>당연하게 여기던 불편을 문제로 다시 정의하고, AI로 만든 해결책이 현장에서 실제로 쓰이는지 직접 재서 확인하는 AI 엔지니어가 되고자 지원했습니다.</p>
+      <p>오프라인 마작에서는 판이 끝나면 이긴 사람이 자기 점수를 직접 계산해 말해야 합니다. 계산법이 복잡해 초보자는 매번 숙련자에게 물어야 했고, 대국이 끝나면 기록도 남지 않았습니다. 손패를 찍으면 점수를 알려 주는 앱은 있었지만, 판마다 휴대폰을 들어 찍고 나머지 상황을 따로 입력해야 해서 쓰이지 않았습니다. 부족한 것은 인식 기술이 아니라 <b>사람의 수고를 줄이는 설계</b>라고 보았습니다.</p>
+      <p>그래서 탁자 위에 카메라를 거치해 두고, 사람이 손으로 하던 일 네 가지를 앱이 대신하게 만들었습니다. 이긴 순간의 탁자 사진 한 장으로 점수를 계산하고, 대국 뒤에는 LLM 에이전트가 녹화를 읽어 대국 기록(패보)을 만들고, 그 기록으로 복기를 돕고, 결과를 기록 사이트에 자동으로 입력합니다. 37일 동안 혼자 마작 카페를 네 번 찾아가 만들고 쟀고, 사람들과 친 실제 대국에서 <b>14장면의 점수를 모두 맞혔습니다</b>.</p>
+      <p>이 과정에서 가장 많이 고민한 것은 LLM에게 무엇을 맡기고 무엇을 코드와 직접 학습한 모델에 남길지였습니다. 처음에는 LLM 하나에 사진 판독을 통째로 맡겼다가 느리고 답이 흔들려 작은 모델 셋으로 바꿨고, 반대로 손에 가려 규칙으로는 풀 수 없던 손패 읽기는 LLM 에이전트에게 맡겼습니다. 에이전트를 만드는 일은 결국 <b>이 경계를 측정으로 정하는 일</b>이라고 생각하고, 이 일을 직무로 삼고 싶어 AI 엔지니어(에이전트)에 지원했습니다.</p>
+      <p>입사 후에는 맡은 기능의 정답 세트부터 만들겠습니다. 준비한 사진에서 60회 중 60회를 맞힌 방식이 매장에서는 10회 중 5회였던 경험이 있어, 실제 사용 데이터로 다시 재는 절차를 먼저 갖추겠습니다. 또 에이전트의 정확도뿐 아니라 걸리는 시간과 비용도 숫자로 관리하겠습니다. 패보 에이전트는 사람 손 없이 끝까지 돌았지만 한 게임에 약 71달러가 들어, 정확도만큼 비용도 제품의 조건이라는 것을 배웠습니다. 길게는 AI 기능을 시연에서 끝내지 않고, <b>사용자가 매일 쓰는 서비스</b>로 만드는 엔지니어로 성장하겠습니다.</p>
+    </div>
+    <aside class="pr-side">
+      <div class="cap">WHAT I BUILT</div>
+      <div class="kc"><b>4<small>가지</small></b><span>사람이 손으로 하던 일을 앱이 대신 · 점수 계산 · 패보 · 복기 · 기록 등록</span></div>
+      <div class="kc"><b>37<small>일</small> · 4<small>회</small></b><span>혼자 만든 기간 · 마작 카페 방문</span></div>
+      <div class="kc"><b>14<small> / 14장면</small></b><span>사람들과 친 실제 대국에서 점수까지 정답</span></div>
+      <div class="cap">입사 후</div>
+      <ol class="steps">
+        <li><i>1</i>정답 세트를 먼저 만들고, 실제 사용 데이터로 다시 잽니다</li>
+        <li><i>2</i>정확도와 함께 시간 · 비용도 숫자로 관리합니다</li>
+        <li><i>3</i>시연이 아니라 매일 쓰는 서비스로 만듭니다</li>
+      </ol>
+      <div class="cnt">공백 포함 1,066자</div>
+    </aside>
+  </div>
+  <div class="pgno">3 / 5</div>
+</section>
+
+<!-- ═════════ 4쪽 · 자기소개서 2 ═════════ -->
+<section class="sheet" aria-label="자기소개서 2">
+  <div class="pr-top"><span class="k">PR · 자기소개서</span><span class="dots"><i></i><i class="on"></i><i></i></span><span class="nm">진준형 · AI 엔지니어 (에이전트)</span></div>
+  <div class="pr-q">
+    <div class="qn">02</div>
+    <div>
+      <div class="qt">지원 직무와 관련하여 전문성을 키우기 위해 노력한 경험</div>
+      <h2>LLM에게 맡길 일과 맡기지 않을 일을,<br><em>측정으로</em> 가렸습니다</h2>
+    </div>
+  </div>
+  <div class="pr">
+    <div class="pr-body">
+      <p>에이전트 엔지니어에게 가장 중요한 것은 LLM에게 무엇을 맡길지 정하는 판단이라고 생각합니다. 저는 마작 프로젝트에서 이 판단을 두 번, 서로 반대 방향으로 내렸습니다.</p>
+      <p><span class="lb">① LLM에서 직접 학습한 모델로</span><br>처음에는 지금의 비전 LLM이라면 탁자 사진 한 장을 통째로 읽을 수 있다고 예상하고 Gemini에 사진을 넣었습니다. 그러나 마작 카페 첫 촬영에서 약 25회 중 5회만 점수까지 맞았고, 한 장면에 60~70초가 걸렸습니다. 판독을 패의 위치 찾기, 종류 읽기, 역할 정하기의 세 단계로 나누자 단계마다 막히는 이유가 따로 보였습니다. 위치를 물으면 한 번에 18~27초가 걸리고 답이 매번 달랐으며, 역할을 정하는 규칙 코드는 91.4%에 그쳤습니다. 탁자를 위에서 찍은 공개 데이터가 없어 매장 사진 35장에 패 상자 약 4,000개를 직접 표시했고, 실제 사진이 부족한 역할 모델은 규칙에 맞는 합성 배치 8,000장으로 먼저 학습했습니다. 그 결과 한 장면 판독은 <b>중앙 5.8초, 최대 7.3초</b>가 되었고 역할 정확도는 99.6%가 되었습니다. 사람들과 친 실제 대국에서는 같은 모델을 태블릿 안에 넣어 14장면을 모두 맞혔습니다.</p>
+      <p><span class="lb">② LLM 에이전트로</span><br>대국 기록을 만들 때는 반대로 판단했습니다. 손패는 뒷면만 보이고 손이 가리기 때문에, 어느 칸의 패가 빠지고 들어갔는지는 영상을 앞뒤로 보며 추론해야 합니다. 볼 장면을 규칙으로 정한 방식은 처음 보는 판에서 9차례 중 0차례였습니다. 그래서 LLM이 스스로 장면을 골라 열고, 잘라 키우고, 같은 자리를 쌓아 비교하는 도구를 쓰게 했습니다. 다만 그 전에 <b>정답부터</b> 만들었습니다. 녹화를 한 차례씩 보며 정답 119차례를 직접 골랐고, 모든 방식을 이 정답 하나로 채점했습니다. 같은 도구를 줘도 다른 모델은 어려운 8차례 중 5차례에 그쳤고 Claude Opus는 8차례를 모두 맞혀, 차이가 도구가 아니라 모델에서 난다는 것을 확인했습니다.</p>
+      <p>구조는 덜어 내며 정했습니다. 판 아홉 개를 지휘하던 관리자 LLM은 판끼리 서로 독립이라 판단할 거리가 없어 뺐고, 순서와 병렬 실행, 비용 한도는 LangGraph 코드에 맡겼습니다. LLM은 한 차례 안에서 어디를 볼지와 한 판에서 어느 차례를 다시 읽을지만 정합니다. 마지막 시험에서는 녹화 폴더 하나로 한 게임 아홉 판의 패보를 사람 손 없이 만들었고, 손패 칸 읽기는 <b>69차례 중 67차례</b>, 버린 패와 결과는 9판 모두 정답과 같았습니다.</p>
+      <p>두 번의 판단에서 배운 것은, LLM을 쓸지 말지는 믿음이 아니라 <b>정답 세트와 측정</b>으로 정해야 한다는 것입니다.</p>
+    </div>
+    <aside class="pr-side">
+      <div class="cap">① 사진 판독</div>
+      <div class="kc"><b>60~70<small>초</small><span class="ar">→</span>5.8<small>초</small></b><span>한 장면 판독 · LLM 하나 → 직접 학습한 모델 셋(중앙)</span></div>
+      <div class="kc"><b>91.4<span class="ar">→</span>99.6<small>%</small></b><span>역할 정하기 · 규칙 코드 → 역할 모델</span></div>
+      <div class="cap">② 손패 읽기</div>
+      <div class="kc"><b>0<small>/9</small><span class="ar">→</span>67<small>/69</small></b><span>볼 곳을 규칙으로 정함 → LLM이 도구로 골라 읽음(차례)</span></div>
+      <div class="split">
+        <div><b>LLM이 정하는 것</b>어디를 볼지 · 어느 차례를 다시 읽을지</div>
+        <div><b>코드가 정하는 것</b>순서 · 병렬 실행 · 비용 한도 · 검사 · 패보 반영</div>
+      </div>
+      <div class="cnt">공백 포함 1,272자</div>
+    </aside>
+  </div>
+  <div class="pgno">4 / 5</div>
+</section>
+
+<!-- ═════════ 5쪽 · 자기소개서 3 ═════════ -->
+<section class="sheet" aria-label="자기소개서 3">
+  <div class="pr-top"><span class="k">PR · 자기소개서</span><span class="dots"><i></i><i></i><i class="on"></i></span><span class="nm">진준형 · AI 엔지니어 (에이전트)</span></div>
+  <div class="pr-q">
+    <div class="qn">03</div>
+    <div>
+      <div class="qt">공동의 목표를 달성하기 위해 문제 해결을 했던 경험</div>
+      <h2>누가 옳은지보다 <em>무엇을 증명해야 하는지</em>를<br>먼저 합의했습니다</h2>
+    </div>
+  </div>
+  <div class="pr">
+    <div class="pr-body">
+      <p>3인 팀의 팀장으로서 의견이 갈릴 때 누가 옳은지보다 '지금 단계에서 무엇을 증명해야 하는가'를 먼저 합의하는 방식으로 문제를 풀어, 학술대회 우수논문상과 KCI 등재지 논문 게재까지 이어 간 경험이 있습니다.</p>
+      <p>학부 캡스톤디자인에서 과속 차량에는 작동하고 긴급차량은 통과시키는 가변형 방지턱 시스템을 만들었습니다. 저는 센서 연동과 웹 관제 시스템, 전체 통합, 논문 작성을, 팀원은 객체 인식 모델 학습을 맡았습니다. 실험은 RC카 모형으로 진행했는데, RC카 구급차와 일반 차량의 색이 비슷해 YOLO 모델이 둘을 착각했습니다.</p>
+      <p>해결 방법을 두고 의견이 갈렸습니다. 저는 최종 목표가 실제 도로이니 실제 차량 사진으로 학습시켜야 한다고 생각했고, 객체 인식 모델을 맡은 팀원은 RC카 사진으로 학습해야 한다고 했습니다. 저는 제 주장을 반복하기보다 <b>팀원이 왜 그렇게 판단했는지부터</b> 들었습니다. 카메라가 실제로 보는 대상이 RC카이므로, 실제 차량 사진으로 학습하면 지금 겪는 착각은 그대로 남는다는 것이었습니다. 이 말을 듣고 연구의 범위를 다시 따져 보니, 저희가 보이려는 것은 실제 도로에서의 검증이 아니라 시스템의 제안과 모형 환경에서의 동작이었습니다. 제 의견이 연구 범위를 넘어선 요구였음을 인정하고 팀원의 의견을 따랐습니다. 시연용 RC카를 여러 방향과 거리에서 촬영해 학습 데이터를 보완했고(3개 클래스, 총 16,500장), 착각 문제는 해결됐습니다. 제가 우려한 실제 도로에서의 일반화는 이후 과제로 구분해 두었습니다.</p>
+      <p>통합 단계에서도 같은 방식으로 일했습니다. 각자 만든 부분이 따로는 잘 되는데 합치면 동작하지 않는 일이 반복되자, <b>보드 사이에 주고받을 값의 형식과 인식 결과의 기준</b>을 셋이 먼저 정하고 각자 구현하는 순서로 바꿨습니다.</p>
+      <p>그 결과 과속한 일반 차량에는 방지턱이 작동하고 구급차와 경찰차는 그대로 통과하는 것을 모형 환경에서 확인했습니다. 이 시스템을 담은 논문은 한국사물인터넷학회 종합학술대회 우수논문상을 받았고, 내용을 보완해 2026년 8월 사물인터넷융복합논문지에 제1저자로 게재했습니다. 입사 후에도 의견이 갈릴 때는 <b>목표와 판단 기준부터 맞추는 방식</b>으로 협업하겠습니다.</p>
+    </div>
+    <aside class="pr-side">
+      <div class="cap">TEAM</div>
+      <div class="kc"><b>3<small>인 팀</small></b><span>팀장 · 센서 연동 · 웹 관제 · 전체 통합 · 논문 작성</span></div>
+      <div class="kc"><b>16,500<small>장</small></b><span>시연용 RC카를 다시 찍어 보완한 학습 데이터(3개 클래스)</span></div>
+      <div class="kc"><b>우수논문상</b><span>한국사물인터넷학회 종합학술대회 · KCI 등재지 제1저자 게재(2026.08)</span></div>
+      <div class="cap">합의한 순서</div>
+      <ol class="steps">
+        <li><i>1</i>지금 단계에서 증명할 것을 정합니다</li>
+        <li><i>2</i>값의 형식과 판단 기준을 셋이 함께 정합니다</li>
+        <li><i>3</i>그다음에 각자 구현합니다</li>
+      </ol>
+      <div class="cnt">공백 포함 1,072자</div>
+    </aside>
+  </div>
+  <div class="pgno">5 / 5</div>
 </section>
 
 </main>
