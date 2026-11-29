@@ -1,0 +1,96 @@
+/* ═══════════════════════════════════════════════════════════════
+   작혼 결과 화면 풍 테마 — 체험(portfolio_tour_mjs.html) 전용
+   틀 · 설명 칸 · 설명 판만 바꾸고, HTML 로 다시 그린 앱 화면(--app-*)은
+   실제 앱 색 그대로 둔다.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --mj0:#0b1029; --mj1:#121a3d; --mj2:#1a2452; --mj3:#24316b;
+  --gold:#e9c46a; --gold2:#f8e6a8; --gold3:#b8862c;
+  --crim:#a51d3a; --crim2:#d0334f;
+  --felt:var(--mj0); --felt2:var(--mj2); --felt3:var(--mj3);
+  --on:#f5efe0; --on2:#c8cde6; --on3:#99a2c9; --onl:rgba(233,196,106,.22);
+  --lime:var(--gold); --red:#ff7a8a;
+  --num:"Barlow Condensed","Pretendard Variable",Pretendard,sans-serif;
+  --gbar:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));
+  --rbar:linear-gradient(180deg,#e8455f,var(--crim2) 45%,var(--crim));
+}
+body{background:
+  radial-gradient(1100px 600px at 75% -120px,rgba(165,29,58,.22),transparent 65%),
+  radial-gradient(900px 600px at 0% 110%,rgba(79,103,214,.25),transparent 60%),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 1px,transparent 1px 22px),
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.018) 0 1px,transparent 1px 22px),
+  var(--mj1)}
+
+/* ── 위 막대 · 장 표시 ── */
+.tbar{background:linear-gradient(180deg,rgba(11,16,41,.9),rgba(18,26,61,.6));border-bottom:1px solid rgba(233,196,106,.35)}
+.brand b{color:var(--gold)}
+.chap span{border-radius:0;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);padding:5px 14px;background:rgba(11,16,41,.5);border-color:transparent}
+.chap span.on{background:var(--gbar);color:var(--mj0)}
+.chap span.done{color:var(--gold2)}
+.skip:hover{color:var(--gold2)}
+
+/* ── 기기 틀: 금 테두리 ── */
+.device{background:linear-gradient(180deg,#221d10,#0d0a04);
+  box-shadow:0 0 0 2px var(--gold3),0 0 0 6px rgba(11,16,41,.95),0 0 0 7px var(--gold),0 30px 80px rgba(0,0,0,.55)}
+
+/* ── 설명 칸 ── */
+.narr .tag{display:inline-block;align-self:flex-start;background:var(--gbar);color:var(--mj0);padding:4px 18px 4px 14px;
+  clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);letter-spacing:.14em}
+.narr h2{text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.fact{border-radius:0;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding:10px 22px;
+  background:linear-gradient(90deg,rgba(36,49,107,.95),rgba(26,36,82,.7));border-color:rgba(233,196,106,.35)}
+.fact:first-child{background:linear-gradient(90deg,rgba(208,51,79,.92),rgba(120,18,42,.75))}
+.fact b,.big b,.stat b,.fin b,.vbig b,.donut b,.gd b,.en b,.lg-h b{font-family:var(--num);font-style:italic;color:#fff;
+  text-shadow:0 2px 0 var(--gold3),0 0 16px rgba(233,196,106,.35)}
+.btn{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:11px 26px;background:var(--rbar);color:#fff}
+.btn.ghost{background:rgba(11,16,41,.55);color:var(--on2);border:1px solid rgba(233,196,106,.35)}
+.dots{font-family:var(--num);font-style:italic;font-size:15px;color:var(--gold)}
+
+/* ── 화면 위 짚기 · 말풍선 ── */
+.ring{box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(233,196,106,.6)}
+.hit{box-shadow:0 0 0 3px var(--gold)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--gold)}50%{box-shadow:0 0 0 10px rgba(233,196,106,.45)}}
+.hint{background:var(--gbar);color:var(--mj0);border-radius:6px;box-shadow:0 0 0 2px var(--mj0),0 0 0 3px var(--gold3),0 10px 30px rgba(0,0,0,.45)}
+.hint::after{background:var(--gold)}
+
+/* ── 설명 판 · 장 머리 ── */
+.xp{background:rgba(14,20,50,.97);border:1px solid rgba(233,196,106,.35)}
+.xp-steps span.on{background:var(--gbar);color:var(--mj0)}
+.xp-steps span.on i{background:var(--mj0);color:var(--gold)}
+.chapbg{background:
+  radial-gradient(700px 420px at 85% 10%,rgba(165,29,58,.35),transparent 65%),
+  repeating-radial-gradient(circle at 15% 120%,rgba(233,196,106,.05) 0 2px,transparent 2px 26px),
+  linear-gradient(170deg,var(--mj0),var(--mj1) 70%)}
+.cp-kick{font-family:var(--num);font-style:italic;font-size:24px;color:var(--gold2);text-shadow:0 2px 0 var(--gold3)}
+.cta{border-radius:0;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);background:var(--rbar);color:#fff}
+.pc,.big,.stat,.fcol,.ag,.fin,.rf,.vcard,.gd,.fourf div,.en,.legend span,.me-card{
+  background:linear-gradient(180deg,rgba(36,49,107,.95),rgba(26,36,82,.95));border-color:rgba(233,196,106,.32)}
+.fourf div:first-child,.fin:first-child{background:linear-gradient(180deg,rgba(208,51,79,.92),rgba(120,18,42,.92));border-color:var(--gold)}
+.fourf i{font-family:var(--num);font-size:26px}
+.pc img,.pc.code .score,.scenes,.mt,.code,.skel,.chk,.vs span,.sum{background:#0a0f28}
+.tagrow span{background:rgba(233,196,106,.12)}
+@keyframes newtile{to{background:var(--gold);box-shadow:0 0 0 4px rgba(233,196,106,.35)}}
+.lg{background:rgba(233,196,106,.05)}
+.who{background:rgba(233,196,106,.1);border-color:rgba(233,196,106,.4)}
+.quote{background:rgba(233,196,106,.06)}
+.ag>i,.rf>i{background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 55%,var(--gold3));font-family:var(--num);font-style:italic}
+.ag.ans{background:var(--gbar);color:var(--mj0)}
+
+/* ── 판 기록 판 · 손패 판(초록 고정색 → 남색 · 금) ── */
+.rec{background:linear-gradient(180deg,#18214b,#121a3d);border-color:var(--gold3)}
+.rec-h,.rec-sec>em{border-color:rgba(233,196,106,.3)}
+.rec-h span,.rec-sec>em,.hv-wrap .lab,.hlab,.ht.now .q,.xleft .xlab,.thr.win h4 span,.cmp-side.new .ttl,.ap .apdone{color:var(--gold)}
+.tl.ri{filter:drop-shadow(0 0 2px var(--gold)) drop-shadow(0 0 1px var(--gold))}
+@keyframes tlnew{0%{transform:translateY(-7px);filter:drop-shadow(0 0 4px var(--gold))}100%{transform:none;filter:none}}
+.rch div.on{background:var(--gbar);border-color:var(--gold);color:var(--mj0)}
+.rch div.on b{color:var(--mj0)}
+.hand13 .tl.out{filter:drop-shadow(0 0 4px var(--gold))}
+.ht .tag.ri{background:var(--gold);color:var(--mj0)}
+.ht.soft{border-color:rgba(233,196,106,.3)}
+.ht.now{background:#26326b;border-color:var(--gold)}
+.cmp-side.new{background:linear-gradient(180deg,#18214b,#121a3d);border-color:var(--gold3)}
+.tap{border-color:var(--gold)}
+.rch div{border-color:#3a4677}
+.tl.qm{background:#1b2452;border-color:#56649e}
+.ht,.thr,.rk{background:#1b2452}
+@keyframes htnew{0%{background:#5a2140}100%{background:#1b2452}}

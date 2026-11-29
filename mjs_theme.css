@@ -1,0 +1,178 @@
+/* ═══════════════════════════════════════════════════════════════
+   작혼(雀魂) 결과 화면 풍 테마 — portfolio_mjs.html 전용
+   원본 portfolio_full.html 의 CSS 위에 덮어씀. 게임 그림 · 로고는 쓰지 않고
+   색 · 비스듬한 막대 · 금색 테두리 · 큰 기울인 숫자 같은 화면 문법만 빌림.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  /* 남색 바탕 · 금색 · 1위 진홍 */
+  --mj0:#0b1029; --mj1:#121a3d; --mj2:#1a2452; --mj3:#24316b; --mj4:#2f3f86;
+  --gold:#e9c46a; --gold2:#f8e6a8; --gold3:#b8862c;
+  --crim:#a51d3a; --crim2:#d0334f;
+  --up:#7fe0a0; --down:#ff7a8a;
+
+  --felt:var(--mj0); --felt2:var(--mj2); --felt3:var(--mj3);
+  --on:#f5efe0; --on2:#c8cde6; --on3:#99a2c9; --onl:rgba(233,196,106,.2);
+  --paper:var(--mj1); --card:var(--mj2); --ink:#f5efe0; --ink2:#c8cde6; --muted:#9aa3c9;
+  --line:rgba(233,196,106,.22); --line2:rgba(233,196,106,.38);
+  --green:var(--gold); --green2:var(--gold); --green-soft:rgba(233,196,106,.14);
+  --lime:var(--gold); --lime-soft:rgba(233,196,106,.12);
+  --red:var(--down); --amber:#ffb86b;
+  --num:"Barlow Condensed","Pretendard Variable",Pretendard,sans-serif;
+}
+
+/* ── 바탕: 남색 + 옅은 마름모 무늬 + 위쪽 빛 ── */
+body{background:
+  radial-gradient(1200px 600px at 50% -200px,rgba(79,103,214,.25),transparent 70%),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 1px,transparent 1px 22px),
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.018) 0 1px,transparent 1px 22px),
+  var(--mj1);
+  background-attachment:fixed;color:var(--ink)}
+.sec.tint{background:linear-gradient(180deg,rgba(11,16,41,.55),rgba(11,16,41,.25))}
+.sec.dark{background:linear-gradient(180deg,var(--mj0),#0e1534)}
+footer{background:#070b1f}
+.tour-sec,.tour-frame{background:var(--mj0)}
+
+/* ── 머리 내비 ── */
+.top{background:linear-gradient(180deg,rgba(11,16,41,.95),rgba(18,26,61,.88));border-bottom:1px solid var(--line2);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.brand b{color:var(--gold)}
+.nav a.on{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));color:var(--mj0);
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);border-radius:0;padding:6px 16px}
+.progress{background:linear-gradient(90deg,var(--crim2),var(--gold))}
+.dots a.on{background:var(--gold)}
+@media (max-width:720px){.nav{background:rgba(11,16,41,.97)}}
+
+/* ── 절 머리: 비스듬한 금 띠 ── */
+.eyebrow{display:inline-flex;color:var(--mj0)!important;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));
+  padding:5px 22px 5px 16px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);letter-spacing:.2em}
+.eyebrow::before{width:6px;height:6px;background:var(--crim);transform:rotate(45deg)}
+.eyebrow i{color:rgba(11,16,41,.72)!important;font-weight:700}
+.hero .eyebrow{font-size:11px}
+h2.title em,h1 em,.hl,.dark h2.title em,.dark .hl,.case-head h2 em,.hero h1 em{
+  background:linear-gradient(180deg,#fff7d6 15%,#f6d77e 55%,#e2ae4a 90%);-webkit-background-clip:text;background-clip:text;
+  color:transparent;padding:0;text-shadow:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+h2.title{text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.sub-h .tag,.dark .sub-h .tag{color:var(--mj0);background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--gold3));border-radius:0;
+  clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);padding:4px 14px}
+
+/* ── 카드: 금 테두리 + 모서리 깎기 ── */
+.card,.dark .card,.hnode,.dark .hnode,.vnode,.ba-box,.cmp,details.glossary{
+  background:linear-gradient(180deg,rgba(36,49,107,.92),rgba(26,36,82,.92));border:1px solid var(--line2);
+  box-shadow:inset 0 1px 0 rgba(248,230,168,.12),0 10px 26px rgba(0,0,0,.25)}
+.card{border-radius:4px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.ba-box.old{background:rgba(11,16,41,.5);border-style:dashed}
+.shot{border-color:var(--line2);border-radius:4px}
+.chip,.dark .chip{background:rgba(11,16,41,.45);border-color:var(--line2);color:var(--on2)}
+.formula .f,.mini-steps div,.sw{background:rgba(11,16,41,.45);border-color:var(--line)}
+.sw.total{background:linear-gradient(90deg,rgba(165,29,58,.55),rgba(165,29,58,.15))}
+.cmp thead th{background:rgba(11,16,41,.6);color:var(--on3)}
+.cmp thead th.me{background:linear-gradient(180deg,var(--crim2),var(--crim));color:#fff}
+.cmp td.me{background:rgba(165,29,58,.22);color:#fff}
+
+/* ── 큰 숫자: 결과 화면 점수처럼 기울인 흰 숫자 + 금 그림자 ── */
+.big,.dark .big,.sw-v b,.mini .big{font-family:var(--num);font-style:italic;font-weight:800;color:#fff;letter-spacing:0;
+  text-shadow:0 2px 0 var(--gold3),0 0 18px rgba(233,196,106,.35)}
+.big small,.dark .big small{font-style:normal;color:var(--gold);font-family:inherit}
+.sw-v.old b{color:var(--down);text-shadow:0 2px 0 rgba(0,0,0,.4)} .sw-v.new b{color:var(--up);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+
+/* 금 동그라미 배지(번 · 부 표시처럼) */
+.num-badge,.dark .num-badge,.gal .cap .num-badge,.dh-notes>li::before,.dh-step span,.gt-steps>li::before,.pfrec-list li::before,.pfrec-b span{
+  background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 55%,var(--gold3));color:var(--mj0)!important;
+  box-shadow:0 0 0 2px rgba(11,16,41,.9),0 0 0 3px var(--gold3);font-family:var(--num);font-style:italic}
+.vnode .lab{background:linear-gradient(180deg,var(--crim2),var(--crim));color:#fff}
+.vnode.code .lab{background:linear-gradient(180deg,#56649e,#3a4677)}
+.tabs button{background:rgba(11,16,41,.5);border-color:var(--line2);color:var(--on2);border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));color:var(--mj0);border-color:var(--gold)}
+
+/* ── 버튼: 비스듬한 금 단추 ── */
+.btn{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:11px 24px;background:rgba(11,16,41,.55);border-color:var(--line2)}
+.btn:hover{color:var(--gold2);background:rgba(36,49,107,.8)}
+.btn.pri{background:linear-gradient(180deg,#e8455f,var(--crim2) 45%,var(--crim));color:#fff;border-color:var(--crim2)}
+.btn.pri:hover{background:linear-gradient(180deg,#f0566f,#d83b57 45%,#b0223f);color:#fff}
+
+/* ── 히어로 ── */
+.hero{background:
+  radial-gradient(800px 500px at 80% 25%,rgba(165,29,58,.32),transparent 60%),
+  radial-gradient(900px 600px at 10% 90%,rgba(79,103,214,.28),transparent 60%),
+  linear-gradient(160deg,var(--mj0),var(--mj1) 60%,#0a0e24)}
+.hero::after{background-image:repeating-linear-gradient(115deg,rgba(233,196,106,.08) 0 2px,transparent 2px 90px);background-size:auto;opacity:.6}
+.hero h1{text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hero .proj b{color:var(--gold)}
+.tablet{background:linear-gradient(180deg,#2a2412,#120f06);box-shadow:0 0 0 2px var(--gold3),0 0 0 6px rgba(11,16,41,.9),0 0 0 7px var(--gold),0 30px 80px rgba(0,0,0,.55)}
+.facts{border-top:1px solid var(--line2)}
+.facts dt{color:var(--gold)}
+.scroll-cue::after{background:linear-gradient(var(--gold),transparent)}
+
+/* ── 개요 카드 넷: 순위 카드처럼 큰 기울인 순번 + 1위는 진홍 ── */
+.feat{position:relative}
+.feat .bd{position:relative;padding-top:24px}
+.feat .no{position:absolute;right:14px;top:-34px;font-family:var(--num);font-style:italic;font-size:0;letter-spacing:0;line-height:1}
+.feat .no::after{font-size:58px;font-weight:800;color:#fff;-webkit-text-stroke:1px var(--gold3);
+  text-shadow:0 3px 0 var(--gold3),0 0 20px rgba(0,0,0,.6)}
+.grid.g4>.feat:nth-child(1) .no::after{content:"1"}
+.grid.g4>.feat:nth-child(2) .no::after{content:"2"}
+.grid.g4>.feat:nth-child(3) .no::after{content:"3"}
+.grid.g4>.feat:nth-child(4) .no::after{content:"4"}
+.grid.g4>.feat:nth-child(1){background:linear-gradient(180deg,rgba(208,51,79,.95),rgba(120,18,42,.95));border-color:var(--gold)}
+.grid.g4>.feat:nth-child(1) .pair,.grid.g4>.feat:nth-child(1) .pair b{color:#ffe3e8}
+.feat .ph{border-bottom:2px solid var(--gold3)}
+.feat .more{color:var(--gold)}
+.feat:hover{box-shadow:0 0 0 2px var(--gold),0 18px 40px rgba(0,0,0,.45);transform:translateY(-4px) skewX(-1deg)}
+
+/* ── 케이스 머리: 결과 화면처럼 비스듬한 막대가 계단으로 ── */
+.case-head{background:
+  radial-gradient(700px 420px at 90% 10%,rgba(165,29,58,.3),transparent 65%),
+  repeating-radial-gradient(circle at 15% 120%,rgba(233,196,106,.05) 0 2px,transparent 2px 26px),
+  linear-gradient(170deg,var(--mj0),var(--mj1) 70%)}
+.case-head .ghost{-webkit-text-stroke:2px rgba(233,196,106,.28);font-family:var(--num);font-style:italic}
+.case-head .kick{display:inline-block;font-family:var(--num);font-style:italic;font-size:22px;letter-spacing:.08em;color:var(--gold2);
+  text-shadow:0 2px 0 var(--gold3)}
+.case-head .fname{color:var(--on)}
+.trio{grid-template-columns:1fr;gap:10px;max-width:980px}
+.trio div{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:18px;border-radius:0;padding:14px 28px;border:1px solid var(--line2);
+  background:linear-gradient(90deg,rgba(36,49,107,.95),rgba(26,36,82,.75));
+  clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%);box-shadow:inset 0 1px 0 rgba(248,230,168,.15)}
+.trio div:nth-child(2){margin-left:36px}
+.trio div:nth-child(3){margin-left:72px;background:linear-gradient(90deg,rgba(208,51,79,.95),rgba(120,18,42,.85));border-color:var(--gold)}
+.trio b{margin:0;font-family:var(--num);font-style:italic;font-size:19px;letter-spacing:.06em;color:var(--gold2);
+  border:1px solid var(--gold3);padding:4px 10px;text-align:center;background:rgba(11,16,41,.55)}
+.trio p{font-size:15.5px}
+
+@media (max-width:720px){
+  .trio div{grid-template-columns:1fr;gap:8px;padding:14px 26px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+  .trio div:nth-child(2){margin-left:12px} .trio div:nth-child(3){margin-left:24px}
+  .trio b{justify-self:start;font-size:16px}
+  .feat .no::after{font-size:46px}
+}
+
+/* ── 판 기록 재생판 · 손패 판(초록 고정색 → 남색 · 금) ── */
+.dh-rec{background:linear-gradient(180deg,#18214b,#121a3d);border-color:var(--gold3);color:var(--on)}
+.dh-h,.dh-sec>em{border-color:rgba(233,196,106,.3)}
+.dh-h span,.dh-sec>em,.hd-lab,.hd-t.now .q{color:var(--gold)}
+.dh-vid{background:var(--mj0)}
+.dh-play{background:linear-gradient(180deg,#e8455f,var(--crim2) 45%,var(--crim));color:#fff;border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.dh-bar i{background:linear-gradient(90deg,var(--crim2),var(--gold))}
+.dh-rch div{border-color:#3a4677}
+.dh-rch div.on{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--mj0)}
+.dh-why{border-left-color:var(--gold3);color:var(--on3)}
+.hd-t{background:#1b2452}
+.hd-t.now{background:#26326b;border-color:var(--gold)}
+.hd-t .tag{background:var(--gold);color:var(--mj0)}
+@keyframes hdnew{0%{background:#5a2140}100%{background:#1b2452}}
+.pfrec-b{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,196,106,.2)}
+.vf-hl{border-color:var(--gold);box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 14px rgba(233,196,106,.8)}
+.vf-hl-t{background:var(--gold);color:var(--mj0)}
+.vf-res{background:linear-gradient(180deg,var(--crim2),var(--crim))}
+.vf-res b{color:var(--gold2)}
+.vf-o.ok{background:rgba(127,224,160,.15);color:var(--up)}
+.vf-o.warn{background:rgba(255,184,107,.15);color:var(--amber)}
+pre.code{background:#080c20;border:1px solid var(--line)} pre.code .k{color:var(--gold)}
+
+/* ── 구성도 SVG 는 밝은 그림이라 상아색 판 위에 ── */
+.card:has(> svg.archsvg),.card:has(> svg.ag-map),.card:has(svg.archsvg),.card:has(svg.ag-map){
+  background:linear-gradient(180deg,#f8f1dc,#efe4c4);border-color:var(--gold3);color:#1a2452}
+.card:has(svg.archsvg) *:not(svg *),.card:has(svg.ag-map) *:not(svg *){color:#1a2452}
+
+/* ── 일정 · 그 밖 ── */
+.tl-item.visit::before{background:var(--crim2);border-color:var(--gold);box-shadow:0 0 0 5px rgba(208,51,79,.25)}
+.design-tag{color:var(--amber);border-color:rgba(255,184,107,.4)}
+dialog.lb .in{background:var(--mj1)}
