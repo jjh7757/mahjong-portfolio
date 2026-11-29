@@ -457,25 +457,9 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 .dots{transition:opacity .3s}
 
 
-/* ---------- CASE 03 실제 예시(해설 한 차례 · 수비) ---------- */
+/* ---------- CASE 03 실제 예시(수비) ---------- */
 .mt{display:inline-block;flex:0 0 auto;width:26px;height:35px;background:url(tour/tiles_fl.png) no-repeat;background-size:3700% 100%;vertical-align:middle}
 .c3x{background:var(--felt);color:var(--on);border-radius:24px;padding:32px}
-.c3x .x3{display:grid;grid-template-columns:1fr auto 1.25fr auto 1fr;gap:14px;align-items:stretch}
-.c3x .xs{background:var(--felt2);border:1px solid var(--onl);border-radius:16px;padding:18px}
-.c3x .xs h4{margin:0 0 12px;font-size:14px;color:var(--lime);display:flex;gap:8px;align-items:center}
-.c3x .xs h4 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--felt);font-size:12.5px}
-.c3x .xs h4 small{margin-left:auto;color:var(--on2);font-size:12.5px;font-weight:600}
-.c3x .xf{display:flex;align-items:center;gap:6px;font-size:14.5px;margin:6px 0;flex-wrap:wrap;color:var(--on)}
-.c3x .xf .k{color:var(--on2);min-width:50px}
-.c3x .xbad{color:#ff9a86;font-weight:800} .c3x .xgood{color:var(--lime);font-weight:800}
-.c3x .xllm{font-size:16px;line-height:1.7;margin:0}
-.c3x .xllm mark{background:rgba(232,199,128,.22);color:#f4d590;border-radius:4px;padding:0 3px}
-.c3x .xchk{display:flex;flex-wrap:wrap;gap:6px}
-.c3x .xchk span{font-size:13.5px;border:1px solid var(--onl);border-radius:999px;padding:3px 10px}
-.c3x .xchk span::after{content:" ✓";color:var(--lime);font-weight:800}
-.c3x .xpass{margin:12px 0 0;font-size:14px;color:var(--on2)}
-.c3x .xpass b{color:var(--lime)}
-.c3x .arrow{color:var(--lime)}
 .c3x .xnote{margin:16px 0 0;font-size:13.5px;color:var(--on3)}
 .c3x .dz{display:grid;grid-template-columns:.85fr 1.6fr;gap:18px}
 .c3x .thr{background:var(--felt2);border:1px solid var(--onl);border-radius:16px;padding:16px;margin-bottom:12px}
@@ -498,9 +482,9 @@ dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;borde
 .c3x .rkt.rbest .mt{filter:drop-shadow(0 0 3px #6fd07f) drop-shadow(0 0 2px #6fd07f)}
 .c3x .rkline{margin-top:12px;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .c3x .rkline .y{color:#e8c780;font-weight:800} .c3x .rkline .g{color:#6fd07f;font-weight:800}
-@media (max-width:980px){.c3x .x3{grid-template-columns:1fr}.c3x .x3 .arrow{transform:rotate(90deg)}.c3x .dz{grid-template-columns:1fr}}
-@media (max-width:720px){.c3x{padding:16px}.c3x .rkrow{flex-wrap:wrap}.c3x .xs{padding:14px}}
-.c3x .dz>div,.c3x .x3>div{min-width:0}
+@media (max-width:980px){.c3x .dz{grid-template-columns:1fr}}
+@media (max-width:720px){.c3x{padding:16px}.c3x .rkrow{flex-wrap:wrap}}
+.c3x .dz>div{min-width:0}
 
 /* ---------- 11-29 검토 반영 ---------- */
 .brand{letter-spacing:.02em;font-size:15px}
@@ -628,7 +612,7 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
       <a class="card feat rv" href="#case3">
         <div class="ph"><img src="img/rv_review_land.jpg" width="1750" height="984" alt="복기 화면"></div>
         <div class="bd"><span class="no">CASE 03</span><h3>패보 AI 리뷰</h3>
-          <div class="pair"><div><b>사람</b><span>잘 치는 사람이 옆에서 봐 주지 않으면 복기할 수 없습니다.</span></div><div class="to"><b>앱</b><span>버린 패 하나하나를 평가해 등급을 매기고, 수비 판단과 해설을 붙입니다.</span></div></div>
+          <div class="pair"><div><b>사람</b><span>잘 치는 사람이 옆에서 봐 주지 않으면 복기할 수 없습니다.</span></div><div class="to"><b>앱</b><span>버린 패 하나하나를 평가해 등급을 매기고, 수비 판단을 붙입니다.</span></div></div>
           <span class="more">자세히 →</span></div>
       </a>
       <a class="card feat rv" href="#case4">
@@ -1274,10 +1258,10 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
     <div class="wrap">
       <p class="kick rv">CASE 03</p>
       <p class="fname rv">패보 AI 리뷰</p>
-      <h2 class="rv">숫자는 코드가 내고, 글은 LLM이 쓰고, <em>쓴 글은 코드가 다시 검사합니다</em></h2>
+      <h2 class="rv">버린 패마다 <em>등급과 쏘일 위험</em>을 계산해, 배울 장면부터 보여 줍니다</h2>
       <div class="trio rv">
         <div><b>PROBLEM</b><p>패보를 넣으면 평가해 주는 리뷰 사이트는 모두 온라인 대국 기록만 받습니다. 오프라인 대국은 복기할 방법이 없었습니다.</p></div>
-        <div><b>WHAT I DID</b><p>체스 사이트의 AI 리뷰처럼, 기능 2로 생긴 기록 위에 버린 패마다 등급과 수비 판단, 해설을 붙였습니다.</p></div>
+        <div><b>WHAT I DID</b><p>체스 사이트의 AI 리뷰처럼, 기능 2로 생긴 기록 위에 버린 패마다 등급과 수비 판단을 붙였습니다.</p></div>
         <div><b>RESULT</b><p>공개 도구의 원본과 1,108 / 1,122개 손이 일치했고, 옮긴 쪽의 버그는 0건이었습니다. 쏘일 위험은 예측 2.25%, 실제 2.27%입니다.</p></div>
       </div>
     </div>
@@ -1294,17 +1278,14 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
     </div>
 
     <div class="sub">
-      <div class="sub-h rv"><span class="tag">STRUCTURE</span><h3>LLM은 계산하지 않습니다. 계산한 사실을 글로 풀기만 합니다</h3></div>
-      <div class="hflow four rv">
-        <div class="hnode"><span class="k">① 앱의 코드가 계산</span><p>완성까지 남은 단계, 쓸모 있는 패 수, 안전한 패를 계산합니다. LLM은 계산하지 않습니다.</p></div>
+      <div class="sub-h rv"><span class="tag">STRUCTURE</span><h3>버린 패마다 후보를 모두 계산하고, 결과는 등급과 한 문장으로 보여 줍니다</h3></div>
+      <div class="hflow rv">
+        <div class="hnode"><span class="k">① 그 차례를 되살림</span><p>패보에서 그 순간의 내 손패, 네 사람의 버린 패, 상대의 리치 · 울기를 되살립니다.</p></div>
         <div class="arrow">→</div>
-        <div class="hnode"><span class="k">② 사실표로 정리</span><p>차례마다 손패 · 버린 패 · 후보별 숫자를 정리합니다. 이름이나 사진은 보내지 않습니다.</p></div>
+        <div class="hnode"><span class="k">② 후보마다 계산</span><p>버릴 수 있는 패마다 완성까지 남은 단계, 쓸모 있는 패 수, 상대가 위협일 때 쏘일 위험을 앱의 코드가 계산합니다.</p></div>
         <div class="arrow">→</div>
-        <div class="hnode"><span class="k">③ LLM이 글로 풂</span><p>사실표를 2~3문장의 해설과 총평으로 풉니다. 모델은 Gemini 3.8 Flash입니다(판독 서버의 해설 라우트).</p></div>
-        <div class="arrow">→</div>
-        <div class="hnode hi"><span class="k">④ 코드가 글을 대조</span><p>글의 패 이름 · 숫자가 사실표에 없으면 다시 쓰게 하고, 또 틀리면 코드가 만든 문장으로 바꿉니다.</p></div>
+        <div class="hnode hi"><span class="k">③ 등급과 한 문장</span><p>최선의 패와 비교해 등급을 매기고, "샹텐이 1 늘었습니다. 6만(또는 9통)을 버리면 그대로였습니다." 처럼 코드가 만든 한 문장과 후보별 숫자로 보여 줍니다.</p></div>
       </div>
-      <div class="code-links rv"><a href="https://github.com/jjh7757/mahjong-recognizer/blob/master/app/review.py" target="_blank" rel="noopener">지시문 · 응답 형식 · 글 대조 코드 · app/review.py</a></div>
       <div class="split" style="margin-top:24px">
         <figure class="rv"><div class="shot"><img src="img/rv_review_land.jpg" width="1750" height="984" alt="가로 복기 화면" loading="lazy"></div><figcaption>복기 화면. 버린 패의 등급과 최선의 패를 한 문장으로 먼저 말하고, 아래에 후보별 숫자를 보여 줍니다.</figcaption></figure>
         <div class="grid" style="grid-template-columns:1fr">
@@ -1316,26 +1297,6 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
       </div>
     </div>
 
-
-    <div class="sub">
-      <div class="sub-h rv"><span class="tag">EXAMPLE</span><h3>해설 한 차례가 만들어지는 과정 — 동1국 3순의 실제 응답입니다</h3><p>동1국 사실표를 판독 서버의 해설 라우트에 보내 받은 그대로입니다(Gemini 3.8 Flash · 첫 시도 통과 · 7.6초).</p></div>
-      <div class="c3x rv">
-        <div class="x3">
-          <div class="xs"><h4><i>1</i>앱 코드가 계산한 사실<small>LLM은 계산 안 함</small></h4>
-            <div class="xf"><span class="k">버린 패</span><i class="mt" data-t="1p"></i> → <b>2샹텐</b> · 유효패 45장 <span class="xbad">큰 실수</span></div>
-            <div class="xf"><span class="k">최선</span><i class="mt" data-t="6m"></i> → <b>1샹텐</b> · 유효패 8장</div>
-            <div class="xf"><span class="k">모양</span>1통 = 변짱 · 6만 = 뜬 패</div></div>
-          <div class="arrow">→</div>
-          <div class="xs"><h4><i>2</i>LLM이 쓴 해설<small>Gemini 3.8 Flash</small></h4>
-            <p class="xllm">"패효율 기준 큰 실수다. 뜬 패인 <mark>[6만]</mark>을 버리면 <mark>1샹텐</mark>이 되었으나, 변짱인 <mark>[1통]</mark>을 버려 <mark>2샹텐</mark>으로 물러섰다. 버린 뒤 유효패는 <mark>45장</mark>이 되었다."</p></div>
-          <div class="arrow">→</div>
-          <div class="xs"><h4><i>3</i>코드가 사실표와 대조<small>패 이름 · 숫자</small></h4>
-            <div class="xchk"><span>[6만]</span><span>[1통]</span><span>1샹텐</span><span>2샹텐</span><span>45장</span></div>
-            <p class="xpass"><b>모두 사실표에 있음 → 통과.</b> 없는 패 · 숫자가 나오면 다시 쓰게 하고, 또 틀리면 코드가 만든 문장으로 바꿉니다.</p></div>
-        </div>
-        <p class="xnote">같은 요청에서 총평과 8 · 9순 수비 해설까지 다섯 항목이 모두 첫 시도에 통과했습니다. 보낸 것은 숫자 사실표뿐이고, 이름과 사진은 보내지 않습니다.</p>
-      </div>
-    </div>
 
     <div class="sub">
       <div class="sub-h rv"><span class="tag">DEFENSE</span><h3>상대가 리치하면, 버릴 수 있는 패마다 쏘일 위험을 셉니다</h3><p>동1국 8 · 9순, 플레이어 3의 리치 뒤 두 차례입니다. 숫자는 앱이 계산한 값 그대로입니다.</p></div>

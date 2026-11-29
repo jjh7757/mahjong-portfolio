@@ -590,34 +590,13 @@ button{font:inherit;cursor:pointer}
 .ht.now .q{color:#c3e66e}
 
 
-/* ---------- AI 리뷰: 해설 과정 · 수비 ---------- */
+/* ---------- AI 리뷰: 수비 ---------- */
 .scr-x{background:#0e1a16}
 .xleft{position:absolute;left:30px;top:70px;width:670px;bottom:40px;display:flex;flex-direction:column;gap:14px}
 .xleft .xlab{font-size:19px;font-weight:800;color:#c3e66e}
 .xleft .xlab small{display:block;font-size:15px;font-weight:500;color:#a9b8b0;margin-top:2px}
-.xboard{height:560px;width:auto;border-radius:14px;align-self:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .scr-x .rec{opacity:1;transform:none;gap:12px}
-.stg{border-radius:14px;background:#1c2a25;padding:12px 14px;opacity:0;transform:translateY(10px)}
-.scr.on .stg{animation:stgin .5s ease forwards}
-.scr.on .stg.s2{animation-delay:1.1s} .scr.on .stg.s3{animation-delay:2.6s}
-.scr.on .stg.s1{animation-delay:.2s}
 @keyframes stgin{to{opacity:1;transform:none}}
-.stg h4{margin:0 0 8px;font-size:15px;color:#c3e66e;display:flex;align-items:center;gap:8px}
-.stg h4 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#c3e66e;color:#0e2620;font-size:13px}
-.stg h4 small{margin-left:auto;color:#a9b8b0;font-size:13px;font-weight:600}
-.xf{display:flex;align-items:center;gap:6px;font-size:14.5px;color:#dfe7e2;margin:4px 0;flex-wrap:wrap}
-.xf .tl{width:22px;height:29px}
-.xf .k{color:#a9b8b0;min-width:52px}
-.xf b{color:#fff}
-.xf .xbad{color:#ff9a86;font-weight:800} .xf .xgood{color:#c3e66e;font-weight:800}
-.xllm{font-size:16px;line-height:1.6;color:#f2efe6}
-.xllm mark{background:rgba(232,199,128,.22);color:#f4d590;border-radius:4px;padding:0 3px}
-.xchk{display:flex;flex-wrap:wrap;gap:6px}
-.xchk span{font-size:13.5px;border:1px solid #3d5a4c;border-radius:999px;padding:3px 10px;color:#dfe7e2}
-.xchk span::after{content:" ✓";color:#c3e66e;font-weight:800}
-.pass{margin-top:8px;font-size:14px;color:#a9b8b0}
-.pass b{color:#c3e66e}
-.down{text-align:center;color:#5d7268;font-size:13px;margin:-4px 0}
 /* 수비 */
 .thr{background:#1c2a25;border-radius:14px;padding:14px 16px}
 .thr h4{margin:0 0 10px;font-size:17px;color:#fff}
@@ -643,6 +622,85 @@ button{font:inherit;cursor:pointer}
 .rkline .tl{width:20px;height:27px}
 .rkline .y{color:#e8c780;font-weight:800} .rkline .g{color:#6fd07f;font-weight:800}
 .scr.on .rk{animation:stgin .5s ease both} .scr.on .rk.r2{animation-delay:.8s}
+
+
+/* ---------- 04 반장 정산 화면 · 손 입력 대 자동 입력 ---------- */
+.scr-fin{background:radial-gradient(1100px 800px at 20% 40%,#2b2a3a,#14161f);color:#fff}
+.fin-h{position:absolute;left:0;right:0;top:20px;display:flex;align-items:center;padding:0 28px}
+.fin-h .bk{font-size:28px;color:#cfcfd6;width:60px}
+.fin-h h1{flex:1;text-align:center;margin:0;font-size:36px;font-weight:800;letter-spacing:2px}
+.fin-h span{width:160px;text-align:right;font-size:16px;color:#a7a8b3}
+.fin-win{position:absolute;left:40px;top:150px;width:360px;text-align:center}
+.fin-win .cup{width:150px;height:150px;margin:0 auto;border-radius:50%;border:2px solid rgba(226,193,120,.6);background:radial-gradient(circle,rgba(226,193,120,.4),rgba(226,193,120,0));display:grid;place-items:center;font-size:76px}
+.fin-win .r1{margin-top:12px;font-size:20px;color:#e2c178;font-weight:700;letter-spacing:4px}
+.fin-win .nm{font-size:44px;font-weight:900;margin-top:4px}
+.fin-win .pt{font-size:22px;color:#cfcfd6;margin-top:8px}
+.fin-bn{position:absolute;left:430px;top:130px;width:800px;display:flex;flex-direction:column;gap:14px}
+.bn{height:86px;display:flex;align-items:center;gap:14px;padding:0 44px 0 26px;clip-path:polygon(26px 0,100% 0,calc(100% - 26px) 100%,0 100%);opacity:0;transform:translateX(60px)}
+.scr.on .bn{animation:bnin .5s ease forwards}
+.scr.on .bn:nth-child(2){animation-delay:.15s} .scr.on .bn:nth-child(3){animation-delay:.3s} .scr.on .bn:nth-child(4){animation-delay:.45s}
+@keyframes bnin{to{opacity:1;transform:none}}
+.bn.b1{height:104px;background:linear-gradient(90deg,#f0d48c,#b8913e);color:#2a1f08}
+.bn.b2{margin-left:36px;background:linear-gradient(90deg,#8fa3b8,#4f6075)}
+.bn.b3{margin-left:72px;background:linear-gradient(90deg,#b98a60,#6f4a2c)}
+.bn.b4{margin-left:108px;background:linear-gradient(90deg,#4a4d57,#2b2d34)}
+.bn .bnr{font-size:48px;font-weight:900;font-style:italic;width:74px;line-height:1}
+.bn.b1 .bnr{font-size:60px}
+.bn .bnr small{font-size:18px;font-style:normal}
+.bn .bnw{flex:1}
+.bn .bnw b{display:block;font-size:24px}
+.bn .bnw span{font-size:14px;opacity:.75}
+.bn .pts{text-align:right;font-size:22px;font-weight:800}
+.bn .pts em{display:block;font-style:normal;font-size:18px}
+.bn .pts .pos{color:#8ce6a6} .bn.b1 .pts .pos{color:#1b5e20} .bn .pts .neg{color:#ff8a80}
+.bn .star{font-size:16px;font-weight:800;color:#ffd75e;margin-right:6px} .bn.b1 .star{color:#7a5300}
+.bn .tobi{background:#c62828;color:#fff;font-size:14px;font-weight:800;border-radius:4px;padding:2px 8px;margin-right:8px}
+.fin-ft{position:absolute;left:28px;right:28px;bottom:24px;display:flex;align-items:center;gap:12px}
+.fin-ft .rules{flex:1;font-size:14px;color:#8d8e99}
+.fin-ft .ob{border:1.5px solid #8d8e99;border-radius:24px;padding:14px 22px;font-size:18px;color:#e6e6ee}
+.fin-ft .fb{background:#e2c178;color:#1d1a10;border-radius:24px;padding:16px 34px;font-size:20px;font-weight:800}
+
+.scr-cmp{background:#0e1a16}
+.cmp-side{position:absolute;top:18px;bottom:18px;border-radius:22px;padding:18px 20px}
+.cmp-side.old{left:18px;width:640px;background:#221a17;border:2px dashed #5a463c}
+.cmp-side.new{left:676px;width:586px;background:#16211d;border:2px solid #3d6a50}
+.cmp-side .ttl{font-size:22px;font-weight:800;margin-bottom:4px}
+.cmp-side.old .ttl{color:#f0b9a6} .cmp-side.new .ttl{color:#c3e66e}
+.cmp-side .sub{font-size:15px;color:#a9b8b0;margin-bottom:12px}
+.ph{position:absolute;left:20px;top:96px;width:290px;height:600px;background:#0b0b0b;border-radius:30px;padding:10px}
+.ph-in{width:100%;height:100%;background:#fff;border-radius:22px;overflow:hidden;color:#222;display:flex;flex-direction:column}
+.ph-url{background:#eee;margin:10px;border-radius:10px;padding:6px 10px;font-size:12.5px;color:#555}
+.ph-h{padding:2px 14px 8px;font-size:17px;font-weight:800}
+.fr{display:grid;grid-template-columns:22px 1fr 74px 34px;gap:5px;align-items:center;padding:5px 12px;font-size:13px}
+.fr .w{font-weight:800;color:#666}
+.fr .f{border:1px solid #ccc;border-radius:6px;height:30px;display:flex;align-items:center;padding:0 6px;background:#fafafa;overflow:hidden;white-space:nowrap}
+.fr .f i{font-style:normal;opacity:0}
+.scr.on .fr .f i,.scr.on .ap .f i{animation:vin .15s ease var(--d) forwards}
+@keyframes vin{to{opacity:1}}
+.fr .f.on{box-shadow:0 0 0 2px #4a90e2}
+.ph .reg{margin:auto 12px 14px;background:#3b6ee8;color:#fff;border-radius:8px;text-align:center;padding:10px;font-weight:800;font-size:15px}
+.chat{position:absolute;left:328px;top:100px;width:300px;display:flex;flex-direction:column;gap:9px}
+.bb{max-width:270px;border-radius:14px;padding:9px 12px;font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(6px)}
+.scr.on .bb{animation:bbin .3s ease var(--d) forwards}
+@keyframes bbin{to{opacity:1;transform:none}}
+.bb small{display:block;font-size:12px;font-weight:700;margin-bottom:2px;opacity:.75}
+.bb.bme{align-self:flex-end;background:#3a2d27;color:#f6e3da}
+.bb.bot{align-self:flex-start;background:#2d3833;color:#e7efe9}
+.cmp-side .demo{position:absolute;right:20px;bottom:14px;font-size:12.5px;color:#8a776d}
+.ap{position:absolute;left:20px;right:20px;top:96px;bottom:20px;background:#211d1a;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ap-h{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#2c2724;font-size:19px;font-weight:800;color:#f3efe8}
+.ap-h .bk{color:#a69c90}
+.ap-sum{margin:12px 16px 4px;padding:10px 12px;border-radius:10px;background:#2f3a22;color:#dfeccb;font-size:14px;opacity:0}
+.scr.on .ap-sum{animation:vin .3s ease 1.5s forwards}
+.ap .fr{grid-template-columns:26px 1fr 96px 40px;padding:6px 16px;font-size:15px;color:#f3efe8}
+.ap .fr .w{color:#e5c27a}
+.ap .fr .f{background:#2c2724;border-color:#4a423b;height:36px;color:#f3efe8}
+.ap .apdone{margin:8px 16px 0;font-size:15px;color:#c3e66e;font-weight:800;opacity:0}
+.scr.on .ap .apdone{animation:vin .3s ease 1.7s forwards}
+.ap .cmp-reg{margin:auto 16px 16px;background:#e5c27a;color:#1d1a10;border-radius:10px;text-align:center;padding:12px;font-weight:800;font-size:17px}
+.tap{position:absolute;left:40%;top:6px;width:46px;height:46px;border-radius:50%;border:3px solid #c3e66e;opacity:0}
+.scr.on .tap{animation:tap .7s ease .2s 1}
+@keyframes tap{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 
 /* ---------- 11-29 검토 반영 ---------- */
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
@@ -759,7 +817,7 @@ button{font:inherit;cursor:pointer}
                 <div class="fourf">
                   <div class="pop"><i>01</i><b>점수 자동 계산</b><span>사진 한 장으로 판독 · 대국 기록 반영</span></div>
                   <div class="pop" style="animation-delay:.15s"><i>02</i><b>자동 패보</b><span>녹화로 한 수씩 다시 보는 기록</span></div>
-                  <div class="pop" style="animation-delay:.3s"><i>03</i><b>AI 리뷰</b><span>버린 패마다 등급과 해설</span></div>
+                  <div class="pop" style="animation-delay:.3s"><i>03</i><b>AI 리뷰</b><span>버린 패마다 등급과 쏘일 위험</span></div>
                   <div class="pop" style="animation-delay:.45s"><i>04</i><b>기록 자동화</b><span>입력 칸 채우기 · 순위표</span></div>
                 </div>
                 <div class="cp-foot">
@@ -859,31 +917,6 @@ button{font:inherit;cursor:pointer}
             </div>
           </div>
 
-          <!-- ===== 03 해설이 만들어지는 과정(동1국 3순 — 운영 해설 라우트 실제 응답 11-29, metrics 표 15-21) ===== -->
-          <div class="scr scr-x" data-s="explain">
-            <div class="xleft">
-              <div class="xlab">동1국 3순 · 플레이어 4<small>이 차례의 판과 손패입니다. 1통을 버렸습니다.</small></div>
-              <img class="xboard" src="tour/r11_review_board.jpg" width="693" height="728" alt="동1국 3순 복기 판">
-            </div>
-            <aside class="rec" aria-label="해설이 만들어지는 과정">
-              <div class="rec-h"><b>해설이 만들어지는 과정</b><span>3순 · 실제 응답</span></div>
-              <div class="stg s1"><h4><i>1</i>앱 코드가 계산한 사실<small>LLM은 계산하지 않음</small></h4>
-                <div class="xf"><span class="k">버린 패</span><i class="tl" data-t="1p"></i> → <b>2샹텐</b> · 유효패 45장 <span class="xbad">큰 실수</span></div>
-                <div class="xf"><span class="k">최선</span><i class="tl" data-t="6m"></i> → <b>1샹텐</b> · 유효패 8장 <span class="xgood">(또는 9통)</span></div>
-                <div class="xf"><span class="k">모양</span>버린 1통 = 변짱(1 · 2통) · 6만 = 뜬 패</div>
-              </div>
-              <div class="down">↓ 이 숫자만 보냄 · 이름과 사진은 보내지 않음</div>
-              <div class="stg s2"><h4><i>2</i>LLM이 쓴 해설<small>Gemini 3.8 Flash</small></h4>
-                <div class="xllm">"패효율 기준 큰 실수다. 뜬 패인 <mark>[6만]</mark>을 버리면 <mark>1샹텐</mark>이 되었으나, 변짱인 <mark>[1통]</mark>을 버려 <mark>2샹텐</mark>으로 물러섰다. 버린 뒤 유효패는 <mark>45장</mark>이 되었다."</div>
-              </div>
-              <div class="down">↓</div>
-              <div class="stg s3"><h4><i>3</i>코드가 글을 사실표와 대조<small>패 이름 · 숫자</small></h4>
-                <div class="xchk"><span>[6만]</span><span>[1통]</span><span>1샹텐</span><span>2샹텐</span><span>45장</span></div>
-                <div class="pass"><b>첫 시도에 통과 · 7.6초.</b> 틀린 패 · 숫자가 있으면 다시 쓰게 하고, 또 틀리면 코드가 만든 문장으로 바꿉니다.</div>
-              </div>
-            </aside>
-          </div>
-
           <!-- ===== 03 수비 판단(동1국 8 · 9순 — 앱 계산값 reviewPaifu withEngine + 화면 보정, 11-29 tool/_tmp_tour_risk.dart) ===== -->
           <div class="scr scr-x" data-s="defense">
             <div class="xleft" style="top:110px;gap:16px">
@@ -906,6 +939,61 @@ button{font:inherit;cursor:pointer}
                 <div class="rkline">리치 선언패 <i class="tl" data-t="4m"></i> <span class="y">약 9.6%</span> · 가장 안전 <i class="tl" data-t="7s"></i> <span class="g">1.2%</span></div></div>
               <div class="rec-foot">위험 %는 엔진 값을 온라인 상위권 대국 200판으로 보정한 값입니다. 처음 보는 599판에서 예측 2.25% · 실제 2.27%였습니다.</div>
             </aside>
+          </div>
+
+          <!-- ===== 04 반장 정산(11/14 2반장 최종 — 앱 정산 화면 구성을 HTML 로, 값은 Game.settle 규칙으로 계산) ===== -->
+          <div class="scr scr-fin" data-s="final">
+            <div class="fin-h"><span class="bk">←</span><h1>대국 종료</h1><span>11/14 2반장</span></div>
+            <div class="fin-win"><div class="cup">🏆</div><div class="r1">1위</div><div class="nm">플레이어 3</div><div class="pt">47100점&nbsp;&nbsp;+57</div></div>
+            <div class="fin-bn">
+              <div class="bn b1"><div class="bnr">1<small>위</small></div><div class="bnw"><b>플레이어 3</b><span>기동 서</span></div><span class="star">★1</span><div class="pts">47,100<em class="pos">+57</em></div></div>
+              <div class="bn b2"><div class="bnr">2<small>위</small></div><div class="bnw"><b>플레이어 2</b><span>기동 남</span></div><div class="pts">29,200<em class="pos">+9</em></div></div>
+              <div class="bn b3"><div class="bnr">3<small>위</small></div><div class="bnw"><b>플레이어 4</b><span>기동 북</span></div><div class="pts">27,600<em class="neg">-12</em></div></div>
+              <div class="bn b4"><div class="bnr">4<small>위</small></div><div class="bnw"><b>플레이어 1</b><span>기동 동</span></div><span class="tobi">토비</span><div class="pts">-3,900<em class="neg">-54</em></div></div>
+            </div>
+            <div class="fin-ft"><div class="rules">시작 25000 · 반환 30000 · 우마 20-10 · 오카 20 · 오사육입</div><div class="ob fin-mv">☁ 마블리에 올리기</div><div class="fb">확인</div></div>
+          </div>
+
+          <!-- ===== 04 손 입력(예전 방식 재연) 대 앱 자동 입력 ===== -->
+          <div class="scr scr-cmp" data-s="compare">
+            <div class="cmp-side old">
+              <div class="ttl">지금까지 — 1위가 휴대폰으로 직접</div>
+              <div class="sub">기록 사이트에 들어가 이름 · 점수 · 별 · 공탁금을 한 칸씩 넣습니다.</div>
+              <div class="ph"><div class="ph-in">
+                <div class="ph-url">🔒 기록 사이트 · 대국 등록</div>
+                <div class="ph-h">대국 결과 입력</div>
+<div class="fr"><span class="w">東</span><div class="f"><i style="--d:1.6s">플레이어 1 ▾</i></div><div class="f"><i style="--d:2.3s">-3900</i></div><div class="f"><i style="--d:10.9s">0</i></div></div>
+<div class="fr"><span class="w">南</span><div class="f"><i style="--d:3.4s">플레이어 2 ▾</i></div><div class="f"><i style="--d:4.1s">29200</i></div><div class="f"><i style="--d:10.9s">0</i></div></div>
+<div class="fr"><span class="w">西</span><div class="f"><i style="--d:4.6s">플레이어 3 ▾</i></div><div class="f"><i style="--d:5.3s">47100</i></div><div class="f"><i style="--d:10.4s">1</i></div></div>
+<div class="fr"><span class="w">北</span><div class="f"><i style="--d:5.8s">플레이어 4 ▾</i></div><div class="f"><i style="--d:6.5s">27600</i></div><div class="f"><i style="--d:10.9s">0</i></div></div>
+                <div class="fr"><span class="w"></span><div class="f" style="grid-column:2/4">공탁금&nbsp;<i style="--d:11.4s">0</i></div></div>
+                <div class="reg">등록</div>
+              </div></div>
+              <div class="chat">
+                <div class="bb bme" style="--d:.6s"><small>1위 · 플레이어 3</small>점수 불러 주세요. 플레이어 1 몇 점이에요?</div>
+                <div class="bb bot" style="--d:1.4s"><small>플레이어 1</small>마이너스 3,900요.</div>
+                <div class="bb bme" style="--d:7.2s"><small>1위 · 플레이어 3</small>별 있는 사람? 하네만 이상 난 판이요.</div>
+                <div class="bb bot" style="--d:8.4s"><small>플레이어 2</small>동4국에 플레이어 3 하네만 쯔모 했잖아요.</div>
+                <div class="bb bme" style="--d:9.6s"><small>1위 · 플레이어 3</small>아 맞다. 제 별 하나.</div>
+              </div>
+              <div class="demo">예전 방식 재연</div>
+            </div>
+            <div class="cmp-side new">
+              <div class="ttl">이 앱 — 버튼 한 번</div>
+              <div class="sub">대국 기록에 점수 · 별 · 공탁금이 이미 있어, 앱 안 브라우저가 한 번에 채웁니다.</div>
+              <div class="ap">
+                <span class="tap"></span>
+                <div class="ap-h"><span class="bk">←</span>마블리에 올리기</div>
+                <div class="ap-sum">東 플레이어 1 −3900 · 南 플레이어 2 29200 · 西 플레이어 3 47100 · 北 플레이어 4 27600 · 공탁 0</div>
+<div class="fr"><span class="w">東</span><div class="f"><i style="--d:0.60s">플레이어 1</i></div><div class="f"><i style="--d:0.66s">-3900</i></div><div class="f"><i style="--d:0.72s">0</i></div></div>
+<div class="fr"><span class="w">南</span><div class="f"><i style="--d:0.78s">플레이어 2</i></div><div class="f"><i style="--d:0.84s">29200</i></div><div class="f"><i style="--d:0.90s">0</i></div></div>
+<div class="fr"><span class="w">西</span><div class="f"><i style="--d:0.96s">플레이어 3</i></div><div class="f"><i style="--d:1.02s">47100</i></div><div class="f"><i style="--d:1.08s">1</i></div></div>
+<div class="fr"><span class="w">北</span><div class="f"><i style="--d:1.14s">플레이어 4</i></div><div class="f"><i style="--d:1.20s">27600</i></div><div class="f"><i style="--d:1.26s">0</i></div></div>
+                <div class="fr"><span class="w"></span><div class="f" style="grid-column:2/4">공탁금&nbsp;<i style="--d:1.3s">0</i></div></div>
+                <div class="apdone">✓ 모든 칸이 채워졌습니다. 별은 이긴 판의 점수에서 앱이 셉니다.</div>
+                <div class="cmp-reg">등록 — 이것만 사람이 누릅니다</div>
+              </div>
+            </div>
           </div>
 
           <!-- ===== 04 앱 안 브라우저 — 기록 사이트 입력 칸 ===== -->
@@ -1040,22 +1128,22 @@ button{font:inherit;cursor:pointer}
     { c:3, s:'review', tag:'03 · AI 리뷰',
       title:'무엇이 더 나았는지 알려 줍니다',
       body:'3순에 1통을 버려 완성에서 한 걸음 멀어졌습니다. 6만이나 9통이 최선이었습니다.',
-      hlSel:['.rv-card'], next:'해설 보기 ▶' },
-
-    { c:3, s:'explain', tag:'03 · AI 리뷰 — 해설',
-      title:'숫자는 코드가, 글은 LLM이, 검사는 다시 코드가',
-      body:'앱이 계산한 사실표만 LLM에 보내 2~3문장 해설을 받습니다. 글에 나온 패 이름과 숫자는 코드가 사실표와 다시 맞춰 봅니다. 동1국 사실표를 운영 서버 해설 기능에 보내 받은 실제 응답입니다.',
-      next:'수비 보기 ▶' },
+      hlSel:['.rv-card'], next:'수비 보기 ▶' },
 
     { c:3, s:'defense', tag:'03 · AI 리뷰 — 수비',
       title:'상대가 리치하면, 버릴 패마다 쏘일 위험을 셉니다',
       body:'플레이어 3이 리치한 뒤의 두 차례입니다. 8순에 버린 9통은 약 7.3%, 손에 있던 6만은 모두에게 안전했습니다. 9순에는 9.6%짜리 4만으로 리치해 밀었고, 이 판을 이겼습니다.',
       next:'04 기록 자동화 ▶' },
 
-    { c:4, s:'mavely', tag:'04 · 기록 자동화', enter:'fill',
-      title:'기록 사이트 입력은 앱이 채웁니다',
-      body:'이름 · 점수 · 별이 자동으로 들어갑니다. 등록만 사람이 누릅니다.',
-      hitSel:'.reg', hint:'등록을 눌러 보세요', hpos:'above', next:'등록' },
+    { c:4, s:'final', tag:'04 · 기록 자동화',
+      title:'반장전이 끝나면 최종 결과가 나옵니다',
+      body:'아홉 판을 마친 11/14 2반장의 최종 결과입니다. 이 결과를 모임의 대국 기록 사이트(마블리)에 올려야 순위표에 반영됩니다.',
+      hitSel:'.fin-mv', hint:'마블리에 올리기를 눌러 보세요', hpos:'above', nodim:true, next:'마블리에 올리기' },
+
+    { c:4, s:'compare', tag:'04 · 기록 자동화',
+      title:'손으로 넣던 기록을, 앱이 한 번에 채웁니다',
+      body:'지금까지는 1위가 휴대폰으로 기록 사이트에 들어가 칸마다 직접 넣고, 별이 있었는지는 서로 기억을 맞춰 확인했습니다. 앱은 대국 기록으로 모든 칸을 채우고, 등록만 사람이 누릅니다.',
+      hitSel:'.cmp-reg', hint:'등록을 눌러 보세요', hpos:'above', nodim:true, next:'등록' },
 
     { c:4, s:'site', tag:'04 · 기록 자동화',
       title:'순위와 전적은 웹에서 봅니다',
@@ -1213,7 +1301,7 @@ button{font:inherit;cursor:pointer}
       h.setAttribute('x', r[0]); h.setAttribute('y', r[1]); h.setAttribute('width', r[2]); h.setAttribute('height', r[3]);
       h.setAttribute('rx', 12); h.setAttribute('fill', '#000'); holes.appendChild(h);
     }
-    dim.classList.toggle('on', areas.length > 0 || !!st.panel);
+    dim.classList.toggle('on', !st.nodim && (areas.length > 0 || !!st.panel));
     rings.innerHTML = '';
     for (const r of st.hl || []) { const d = document.createElement('div'); d.className = 'ring'; place(d, r); rings.appendChild(d); }
     if (st.hit) { place(hit, st.hit); hit.classList.add('on'); }
