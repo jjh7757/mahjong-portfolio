@@ -673,11 +673,13 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
 .dh-ex li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green2)}
 /* CASE 01 두 데이터 맞대 보기 그림 */
 .vf{margin:6px 0 28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.vf-src{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vf-src{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .vf-src figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .vf-src b{font-size:17px}
-.vf-src img{display:block;width:100%;height:220px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
-.vf-b img{object-position:center 45%}
+.vf-src img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.vf-ph{position:relative;width:100%}
+.vf-hl{position:absolute;border:3px solid #c3e66e;border-radius:8px;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 14px rgba(195,230,110,.8)}
+.vf-hl-t{position:absolute;transform:translateX(-62%);margin-top:6px;background:#c3e66e;color:#0e2620;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
 .vf-k{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 10px}
 .vf-arrow{display:flex;align-items:center;gap:10px;color:var(--green2);font-size:13px;font-weight:800}
 .vf-arrow i{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--green2),transparent)}
@@ -702,7 +704,6 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
 .vf-res .vf-k{background:rgba(195,230,110,.15);color:#c3e66e}
 @media (max-width:760px){
   .vf{padding:14px}
-  .vf-src img{height:150px}
   .vf-h{display:none}
   .vf-r{grid-template-columns:1fr;gap:6px}
   .vf-r .vf-v::before{font-size:11px;font-weight:800;color:var(--muted);margin-right:6px}
@@ -1028,7 +1029,7 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
       <div class="vf rv" role="img" aria-label="판 중에 적은 판 기록과 이긴 순간 사진 판독을 항목마다 맞대 보고, 고른 값으로 점수를 계산하는 그림 — 11/14 동1국">
         <div class="vf-src">
           <figure class="vf-a"><span class="vf-k">판 중 · 영상에서 계속</span><b>① 판 기록</b><img src="img/rec_board_final.jpg" width="938" height="851" alt="동1국 판 기록" loading="lazy"></figure>
-          <figure class="vf-b"><span class="vf-k">이긴 순간 · 모델 셋</span><b>② 사진 판독</b><img src="img/r11_win_photo.jpg" width="720" height="720" alt="동1국 이긴 순간의 탁자 사진" loading="lazy"></figure>
+          <figure class="vf-b"><span class="vf-k">이긴 순간 · 모델 셋</span><b>② 사진 판독</b><div class="vf-ph"><img src="img/r11_win_photo.jpg" width="720" height="720" alt="동1국 이긴 순간의 탁자 사진 — 오른쪽 손패 13장 표시" loading="lazy"><i class="vf-hl" style="left:80.9%;top:34.2%;width:8.1%;height:37%"></i><span class="vf-hl-t" style="left:80.9%;top:71.8%">손패 13장</span></div></figure>
         </div>
         <div class="vf-arrow" aria-hidden="true"><i></i><span>항목마다 맞대 보기</span><i></i></div>
         <div class="vf-tbl">
