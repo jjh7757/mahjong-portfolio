@@ -589,8 +589,8 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
 .dh-foot{margin-top:auto;font-size:12px;color:#7d8f86;line-height:1.45}
 .dh-left{display:flex;flex-direction:column;gap:16px}
 .dh-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:dhn}
-.dh-notes li{counter-increment:dhn;position:relative;padding-left:38px;display:flex;flex-direction:column;gap:3px}
-.dh-notes li::before{content:counter(dhn);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--green2);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.dh-notes>li{counter-increment:dhn;position:relative;padding-left:38px;display:flex;flex-direction:column;gap:3px}
+.dh-notes>li::before{content:counter(dhn);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--green2);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
 .dh-notes b{font-size:15.5px;color:var(--ink)}
 .dh-notes span{font-size:14px;color:var(--ink2);line-height:1.6}
 .dh-notes em{font-style:normal;font-weight:800;color:var(--green2);font-size:16px}
@@ -667,6 +667,10 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
 .pfrec-num{margin:16px 0 0;font-size:14px;color:var(--ink2)}
 .pfrec-num em{font-style:normal;font-weight:800;color:var(--green2);font-size:16px}
 @media (max-width:900px){.pfrec{grid-template-columns:1fr}}
+.dh-why{margin:6px 0 0;font-size:12px;line-height:1.5;color:#9fb3a9;padding-left:10px;border-left:2px solid #3a5248}
+.dh-ex{margin:6px 0 0;padding:0 0 0 2px;list-style:none;display:flex;flex-direction:column;gap:4px}
+.dh-ex li{font-size:13.5px;color:var(--ink2);line-height:1.55;padding-left:14px;position:relative}
+.dh-ex li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green2)}
 </style>
 </head>
 <body>
@@ -981,27 +985,6 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
 
     <div class="sub">
       <div class="sub-h rv"><span class="tag">DURING THE HAND</span><h3>판 중에 적은 기록과 모델 셋의 사진 판독을 맞대 보아, 한 번 더 확인합니다</h3><p>탁자를 계속 찍는 영상으로 판 중에 네 가지를 미리 적어 둡니다. 이긴 순간에는 모델 셋이 사진 한 장을 다시 읽고, 두 결과를 맞대 봅니다. 같으면 그대로 쓰고, 다르면 판 중에 확정한 값을 쓰거나 결과 화면 맨 위에 확인할 것으로 알립니다.</p></div>
-      <div class="vx rv">
-        <div><b>판 기록</b><span>판 중 · 영상에서 미리 적어 둔 값</span></div>
-        <i>+</i>
-        <div><b>사진 판독</b><span>이긴 순간 · 모델 셋이 다시 읽은 값</span></div>
-        <i>→</i>
-        <div class="hi"><b>맞대 보기</b><span>같으면 그대로 · 다르면 판 중 확정값을 쓰거나 확인 표시</span></div>
-      </div>
-      <div class="grid g4 rec4">
-        <div class="card rv"><div class="rec4-t"><i class="mt" data-t="4z"></i><i class="mt" data-t="9s"></i><i class="mt" data-t="1p"></i></div><h3>버린 패(강)</h3><p>자리마다 버린 순서대로 적습니다. 이긴 손패가 13장으로 읽히면 강 끝 패로 쏜 사람과 이긴 패를 찾습니다.</p></div>
-        <div class="card rv"><div class="rec4-t"><i class="mt" data-t="7z"></i><i class="mt" data-t="7z"></i><i class="mt" data-t="7z"></i></div><h3>가져온 묶음(울기)</h3><p>모서리에 놓이는 순간 읽어 두어, 이긴 순간에는 손패만 읽으면 됩니다.</p></div>
-        <div class="card rv"><div class="rec4-t"><i class="mt rec4-ri" data-t="6m"></i></div><h3>선언(리치)</h3><p>선언 막대와 눕혀 버린 패로 적습니다. 사진에는 선언이 보이는데 기록에 없으면 선언 막대를 자동으로 넣습니다.</p></div>
-        <div class="card rv"><div class="rec4-t"><i class="mt" data-t="5m"></i><b>→</b><i class="mt" data-t="6m"></i></div><h3>보너스 표시패(도라)</h3><p>패산 위 표시패를 여러 번 읽어 확정합니다. 사진에서 읽은 표시패와 다르면 확정값을 쓰고 알립니다.</p></div>
-      </div>
-      <div class="vx-ex rv">
-        <b>실제 예 · 11/14 동1국 결과 화면 맨 위의 "확인할 것"</b>
-        <ul>
-          <li><span>쏜 사람</span>손패가 13장이라, 위 자리 강 끝의 8萬으로 론이라고 봤습니다.</li>
-          <li><span>선언</span>사진에는 눕혀 버린 패가 보이는데 기록에 없어, 선언 막대 2개를 자동으로 넣었습니다.</li>
-          <li><span>도라</span>사진은 표시패를 南으로 잘못 읽었지만, 판 중에 확정한 5萬을 썼습니다.</li>
-        </ul>
-      </div>
       <div class="dh rv" id="recPlayer">
         <div class="dh-left">
         <div class="dh-vid">
@@ -1011,15 +994,21 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
         </div>
         <ol class="dh-notes">
           <li><b>새로 생긴 패만 이어 붙입니다</b><span>장면마다 새로 생긴 패만 골라 자리별로 차례대로 적습니다. 재생을 누르면 동1국 한 판 동안 기록이 쌓이는 모습을 녹화와 함께 볼 수 있습니다.</span></li>
+          <li><b>이긴 순간, 사진 판독과 맞대 봅니다</b><span>이 판의 결과 화면 맨 위 "확인할 것" 세 줄입니다.</span>
+            <ul class="dh-ex">
+              <li>손패가 13장이라, 위 자리 강 끝의 8萬으로 론이라고 봤습니다.</li>
+              <li>사진에는 눕혀 버린 패가 보이는데 기록에 없어, 선언 막대 2개를 자동으로 넣었습니다.</li>
+              <li>사진은 표시패를 南으로 잘못 읽었지만, 판 중에 확정한 5萬을 썼습니다.</li>
+            </ul></li>
           <li><b>버린 패는 하나도 빠뜨리지 않았습니다</b><span>처음 보는 아홉 판 <em>421 / 421장</em> · 태블릿에서 다시 읽혀도 같은 답입니다.</span></li>
         </ol>
         </div>
         <aside class="dh-rec" aria-label="앱이 판 중에 적는 기록">
           <div class="dh-h"><b>앱이 적는 판 기록</b><span id="dhClock">동1국</span></div>
-          <div class="dh-sec"><em>강</em><div class="dh-rows" id="dhRiver"></div></div>
-          <div class="dh-sec"><em>울기</em><div class="dh-rows" id="dhMeld"></div></div>
-          <div class="dh-sec"><em>리치</em><div class="dh-rch" id="dhRiichi"></div></div>
-          <div class="dh-sec"><em>도라</em><div class="dh-dora" id="dhDora"></div></div>
+          <div class="dh-sec"><em>강</em><div><div class="dh-rows" id="dhRiver"></div><p class="dh-why">이긴 손패가 13장으로 읽히면, 강 끝 패로 쏜 사람과 이긴 패를 찾습니다.</p></div></div>
+          <div class="dh-sec"><em>울기</em><div><div class="dh-rows" id="dhMeld"></div><p class="dh-why">모서리에 놓이는 순간 읽어 두어, 이긴 순간에는 손패만 읽습니다.</p></div></div>
+          <div class="dh-sec"><em>리치</em><div><div class="dh-rch" id="dhRiichi"></div><p class="dh-why">사진에는 선언이 보이는데 기록에 없으면, 선언 막대를 자동으로 넣습니다.</p></div></div>
+          <div class="dh-sec"><em>도라</em><div><div class="dh-dora" id="dhDora"></div><p class="dh-why">여러 번 읽어 확정합니다. 사진에서 읽은 표시패와 다르면 확정값을 씁니다.</p></div></div>
           <div class="dh-foot">11/14 매장 2반장 동1국에서 앱이 판 중에 적은 값입니다. 시각은 매장 녹화에 맞췄습니다. 대국이 끝나면 이 기록이 패보의 바탕이 됩니다(CASE 02).</div>
         </aside>
       </div>
