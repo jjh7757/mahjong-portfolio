@@ -652,6 +652,21 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
 .vx-ex ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .vx-ex li{font-size:14px;color:var(--ink2);line-height:1.55;display:flex;gap:10px;align-items:baseline}
 .vx-ex li span{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:999px;padding:1px 9px}
+/* CASE 02 ① 판 기록 그림 + 패보로 가져가는 것 */
+.pfrec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+.pfrec-img{position:relative;margin:0 0 0 16px}
+.pfrec-img img{display:block;width:100%;height:auto;border-radius:16px}
+.pfrec-b{position:absolute;left:1.5%;width:97%;border:2px solid #c3e66e;border-radius:10px;box-shadow:0 0 0 3px rgba(195,230,110,.18)}
+.pfrec-b span{position:absolute;left:-28px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#c3e66e;color:#0e2620;font-size:13px;font-weight:800;display:grid;place-items:center}
+.pfrec-lead{margin:0 0 14px;font-size:15px;color:var(--ink2);line-height:1.65}
+.pfrec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:pfr}
+.pfrec-list li{counter-increment:pfr;position:relative;padding-left:36px;display:flex;flex-direction:column;gap:3px}
+.pfrec-list li::before{content:counter(pfr);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#c3e66e;color:#0e2620;font-size:13px;font-weight:800;display:grid;place-items:center}
+.pfrec-list b{font-size:15.5px}
+.pfrec-list span{font-size:14px;color:var(--ink2);line-height:1.6}
+.pfrec-num{margin:16px 0 0;font-size:14px;color:var(--ink2)}
+.pfrec-num em{font-style:normal;font-weight:800;color:var(--green2);font-size:16px}
+@media (max-width:900px){.pfrec{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -987,7 +1002,27 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
           <li><span>도라</span>사진은 표시패를 南으로 잘못 읽었지만, 판 중에 확정한 5萬을 썼습니다.</li>
         </ul>
       </div>
-      <p class="rec4-more rv"><a href="#case2">판 기록이 쌓이는 모습은 CASE 02에서 재생해 볼 수 있습니다 →</a></p>
+      <div class="dh rv" id="recPlayer">
+        <div class="dh-left">
+        <div class="dh-vid">
+          <video id="dhVid" src="tour/game1.mp4" poster="tour/game1_poster.jpg" muted playsinline preload="none"></video>
+          <button type="button" class="dh-play" id="dhPlay">▶ 판 중 기록 재생 <small>16배속 · 약 23초</small></button>
+          <div class="dh-bar"><i id="dhProg"></i></div>
+        </div>
+        <ol class="dh-notes">
+          <li><b>새로 생긴 패만 이어 붙입니다</b><span>장면마다 새로 생긴 패만 골라 자리별로 차례대로 적습니다. 재생을 누르면 동1국 한 판 동안 기록이 쌓이는 모습을 녹화와 함께 볼 수 있습니다.</span></li>
+          <li><b>버린 패는 하나도 빠뜨리지 않았습니다</b><span>처음 보는 아홉 판 <em>421 / 421장</em> · 태블릿에서 다시 읽혀도 같은 답입니다.</span></li>
+        </ol>
+        </div>
+        <aside class="dh-rec" aria-label="앱이 판 중에 적는 기록">
+          <div class="dh-h"><b>앱이 적는 판 기록</b><span id="dhClock">동1국</span></div>
+          <div class="dh-sec"><em>강</em><div class="dh-rows" id="dhRiver"></div></div>
+          <div class="dh-sec"><em>울기</em><div class="dh-rows" id="dhMeld"></div></div>
+          <div class="dh-sec"><em>리치</em><div class="dh-rch" id="dhRiichi"></div></div>
+          <div class="dh-sec"><em>도라</em><div class="dh-dora" id="dhDora"></div></div>
+          <div class="dh-foot">11/14 매장 2반장 동1국에서 앱이 판 중에 적은 값입니다. 시각은 매장 녹화에 맞췄습니다. 대국이 끝나면 이 기록이 패보의 바탕이 됩니다(CASE 02).</div>
+        </aside>
+      </div>
     </div>
 
     <div class="sub">
@@ -1152,26 +1187,18 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
         <div class="hi"><b>패보</b><span>한 판을 처음부터 한 수씩 다시 돌려 볼 기록</span></div>
       </div>
       <h4 class="dh-step rv"><span>①</span>판 기록 — 점수 계산에 쓰던 기록에서 필요한 것만 가져옵니다</h4>
-      <div class="dh rv">
-        <div class="dh-left">
-        <div class="dh-vid">
-          <video id="dhVid" src="tour/game1.mp4" poster="tour/game1_poster.jpg" muted playsinline preload="none"></video>
-          <button type="button" class="dh-play" id="dhPlay">▶ 판 중 기록 재생 <small>16배속 · 약 23초</small></button>
-          <div class="dh-bar"><i id="dhProg"></i></div>
+      <div class="pfrec rv">
+        <figure class="pfrec-img"><img src="img/rec_board_final.jpg" width="938" height="851" alt="동1국이 끝났을 때의 판 기록 — 강 · 울기 · 리치 · 도라" loading="lazy"><i class="pfrec-b" style="top:15.67%;height:37.28%"><span>1</span></i><i class="pfrec-b" style="top:53.85%;height:19.13%"><span>2</span></i><i class="pfrec-b" style="top:73.88%;height:15.71%"><span>3</span></i><i class="pfrec-b" style="top:90.49%;height:8.95%"><span>4</span></i></figure>
+        <div class="pfrec-r">
+          <p class="pfrec-lead">점수 계산을 위해 판 중에 적은 기록(CASE 01)이 판이 끝났을 때 이렇게 남습니다. 새로 찍거나 적지 않고, 이 기록에서 패보에 필요한 네 가지만 꺼냅니다.</p>
+          <ol class="pfrec-list">
+            <li><b>강 → 버린 순서</b><span>네 사람이 버린 패를 자리별 순서 그대로 가져옵니다. 눕혀 버린 패는 리치 선언패로 표시됩니다.</span></li>
+            <li><b>울기 → 가져간 차례</b><span>누가 누구의 패를 가져갔는지와 그 차례입니다. 가져간 패는 강에서 흐리게 남습니다.</span></li>
+            <li><b>리치 → 선언한 순</b><span>점수 계산에는 선언했는지만 쓰지만, 패보에는 몇 순째에 선언했는지를 넣습니다.</span></li>
+            <li><b>도라 → 표시패</b><span>판 중에 여러 번 읽어 확정한 표시패입니다.</span></li>
+          </ol>
+          <p class="pfrec-num">버린 패 기록 · 처음 보는 아홉 판 <em>421 / 421장</em></p>
         </div>
-        <ol class="dh-notes">
-          <li><b>새로 찍거나 적는 것은 없습니다</b><span>판 기록은 원래 점수 계산을 위해 판 중에 적던 것입니다(CASE 01). 패보에는 그중 버린 패 순서 · 울기 · 리치 · 도라만 가져옵니다. 장면마다 새로 생긴 패를 차례대로 이어 붙인 것이 "앱이 적는 판 기록"입니다.</span></li>
-          <li><b>버린 패는 하나도 빠뜨리지 않았습니다</b><span>처음 보는 아홉 판 <em>421 / 421장</em> · 태블릿에서 다시 읽혀도 같은 답입니다.</span></li>
-        </ol>
-        </div>
-        <aside class="dh-rec" aria-label="앱이 판 중에 적는 기록">
-          <div class="dh-h"><b>앱이 적는 판 기록</b><span id="dhClock">동1국</span></div>
-          <div class="dh-sec"><em>강</em><div class="dh-rows" id="dhRiver"></div></div>
-          <div class="dh-sec"><em>울기</em><div class="dh-rows" id="dhMeld"></div></div>
-          <div class="dh-sec"><em>리치</em><div class="dh-rch" id="dhRiichi"></div></div>
-          <div class="dh-sec"><em>도라</em><div class="dh-dora" id="dhDora"></div></div>
-          <div class="dh-foot">11/14 매장 2반장 동1국에서 앱이 판 중에 적은 값입니다. 시각은 매장 녹화에 맞췄습니다. 점수 계산에 쓰던 이 기록에서 패보의 버린 패 · 울기 · 리치 · 도라를 가져옵니다.</div>
-        </aside>
       </div>
       <h4 class="dh-step rv"><span>②</span>손패 LLM 분석 — 대국 뒤 녹화를 읽어 매 순 손패를 채웁니다</h4>
       <div class="dh rv">
