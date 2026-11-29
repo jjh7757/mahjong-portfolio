@@ -519,6 +519,40 @@ button{font:inherit;cursor:pointer}
   .chap{order:3;margin-left:0;width:100%}
 }
 
+
+/* ---------- 판 중 기록 판(영상 왼쪽 + 기록 오른쪽) ---------- */
+.scr-game video{transition:transform .6s ease;transform-origin:0 0}
+.scr-game.split video{transform:translate(12px,180px) scale(.55)}
+.rec{position:absolute;left:730px;top:20px;width:536px;bottom:20px;z-index:5;background:#16211d;border:2px solid #2e4a40;border-radius:20px;
+  padding:20px 20px;color:#eef2ea;opacity:0;transform:translateX(40px);transition:opacity .5s ease .15s,transform .5s ease .15s;pointer-events:none;display:flex;flex-direction:column;gap:22px}
+.scr-game.split .rec{opacity:1;transform:none}
+.rec-h{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #2e4a40;padding-bottom:10px}
+.rec-h b{font-size:24px}
+.rec-h span{margin-left:auto;font-size:16px;color:#c3e66e;font-weight:700}
+.rec-sec{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
+.rec-sec>em{font-style:normal;font-size:17px;font-weight:800;color:#c3e66e;padding-top:6px;border-right:3px solid #2e4a40;min-height:100%}
+.rec-rows{display:flex;flex-direction:column;gap:10px}
+.rec-row{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:start}
+.rec-row>small{font-size:13.5px;color:#a9b8b0;padding-top:2px;line-height:1.3;white-space:nowrap}
+.rec-row>small b{display:block;font-size:18px;color:#eef2ea}
+.tls{display:flex;flex-wrap:wrap;gap:3px 2px;min-height:38px;align-items:flex-end}
+.tl{flex:0 0 auto;display:block;width:27px;height:36px;background:url(tour/tiles_fl.png) no-repeat;background-size:999px 36px}
+.tl.ri{transform:rotate(90deg);margin:0 5px;filter:drop-shadow(0 0 2px #c3e66e) drop-shadow(0 0 1px #c3e66e)}
+.tl.gone{opacity:.28}
+.tl.new{animation:tlnew .9s ease}
+@keyframes tlnew{0%{transform:translateY(-7px);filter:drop-shadow(0 0 4px #c3e66e)}100%{transform:none;filter:none}}
+.tl.ri.new{animation:none}
+.meld{display:flex;align-items:center;gap:3px}
+.meld i.from{font-style:normal;font-size:14px;color:#a9b8b0;margin-left:8px}
+.rec-none{font-size:15px;color:#7d8f86;padding-top:6px}
+.rch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rch div{border:2px solid #3a5248;border-radius:10px;padding:7px 4px;text-align:center;font-size:14px;color:#8fa39a;transition:.35s}
+.rch div b{display:block;font-size:15px;color:#c9d4cd}
+.rch div.on{background:#c3e66e;border-color:#c3e66e;color:#0e2620}
+.rch div.on b{color:#0e2620}
+.dora{display:flex;align-items:center;gap:12px;font-size:15px;color:#a9b8b0}
+.rec-foot{margin-top:auto;font-size:13.5px;color:#7d8f86;line-height:1.45}
+
 /* ---------- 11-29 검토 반영 ---------- */
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .me-card{display:none;margin-bottom:6px;padding:14px 16px;border-radius:14px;background:var(--felt2);border:1px solid var(--onl)}
@@ -613,6 +647,14 @@ button{font:inherit;cursor:pointer}
           <!-- 실제 대국 녹화 -->
           <div class="scr scr-game" data-s="game">
             <video id="vid" src="tour/game1.mp4" poster="tour/game1_poster.jpg" muted playsinline preload="none"></video>
+            <aside class="rec" id="rec" aria-label="앱이 판 중에 적는 기록">
+              <div class="rec-h"><b>앱이 적는 판 기록</b><span id="recClock">동1국</span></div>
+              <div class="rec-sec"><em>강</em><div class="rec-rows" id="recRiver"></div></div>
+              <div class="rec-sec"><em>울기</em><div class="rec-rows" id="recMeld"></div></div>
+              <div class="rec-sec"><em>리치</em><div class="rch" id="recRiichi"></div></div>
+              <div class="rec-sec"><em>도라</em><div class="dora" id="recDora"></div></div>
+              <div class="rec-foot">11/14 매장 2반장 동1국에서 앱이 판 중에 적은 값입니다. 시각은 왼쪽 녹화에 맞췄습니다. 이 기록이 그대로 패보의 버린 패 · 울기 · 리치 · 도라가 됩니다.</div>
+            </aside>
           </div>
 
           <!-- ===== 맺음 화면 ===== -->
@@ -801,10 +843,9 @@ button{font:inherit;cursor:pointer}
       body:'여기부터는 11/14 매장 대국의 실제 화면 녹화입니다.',
       hl:[[186,128,610,600]], next:'대국 진행 ▶' },
 
-    { c:1, s:'game', play:[376, 12], tag:'01 · 대국 중',
-      title:'판 중에 패를 계속 읽어 둡니다',
-      body:'버린 패, 보너스 표시패(도라), 남의 패를 가져온 묶음(울기)을 장면마다 읽어 상자로 그립니다.',
-      hl:[[360,300,320,320],[462,250,48,50],[172,126,82,48]] },
+    { c:1, s:'game', play:[376, 16], noJump:true, split:true, tag:'01 · 대국 중 — 패보용 기록',
+      title:'판 중에 읽은 값을 바로 적어 둡니다',
+      body:'왼쪽은 매장 녹화, 오른쪽은 앱이 판 중에 적는 기록입니다. 버린 패(강) · 가져온 묶음(울기) · 선언(리치) · 보너스 표시패(도라)가 쌓여, 대국이 끝나면 그대로 패보가 됩니다.' },
 
     { c:1, s:'game', play:[543.6, 12], tag:'01 · 이긴 순간(화료)',
       title:'이기면 버튼 하나',
@@ -856,6 +897,41 @@ button{font:inherit;cursor:pointer}
       body:'어떻게 만들고 어떻게 쟀는지는 아래 본문에 기능마다 이어집니다.' },
   ];
 
+  // 판 중 기록(11/14 2반장 동1국 — 앱 재생 기록 dart_app.json 의 칸별 처음 본 시각, 영상 0초 = 13:07:12.7)
+  const REC = {"river":{"top":[["3z",36.3,0,null],["4z",62.3,0,null],["1z",86.3,0,null],["9s",114.3,0,null],["6s",144.3,0,null],["4z",164.3,0,null],["5s",192.3,0,null],["6z",222.3,0,null],["5z",266.3,0,276.3],["1s",336.3,0,null],["1s",366.3,0,null],["8p",396.3,0,null],["8p",422.3,0,null],["3s",450.3,0,null],["1p",468.3,0,null],["1s",494.3,0,null],["8m",540.3,0,null]],"left":[["4z",44.3,0,null],["2z",68.3,0,null],["1z",90.3,0,null],["2p",120.3,0,null],["2z",146.3,0,null],["1p",168.3,0,null],["9m",198.3,0,null],["9p",228.3,0,null],["9s",272.3,0,null],["4p",342.3,0,null],["7z",372.3,0,null],["8s",408.3,0,null],["4m",432.3,0,null],["3s",452.3,0,null],["5s",476.3,0,null],["8s",500.3,0,null]],"bottom":[["1z",48.3,0,null],["1s",74.3,0,null],["9s",96.3,0,null],["7s",126.3,0,null],["2p",152.3,0,null],["3p",174.3,0,null],["5z",204.3,0,null],["6m",240.3,1,null],["4p",276.3,0,null],["1m",344.3,0,null],["3z",374.3,0,null],["7p",410.3,0,null],["8s",438.3,0,null],["9m",456.3,0,null],["4p",480.3,0,null],["4s",500.3,0,null]],"right":[["9m",56.3,0,null],["1z",78.3,0,null],["1p",102.3,0,null],["1p",134.3,0,null],["6z",158.3,0,null],["2p",186.3,0,null],["4p",216.3,0,null],["9p",260.3,0,null],["4m",324.3,1,null],["7z",350.3,0,366.3],["5s",378.3,0,null],["6z",416.3,0,null],["0s",444.3,0,null],["6p",462.3,0,null],["3p",488.3,0,null],["7s",506.3,0,null]]},"melds":[{"side":"left","tiles":["5z","5z","5z"],"from":"top","t":276.3},{"side":"top","tiles":["7z","7z","7z"],"from":"right","t":366.3}],"riichi":{"bottom":240.3,"right":324.3},"dora":{"tile":"5m","t":174.4}};
+  const SIDES = [['top','동','플레이어 1'],['left','남','플레이어 2'],['bottom','서','플레이어 3'],['right','북','플레이어 4']];
+  const NAME = Object.fromEntries(SIDES.map(x => [x[0], x[1] + ' ' + x[2]]));
+  const LABEL = Object.fromEntries(SIDES.map(x => [x[0], `<b>${x[1]}</b>${x[2]}`]));
+  // 패 그림: 앱과 같은 FluffyStuff riichi-mahjong-tiles(CC0) 무늬에 패 몸통을 그려 붙인 37종(tour/tiles_fl.png, 한 칸 72×96)
+  const TILES = '0m,0p,0s,1m,1p,1s,1z,2m,2p,2s,2z,3m,3p,3s,3z,4m,4p,4s,4z,5m,5p,5s,5z,6m,6p,6s,6z,7m,7p,7s,7z,8m,8p,8s,9m,9p,9s'.split(',');
+  const HON = {1:'東',2:'南',3:'西',4:'北',5:'白',6:'發',7:'中'}, SU = {m:'萬', p:'筒', s:'索'};
+  const tileName = c => c[1] === 'z' ? HON[+c[0]] : (c[0] === '0' ? '빨간 5' : c[0]) + SU[c[1]];
+  const tileHTML = (c, cls = '') => `<i class="tl ${cls}" style="background-position:${-TILES.indexOf(c) * 27}px 0" title="${tileName(c)}"></i>`;
+  let recKey = '';
+  function renderRec(now) {
+    const fresh = x => now - x < 1.2 ? ' new' : '';
+    let n = 0;
+    const river = SIDES.map(([sd]) => {
+      const tl = REC.river[sd].filter(x => x[1] <= now); n += tl.length;
+      return `<div class="rec-row"><small>${LABEL[sd]}</small><div class="tls">${tl.map(x =>
+        tileHTML(x[0], (x[2] ? 'ri' : '') + (x[3] != null && x[3] <= now ? ' gone' : '') + fresh(x[1]))).join('')}</div></div>`;
+    }).join('');
+    const ms = REC.melds.filter(m => m.t <= now);
+    const meld = ms.length ? ms.map(m => `<div class="rec-row"><small>${LABEL[m.side]}</small><div class="meld">${m.tiles.map(c => tileHTML(c, fresh(m.t))).join('')}<i class="from">퐁 ← ${NAME[m.from].split(' ')[0]}</i></div></div>`).join('')
+      : '<div class="rec-none">아직 없음</div>';
+    const ri = SIDES.map(([sd, w, nm]) => `<div class="${REC.riichi[sd] != null && REC.riichi[sd] <= now ? 'on' : ''}"><b>${w}</b>${nm}</div>`).join('');
+    const dora = REC.dora.t <= now ? `${tileHTML(REC.dora.tile, fresh(REC.dora.t))}<span>표시패 확정 → 도라</span>${tileHTML('6m', fresh(REC.dora.t))}` : '<span class="rec-none">표시패 읽는 중…</span>';
+    const key = river + meld + ri + dora;
+    if (key === recKey) return; recKey = key;
+    $('recRiver').innerHTML = river; $('recMeld').innerHTML = meld; $('recRiichi').innerHTML = ri; $('recDora').innerHTML = dora;
+    $('recClock').textContent = `동1국 · 버린 패 ${n}장`;
+  }
+  let recTimer = 0;
+  function setSplit(on) {
+    document.querySelector('.scr-game').classList.toggle('split', on);
+    clearInterval(recTimer);
+    if (on) { renderRec(vid.currentTime); recTimer = setInterval(() => renderRec(vid.currentTime), 120); }
+  }
   let i = 0, busy = false, raf = 0;
   const SVGNS = 'http://www.w3.org/2000/svg';
   const place = (el, r) => Object.assign(el.style, { left:r[0]+'px', top:r[1]+'px', width:r[2]+'px', height:r[3]+'px' });
@@ -993,9 +1069,9 @@ button{font:inherit;cursor:pointer}
     if (s.s !== 'game') return 0; if (s.play) return s.play[0]; if (s.at != null) return s.at; } return 0; };
 
   const MAXFF = 6;   // 빨리 감기는 길어도 6초까지, 그 앞은 건너뜀
-  async function playTo(t, rate) {
+  async function playTo(t, rate, noJump) {
     const skip = (t - vid.currentTime) - MAXFF * rate;
-    if (rate > 1.5 && skip > 20) {
+    if (!noJump && rate > 1.5 && skip > 20) {
       ff.textContent = `⏭ 약 ${Math.round(skip / 60)}분 뒤로 건너뜀`;
       ff.classList.add('on');
       vid.currentTime = t - MAXFF * rate;
@@ -1026,6 +1102,7 @@ button{font:inherit;cursor:pointer}
     if (st.s !== 'game') { vid.pause(); clearInterval(raf); ff.classList.remove('on'); }
     showScreen(st.s, st);
     setNarr(st);
+    setSplit(!!st.split);
     if (st.s === 'game') {
       if (back) { vid.pause(); vid.currentTime = pauseAt(n); }
       else {
@@ -1034,7 +1111,7 @@ button{font:inherit;cursor:pointer}
         if (st.play) {
           const nx = $('next');
           const arm = setInterval(() => { if (skipPlay) { nx.disabled = false; nx.textContent = '⏭ 건너뛰기'; nx.classList.add('skipping'); clearInterval(arm); } }, 100);
-          await playTo(st.play[0], st.play[1]);
+          await playTo(st.play[0], st.play[1], st.noJump);
           clearInterval(arm);
           nx.textContent = st.next || '다음 →'; nx.classList.remove('skipping');
         }
@@ -1079,6 +1156,7 @@ button{font:inherit;cursor:pointer}
   if (q > 0 && q < STEPS.length) {
     i = q; const st = STEPS[q]; showScreen(st.s, st); warm();
     if (st.s === 'game') vid.currentTime = pauseAt(q);
+    setSplit(!!st.split);
     setNarr(st); showMarks(st); showPanel(st);
   } else go(0);
 })();
