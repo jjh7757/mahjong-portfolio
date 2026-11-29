@@ -536,7 +536,7 @@ button{font:inherit;cursor:pointer}
 .rec-row>small{font-size:13.5px;color:#a9b8b0;padding-top:2px;line-height:1.3;white-space:nowrap}
 .rec-row>small b{display:block;font-size:18px;color:#eef2ea}
 .tls{display:flex;flex-wrap:wrap;gap:3px 2px;min-height:38px;align-items:flex-end}
-.tl{flex:0 0 auto;display:block;width:27px;height:36px;background:url(tour/tiles_fl.png) no-repeat;background-size:999px 36px}
+.tl{flex:0 0 auto;display:block;width:27px;height:36px;background:url(tour/tiles_fl.png) no-repeat;background-size:3700% 100%}
 .tl.ri{transform:rotate(90deg);margin:0 5px;filter:drop-shadow(0 0 2px #c3e66e) drop-shadow(0 0 1px #c3e66e)}
 .tl.gone{opacity:.28}
 .tl.new{animation:tlnew .9s ease}
@@ -552,6 +552,34 @@ button{font:inherit;cursor:pointer}
 .rch div.on b{color:#0e2620}
 .dora{display:flex;align-items:center;gap:12px;font-size:15px;color:#a9b8b0}
 .rec-foot{margin-top:auto;font-size:13.5px;color:#7d8f86;line-height:1.45}
+
+
+/* ---------- 손패 줄 읽기(영상 왼쪽 + 매순 기록 오른쪽) ---------- */
+.scr-hand{background:#0e1a16}
+.hv-wrap{position:absolute;left:22px;top:150px;width:690px}
+.hv-wrap .lab{font-size:19px;font-weight:800;color:#c3e66e;margin-bottom:10px}
+.hv-wrap .lab small{display:block;font-size:15px;font-weight:500;color:#a9b8b0;margin-top:2px}
+.hv-wrap video{display:block;width:690px;height:305px;border-radius:14px;background:#000;object-fit:cover}
+.hv-wrap .cap{font-size:15px;color:#a9b8b0;margin-top:12px;line-height:1.5}
+.scr-hand .rec{opacity:1;transform:none;gap:12px}
+.hand13{display:flex;gap:2px;flex-wrap:nowrap}
+.hand13 .tl.hl{filter:drop-shadow(0 0 3px #c3e66e) drop-shadow(0 0 2px #c3e66e);transform:translateY(-5px)}
+.hturns{display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.ht{display:grid;grid-template-columns:66px 1fr;gap:8px;align-items:center;padding:5px 10px;border-radius:10px;background:#1c2a25}
+.ht.new{animation:htnew .8s ease}
+@keyframes htnew{0%{background:#3d5a2a}100%{background:#1c2a25}}
+.ht>b{font-size:18px;color:#eef2ea;padding-top:2px}
+.ht .q{font-size:15px;color:#e8c780;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ht .q .tl{width:22px;height:29px}
+.ht .r{display:flex;align-items:center;gap:6px;font-size:14.5px;color:#a9b8b0;margin-top:3px;flex-wrap:wrap}
+.ht .r .tl{width:22px;height:29px}
+.ht .tag{font-size:13px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:4px}
+.ht .tag.g{background:#5a4a20;color:#e8c780} .ht .tag.ri{background:#c3e66e;color:#0e2620}
+.ht.soft{background:transparent;border:1px dashed #2e4a40}
+.ht.soft>b{color:#7d8f86}
+.ht.soft .q{color:#7d8f86;font-weight:500}
+.ht.now{background:#22352d;border:1px solid #c3e66e}
+.ht.now .q{color:#c3e66e}
 
 /* ---------- 11-29 검토 반영 ---------- */
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
@@ -678,6 +706,21 @@ button{font:inherit;cursor:pointer}
               </div>
 
             </div>
+          </div>
+
+          <!-- ===== 02 손패 줄 읽기(11/14 2반장 동2국, 플레이어 3) ===== -->
+          <div class="scr scr-hand" data-s="hand">
+            <div class="hv-wrap">
+              <div class="lab">플레이어 3의 손패 줄 녹화 · 동2국<small>위에서 찍어서 세운 패는 등만 보입니다. 패 종류는 보이지 않습니다.</small></div>
+              <video id="hvid" src="tour/hand2.mp4" poster="tour/hand2_poster.jpg" muted playsinline preload="none"></video>
+              <div class="cap">대국 뒤, 차례마다 이 영상 구간을 Claude Opus 5.5에 하나씩 맡깁니다. 장면을 골라 열고 잘라 키워 보며, 몇 번 칸을 버렸고 뽑은 패를 몇 번 칸에 넣었는지만 답합니다.</div>
+            </div>
+            <aside class="rec" aria-label="LLM이 읽은 매순 기록">
+              <div class="rec-h"><b>LLM이 읽은 매순 기록</b><span>동2국 · 플레이어 3</span></div>
+              <div class="rec-sec"><em>손패</em><div class="hand13" id="hHand"></div></div>
+              <div class="hturns" id="hTurns"></div>
+              <div class="rec-foot">패 종류는 버린 패 기록과 끝 손패에서 거꾸로 되짚어 코드가 채웁니다. 1순은 녹화 준비 전이라 짐작으로, 리치 뒤는 규칙(뽑은 패 그대로 버림)으로 채웁니다.</div>
+            </aside>
           </div>
 
           <!-- ===== 03 패보 재생(11/14 2반장 동1국 — 녹화로 본 그 판, 값은 앱 화면 그대로) ===== -->
@@ -867,6 +910,11 @@ button{font:inherit;cursor:pointer}
       body:'게임이 끝나면 대국 종료를 누릅니다.',
       hl:[[970,450,300,104]], hit:[1085,44,90,30], hint:'대국 종료를 눌러 보세요', hpos:'below', next:'대국 종료' },
 
+    { c:2, s:'hand', hplay:2, tag:'02 · 자동 패보 — 손패 읽기',
+      title:'LLM이 손패 줄 영상을 차례마다 읽습니다',
+      body:'버린 패는 판 중에 이미 적었습니다. 뒷면만 보이는 손패는 대국 뒤 녹화에서 차례마다 "몇 번 칸을 버리고, 뽑은 패를 몇 번 칸에 넣었나"를 읽고, 끝 손패에서 거꾸로 되짚어 매순 손패를 만듭니다.',
+      next:'패보 보기 ▶' },
+
     { c:2, s:'replay', tag:'02 · 자동 패보',
       title:'대국이 끝나면 패보가 만들어집니다',
       body:'녹화를 LLM 에이전트가 읽어, 방금 본 동1국을 처음부터 한 수씩 다시 돌려 볼 수 있습니다.',
@@ -906,7 +954,7 @@ button{font:inherit;cursor:pointer}
   const TILES = '0m,0p,0s,1m,1p,1s,1z,2m,2p,2s,2z,3m,3p,3s,3z,4m,4p,4s,4z,5m,5p,5s,5z,6m,6p,6s,6z,7m,7p,7s,7z,8m,8p,8s,9m,9p,9s'.split(',');
   const HON = {1:'東',2:'南',3:'西',4:'北',5:'白',6:'發',7:'中'}, SU = {m:'萬', p:'筒', s:'索'};
   const tileName = c => c[1] === 'z' ? HON[+c[0]] : (c[0] === '0' ? '빨간 5' : c[0]) + SU[c[1]];
-  const tileHTML = (c, cls = '') => `<i class="tl ${cls}" style="background-position:${-TILES.indexOf(c) * 27}px 0" title="${tileName(c)}"></i>`;
+  const tileHTML = (c, cls = '') => `<i class="tl ${cls}" style="background-position:${(TILES.indexOf(c) / 36 * 100).toFixed(3)}% 0" title="${tileName(c)}"></i>`;
   let recKey = '';
   function renderRec(now) {
     const fresh = x => now - x < 1.2 ? ' new' : '';
@@ -931,6 +979,48 @@ button{font:inherit;cursor:pointer}
     document.querySelector('.scr-game').classList.toggle('split', on);
     clearInterval(recTimer);
     if (on) { renderRec(vid.currentTime); recTimer = setInterval(() => renderRec(vid.currentTime), 120); }
+  }
+  // 손패 줄 읽기(11/14 2반장 동2국 플레이어 3 — E2E B 의 차례 답 auto_h2_e2eoff__w12_131655/read/w12_d02 ~ d06(d03b = 4순) answer.json 과 최종 패보 w12_131655.json, 시각은 tour/hand2.mp4(4배속) 기준)
+  const HT = {"seg":[[2,0.0,3.85],[3,3.85,8.65],[4,8.65,16.8],[5,16.8,19.35],[6,19.35,22.3],[7,22.3,36.7]],"pre":["3m","3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s"],"turns":{"2":{"k":5,"j":12,"d":"9p","x":"9m","p":72,"h":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"]},"3":{"d":"5z","x":"5z","p":85},"4":{"k":13,"j":1,"d":"2m","x":"4s","p":85,"h":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},"5":{"d":"9m","x":"9m","p":80},"6":{"d":"7p","x":"7p","p":88},"7":{"k":9,"j":5,"d":"4m","x":"3p","p":75,"ri":1,"h":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]}}};
+  const HEND = HT.seg[HT.seg.length - 1][2];
+  let hKey = '', hTimer = 0;
+  function renderHandRec(t) {
+    const done = HT.seg.filter(x => x[2] <= t + 0.05).map(x => x[0]);
+    const cur = HT.seg.find(x => x[1] <= t && t < x[2] - 0.05);
+    let hand = HT.pre, hl = -1;
+    done.forEach(n => { const a = HT.turns[n]; if (a.h) { hand = a.h; hl = a.j - 1; } else hl = -1; });
+    const rows = ['<div class="ht soft"><b>1순</b><div><div class="q">녹화 준비 전 — 버린 패와 14장으로 짐작</div></div></div>'];
+    HT.seg.forEach(([n, , t1]) => {
+      const a = HT.turns[n], isDone = done.includes(n), isCur = cur && cur[0] === n;
+      if (!isDone && !isCur) return;
+      if (!isDone) { rows.push(`<div class="ht now"><b>${n}순</b><div><div class="q">영상을 읽는 중…</div></div></div>`); return; }
+      const tag = (a.p < 70 ? `<span class="tag g">짐작 · 확신 ${a.p}%</span>` : '') + (a.ri ? '<span class="tag ri">리치</span>' : '');
+      const body = a.k
+        ? `<div class="q">"${a.k}번 칸을 버리고, 뽑은 패는 ${a.j}번 칸에"</div><div class="r">뽑음 ${tileHTML(a.d)} → ${a.j}번 칸 · 버림 ${tileHTML(a.x)}${tag}</div>`
+        : `<div class="q">"뽑은 패를 그대로 버림" ${tileHTML(a.d)}${tag}</div>`;
+      rows.push(`<div class="ht${t - t1 < 1.2 ? ' new' : ''}"><b>${n}순</b><div>${body}</div></div>`);
+    });
+    if (done.includes(7)) rows.push('<div class="ht soft"><b>8~14순</b><div><div class="q">리치 뒤 — 뽑은 패 그대로 버림(규칙)</div></div></div>');
+    const handHTML = hand.map((c, k) => tileHTML(c, k === hl ? 'hl' : '')).join('');
+    const key = handHTML + rows.join('');
+    if (key === hKey) return; hKey = key;
+    $('hHand').innerHTML = handHTML; $('hTurns').innerHTML = rows.join('');
+  }
+  function setHand(on) {
+    clearInterval(hTimer);
+    const hv = $('hvid');
+    if (on) { hv.preload = 'auto'; renderHandRec(hv.currentTime); hTimer = setInterval(() => renderHandRec(hv.currentTime), 120); }
+    else hv.pause();
+  }
+  function playHand(rate) {
+    const hv = $('hvid');
+    return new Promise(res => {
+      let w = 0;
+      const fin = () => { clearInterval(w); hv.pause(); skipPlay = null; renderHandRec(hv.currentTime); res(); };
+      skipPlay = () => { hv.currentTime = HEND; fin(); };
+      hv.playbackRate = rate; hv.play().catch(() => {});
+      w = setInterval(() => { if (hv.ended || hv.currentTime >= HEND - 0.05) fin(); }, 100);
+    });
   }
   let i = 0, busy = false, raf = 0;
   const SVGNS = 'http://www.w3.org/2000/svg';
@@ -1103,6 +1193,19 @@ button{font:inherit;cursor:pointer}
     showScreen(st.s, st);
     setNarr(st);
     setSplit(!!st.split);
+    setHand(st.s === 'hand');
+    if (st.s === 'hand') {
+      const hv = $('hvid');
+      if (back) { hv.pause(); hv.currentTime = HEND; }
+      else {
+        hv.currentTime = 0;
+        const nx = $('next');
+        const arm = setInterval(() => { if (skipPlay) { nx.disabled = false; nx.textContent = '⏭ 건너뛰기'; nx.classList.add('skipping'); clearInterval(arm); } }, 100);
+        await playHand(st.hplay);
+        clearInterval(arm);
+        nx.textContent = st.next || '다음 →'; nx.classList.remove('skipping');
+      }
+    }
     if (st.s === 'game') {
       if (back) { vid.pause(); vid.currentTime = pauseAt(n); }
       else {
@@ -1156,7 +1259,8 @@ button{font:inherit;cursor:pointer}
   if (q > 0 && q < STEPS.length) {
     i = q; const st = STEPS[q]; showScreen(st.s, st); warm();
     if (st.s === 'game') vid.currentTime = pauseAt(q);
-    setSplit(!!st.split);
+    setSplit(!!st.split); setHand(st.s === 'hand');
+    if (st.s === 'hand') $('hvid').currentTime = HEND;
     setNarr(st); showMarks(st); showPanel(st);
   } else go(0);
 })();
