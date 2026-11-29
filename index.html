@@ -671,6 +671,46 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
 .dh-ex{margin:6px 0 0;padding:0 0 0 2px;list-style:none;display:flex;flex-direction:column;gap:4px}
 .dh-ex li{font-size:13.5px;color:var(--ink2);line-height:1.55;padding-left:14px;position:relative}
 .dh-ex li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green2)}
+/* CASE 01 두 데이터 맞대 보기 그림 */
+.vf{margin:6px 0 28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.vf-src{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vf-src figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.vf-src b{font-size:17px}
+.vf-src img{display:block;width:100%;height:220px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
+.vf-b img{object-position:center 45%}
+.vf-k{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 10px}
+.vf-arrow{display:flex;align-items:center;gap:10px;color:var(--green2);font-size:13px;font-weight:800}
+.vf-arrow i{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--green2),transparent)}
+.vf-arrow span{white-space:nowrap}
+.vf-arrow span::after{content:" ↓"}
+.vf-tbl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vf-h,.vf-r{display:grid;grid-template-columns:120px .85fr 1.35fr 1fr;gap:10px;align-items:center;padding:10px 14px}
+.vf-h{background:var(--paper);font-size:12.5px;font-weight:800;color:var(--ink2)}
+.vf-r{border-top:1px solid var(--line);font-size:14px}
+.vf-n{font-weight:800}
+.vf-x{color:var(--muted)}
+.vf-v{display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:var(--ink2)}
+.vf-v .mt,.vf-o .mt{width:20px;height:27px}
+.vf-hand .mt{width:19px;height:25px;margin-right:-2px}
+.vf-v.bad{color:#b4412d}
+.vf-o{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-weight:800;border-radius:10px;padding:6px 10px;font-size:13.5px}
+.vf-o.ok{background:#e6f2dc;color:#2e6b22}
+.vf-o.ph{background:var(--paper);color:var(--ink)}
+.vf-o.warn{background:#fbecd6;color:#8a5a12}
+.vf-res{display:flex;flex-direction:column;align-items:center;gap:6px;background:#17513f;color:#eef2ea;border-radius:14px;padding:16px}
+.vf-res b{font-size:20px;color:#c3e66e}
+.vf-res .vf-k{background:rgba(195,230,110,.15);color:#c3e66e}
+@media (max-width:760px){
+  .vf{padding:14px}
+  .vf-src img{height:150px}
+  .vf-h{display:none}
+  .vf-r{grid-template-columns:1fr;gap:6px}
+  .vf-r .vf-v::before{font-size:11px;font-weight:800;color:var(--muted);margin-right:6px}
+  .vf-r .vf-v:nth-child(2)::before{content:"① 판 기록"}
+  .vf-r .vf-v:nth-child(3)::before{content:"② 사진"}
+  .vf-r .vf-x{display:none}
+  .vf-res b{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -984,7 +1024,23 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
     </div>
 
     <div class="sub">
-      <div class="sub-h rv"><span class="tag">DURING THE HAND</span><h3>판 중에 적은 기록과 모델 셋의 사진 판독을 맞대 보아, 한 번 더 확인합니다</h3><p>탁자를 계속 찍는 영상으로 판 중에 네 가지를 미리 적어 둡니다. 이긴 순간에는 모델 셋이 사진 한 장을 다시 읽고, 두 결과를 맞대 봅니다. 같으면 그대로 쓰고, 다르면 판 중에 확정한 값을 쓰거나 결과 화면 맨 위에 확인할 것으로 알립니다.</p></div>
+      <div class="sub-h rv"><span class="tag">DURING THE HAND</span><h3>판 중에 적은 기록과 모델 셋의 사진 판독을 맞대 보아, 한 번 더 확인합니다</h3></div>
+      <div class="vf rv" role="img" aria-label="판 중에 적은 판 기록과 이긴 순간 사진 판독을 항목마다 맞대 보고, 고른 값으로 점수를 계산하는 그림 — 11/14 동1국">
+        <div class="vf-src">
+          <figure class="vf-a"><span class="vf-k">판 중 · 영상에서 계속</span><b>① 판 기록</b><img src="img/rec_board_final.jpg" width="938" height="851" alt="동1국 판 기록" loading="lazy"></figure>
+          <figure class="vf-b"><span class="vf-k">이긴 순간 · 모델 셋</span><b>② 사진 판독</b><img src="img/r11_win_photo.jpg" width="720" height="720" alt="동1국 이긴 순간의 탁자 사진" loading="lazy"></figure>
+        </div>
+        <div class="vf-arrow" aria-hidden="true"><i></i><span>항목마다 맞대 보기</span><i></i></div>
+        <div class="vf-tbl">
+          <div class="vf-h"><span>항목</span><span>① 판 기록</span><span>② 사진 판독</span><span>쓴 값</span></div>
+          <div class="vf-r"><span class="vf-n">손패</span><span class="vf-x">—</span><span class="vf-v vf-hand"><i class="mt" data-t="1m"></i><i class="mt" data-t="2m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="6m"></i><i class="mt" data-t="7m"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="2s"></i><i class="mt" data-t="3s"></i><i class="mt" data-t="4s"></i><i class="mt" data-t="6s"></i><i class="mt" data-t="7s"></i><i class="mt" data-t="8s"></i></span><span class="vf-o ph">② 사진 · 13장</span></div>
+          <div class="vf-r"><span class="vf-n">이긴 패 · 쏜 사람</span><span class="vf-v">동 강 끝 <i class="mt" data-t="8m"></i></span><span class="vf-v">손패가 13장 → 이긴 패 없음</span><span class="vf-o ok">론 <i class="mt" data-t="8m"></i> · 동 박듬직</span></div>
+          <div class="vf-r"><span class="vf-n">리치</span><span class="vf-v">서 · 북</span><span class="vf-v">서 · 북 눕힌 패</span><span class="vf-o ok">✓ 같음</span></div>
+          <div class="vf-r"><span class="vf-n">도라 표시패</span><span class="vf-v"><i class="mt" data-t="5m"></i> 판 중 5번 같은 답</span><span class="vf-v bad"><i class="mt" data-t="2z"></i> 잘못 읽음</span><span class="vf-o warn">⚠ 다름 → ① <i class="mt" data-t="5m"></i> + 확인 표시</span></div>
+        </div>
+        <div class="vf-arrow" aria-hidden="true"><i></i><span>고른 값으로</span><i></i></div>
+        <div class="vf-res"><span class="vf-k">점수 계산 · 코드</span><b>리치 · 핑후 · 도라 &nbsp;3판 30부 = 3,900점</b></div>
+      </div>
       <div class="dh rv" id="recPlayer">
         <div class="dh-left">
         <div class="dh-vid">
@@ -997,7 +1053,7 @@ pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
           <li><b>이긴 순간, 사진 판독과 맞대 봅니다</b><span>이 판의 결과 화면 맨 위 "확인할 것" 세 줄입니다.</span>
             <ul class="dh-ex">
               <li>손패가 13장이라, 위 자리 강 끝의 8萬으로 론이라고 봤습니다.</li>
-              <li>사진에는 눕혀 버린 패가 보이는데 기록에 없어, 선언 막대 2개를 자동으로 넣었습니다.</li>
+              <li>사진에는 눕혀 버린 패가 보이는데 점수판에 리치가 눌려 있지 않아, 선언 막대 2개를 자동으로 넣었습니다.</li>
               <li>사진은 표시패를 南으로 잘못 읽었지만, 판 중에 확정한 5萬을 썼습니다.</li>
             </ul></li>
           <li><b>버린 패는 하나도 빠뜨리지 않았습니다</b><span>처음 보는 아홉 판 <em>421 / 421장</em> · 태블릿에서 다시 읽혀도 같은 답입니다.</span></li>
