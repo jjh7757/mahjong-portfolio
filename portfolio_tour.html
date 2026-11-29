@@ -687,7 +687,7 @@ button{font:inherit;cursor:pointer}
 .bb.bme{align-self:flex-end;background:#3a2d27;color:#f6e3da}
 .bb.bot{align-self:flex-start;background:#2d3833;color:#e7efe9}
 .cmp-side .demo{position:absolute;right:20px;bottom:14px;font-size:12.5px;color:#8a776d}
-.ap{position:absolute;left:20px;right:20px;top:96px;bottom:20px;background:#211d1a;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ap{position:absolute;left:20px;right:20px;top:118px;bottom:20px;background:#211d1a;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .ap-h{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#2c2724;font-size:19px;font-weight:800;color:#f3efe8}
 .ap-h .bk{color:#a69c90}
 .ap-sum{margin:12px 16px 4px;padding:10px 12px;border-radius:10px;background:#2f3a22;color:#dfeccb;font-size:14px;opacity:0}
@@ -768,10 +768,10 @@ button{font:inherit;cursor:pointer}
             <div class="start-body">
               <div>
               <h3>자리 순서 (동 → 남 → 서 → 북)</h3>
-              <div class="field"><label>동가</label>플레이어 1<i class="kb"></i></div>
-              <div class="field"><label>남가</label>플레이어 2<i class="kb"></i></div>
-              <div class="field"><label>서가</label>플레이어 3<i class="kb"></i></div>
-              <div class="field"><label>북가</label>플레이어 4<i class="kb"></i></div>
+              <div class="field"><label>동가</label>박듬직<i class="kb"></i></div>
+              <div class="field"><label>남가</label>조성환<i class="kb"></i></div>
+              <div class="field"><label>서가</label>진준형<i class="kb"></i></div>
+              <div class="field"><label>북가</label>삿삐<i class="kb"></i></div>
               <h3 style="margin-top:18px">규칙</h3>
               <div class="chips"><em>반환점</em><span>25000</span><span class="on">✓ 30000</span></div>
               <div class="chips"><em>우마</em><span>10-5</span><span class="on">✓ 20-10</span><span>30-10</span></div>
@@ -781,10 +781,10 @@ button{font:inherit;cursor:pointer}
               <h3>카메라 쪽 자리</h3>
               <div class="cam-desc">앉은 그대로 두고, 돌리기 버튼으로 그림을 실제 자리(카메라 사진 방향)에 맞추세요.</div>
               <div class="mini">
-                <span class="s" style="left:50%;top:-20px;transform:translateX(-50%)">플레이어 1</span>
-                <span class="s" style="left:-62px;top:50%;transform:translateY(-50%)">플레이어 2</span>
-                <span class="s" style="right:-62px;top:50%;transform:translateY(-50%)">플레이어 4</span>
-                <span class="s me" style="left:50%;bottom:-20px;transform:translateX(-50%)">플레이어 3</span>
+                <span class="s" style="left:50%;top:-20px;transform:translateX(-50%)">박듬직</span>
+                <span class="s" style="left:-62px;top:50%;transform:translateY(-50%)">조성환</span>
+                <span class="s" style="right:-62px;top:50%;transform:translateY(-50%)">삿삐</span>
+                <span class="s me" style="left:50%;bottom:-20px;transform:translateX(-50%)">진준형</span>
               </div>
               <div class="cam-note">▼ 카메라 사진 아래쪽</div>
               </div>
@@ -829,15 +829,15 @@ button{font:inherit;cursor:pointer}
             </div>
           </div>
 
-          <!-- ===== 02 손패 줄 읽기(11/14 2반장 동2국, 플레이어 3) ===== -->
+          <!-- ===== 02 손패 줄 읽기(11/14 2반장 동2국, 진준형) ===== -->
           <div class="scr scr-hand" data-s="hand">
             <div class="hv-wrap">
-              <div class="lab">플레이어 3의 손패 줄 녹화 · 동2국<small>위에서 찍어서 세운 패는 등만 보입니다. 패 종류는 보이지 않습니다.</small></div>
+              <div class="lab">진준형의 손패 줄 녹화 · 동2국<small>위에서 찍어서 세운 패는 등만 보입니다. 패 종류는 보이지 않습니다.</small></div>
               <video id="hvid" src="tour/hand2.mp4" poster="tour/hand2_poster.jpg" muted playsinline preload="none"></video>
               <div class="cap">대국 뒤, 차례마다 이 영상 구간을 Claude Opus 5.5에 하나씩 맡깁니다. 장면을 골라 열고 잘라 키워 보며, 몇 번 칸을 버렸고 뽑은 패를 몇 번 칸에 넣었는지만 답합니다.</div>
             </div>
             <aside class="rec" aria-label="LLM이 읽은 매순 기록">
-              <div class="rec-h"><b>LLM이 읽은 매순 기록</b><span>동2국 · 플레이어 3</span></div>
+              <div class="rec-h"><b>LLM이 읽은 매순 기록</b><span>동2국 · 진준형</span></div>
               <div class="rec-sec"><em>손패</em><div><div class="hlab" id="hLab"></div><div class="hand13" id="hHand"></div></div></div>
               <div class="hturns" id="hTurns"></div>
               <div class="rec-foot">초록 = 그 순에 뽑아 넣은 패(빼냄) · 노랑 = 그 순에 버린 패(원래 칸으로 되돌림)</div>
@@ -851,25 +851,25 @@ button{font:inherit;cursor:pointer}
             <div class="replay">
               <img class="board" src="tour/r11_replay_board.jpg" width="693" height="728" alt="동1국 패보 마지막 장면">
               <div class="rp-side">
-                <div class="rp-sub">동1국 · 17순 · 내 자리 북 플레이어 4</div>
-                <div class="rp-ev">론 (8만) — 북 플레이어 4 ← 동 플레이어 1</div>
+                <div class="rp-sub">동1국 · 17순 · 내 자리 북 삿삐</div>
+                <div class="rp-ev">론 (8만) — 북 삿삐 ← 동 박듬직</div>
                 <div class="rp-slider"><i class="fill"></i><i class="knob"></i></div>
                 <div class="rp-ctrl"><span>|‹</span><span>«</span><span>‹</span><b>▶</b><span>›</span><span>»</span><span>›|</span></div>
                 <div class="rp-row"><span class="cnt"><em class="rp-n">0</em> / 84</span><span class="chip">느리게</span><span class="chip on">✓ 보통</span><span class="chip">빠르게</span></div>
                 <div class="rp-btn">🏆 점수 결과 보기 · 3900점</div>
                 <div class="rp-list">
-                  <div><span>78</span>동 플레이어 1 · 1삭 버림</div>
-                  <div><span>79</span>남 플레이어 2 · 8삭 버림</div>
-                  <div><span>80</span>서 플레이어 3 · 4삭 버림 (쯔모기리)</div>
-                  <div class="me"><span>81</span>북 플레이어 4 · 7삭 뽑음</div>
-                  <div class="me"><span>82</span>북 플레이어 4 · 7삭 버림 (쯔모기리)</div>
-                  <div><span>83</span>동 플레이어 1 · 8만 버림</div>
+                  <div><span>78</span>동 박듬직 · 1삭 버림</div>
+                  <div><span>79</span>남 조성환 · 8삭 버림</div>
+                  <div><span>80</span>서 진준형 · 4삭 버림 (쯔모기리)</div>
+                  <div class="me"><span>81</span>북 삿삐 · 7삭 뽑음</div>
+                  <div class="me"><span>82</span>북 삿삐 · 7삭 버림 (쯔모기리)</div>
+                  <div><span>83</span>동 박듬직 · 8만 버림</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ===== 03 복기 요약(동1국, 이긴 북 플레이어 4의 버림) ===== -->
+          <!-- ===== 03 복기 요약(동1국, 이긴 북 삿삐의 버림) ===== -->
           <div class="scr appd" data-s="summary">
             <div class="sbar">2:32 &nbsp;11월 14일 토요일<span class="r">◔ ▾ <span class="bat">73</span></span></div>
             <div class="dhead c"><span class="back">←</span><h1>복기</h1></div>
@@ -920,14 +920,14 @@ button{font:inherit;cursor:pointer}
           <!-- ===== 03 수비 판단(동1국 8 · 9순 — 앱 계산값 reviewPaifu withEngine + 화면 보정, 11-29 tool/_tmp_tour_risk.dart) ===== -->
           <div class="scr scr-x" data-s="defense">
             <div class="xleft" style="top:110px;gap:16px">
-              <div class="thr"><h4><span>서 · 플레이어 3</span>이 리치했습니다</h4>
+              <div class="thr"><h4><span>서 · 진준형</span>이 리치했습니다</h4>
                 <div class="row"><i class="tl" data-t="1z"></i><i class="tl" data-t="1s"></i><i class="tl" data-t="9s"></i><i class="tl" data-t="7s"></i><i class="tl" data-t="2p"></i><i class="tl" data-t="3p"></i><i class="tl" data-t="5z"></i><i class="tl ri gb" data-t="6m"></i></div>
                 <p>리치 선언패 6만은 <b>현물</b>입니다. 리치한 사람이 이미 버린 패라, 그 사람에게는 쏘이지 않습니다.</p></div>
-              <div class="thr"><h4><span>남 · 플레이어 2</span>도 白을 퐁했습니다</h4>
+              <div class="thr"><h4><span>남 · 조성환</span>도 白을 퐁했습니다</h4>
                 <div class="row"><i class="tl" data-t="5z"></i><i class="tl" data-t="5z"></i><i class="tl" data-t="5z"></i></div>
                 <p>가져온 묶음이 있는 자리도 위협으로 셉니다. 그래서 9순에는 6만도 "모두에게 안전" 하지 않습니다.</p></div>
               <div class="thr win"><h4><span>결과</span> — 위험을 안고 밀어서 이겼습니다</h4>
-                <p style="margin-top:0">9순에 리치하고 끝까지 버텨, 동 플레이어 1의 8만으로 론. 복기는 이런 차례를 패효율 등급에서 빼고, 위험 숫자만 보여 줍니다.</p></div>
+                <p style="margin-top:0">삿삐는 9순에 리치하고 끝까지 버텨, 동 박듬직이 버린 8만으로 론. 복기는 이런 차례를 패효율 등급에서 빼고, 위험 숫자만 보여 줍니다.</p></div>
             </div>
             <aside class="rec" aria-label="버린 패마다 쏘일 위험">
               <div class="rec-h"><b>버린 패마다 쏘일 위험</b><span>앱 계산 · %</span></div>
@@ -944,12 +944,12 @@ button{font:inherit;cursor:pointer}
           <!-- ===== 04 반장 정산(11/14 2반장 최종 — 앱 정산 화면 구성을 HTML 로, 값은 Game.settle 규칙으로 계산) ===== -->
           <div class="scr scr-fin" data-s="final">
             <div class="fin-h"><span class="bk">←</span><h1>대국 종료</h1><span>11/14 2반장</span></div>
-            <div class="fin-win"><div class="cup">🏆</div><div class="r1">1위</div><div class="nm">플레이어 3</div><div class="pt">47100점&nbsp;&nbsp;+57</div></div>
+            <div class="fin-win"><div class="cup">🏆</div><div class="r1">1위</div><div class="nm">진준형</div><div class="pt">48600점&nbsp;&nbsp;+59</div></div>
             <div class="fin-bn">
-              <div class="bn b1"><div class="bnr">1<small>위</small></div><div class="bnw"><b>플레이어 3</b><span>기동 서</span></div><span class="star">★1</span><div class="pts">47,100<em class="pos">+57</em></div></div>
-              <div class="bn b2"><div class="bnr">2<small>위</small></div><div class="bnw"><b>플레이어 2</b><span>기동 남</span></div><div class="pts">29,200<em class="pos">+9</em></div></div>
-              <div class="bn b3"><div class="bnr">3<small>위</small></div><div class="bnw"><b>플레이어 4</b><span>기동 북</span></div><div class="pts">27,600<em class="neg">-12</em></div></div>
-              <div class="bn b4"><div class="bnr">4<small>위</small></div><div class="bnw"><b>플레이어 1</b><span>기동 동</span></div><span class="tobi">토비</span><div class="pts">-3,900<em class="neg">-54</em></div></div>
+              <div class="bn b1"><div class="bnr">1<small>위</small></div><div class="bnw"><b>진준형</b><span>기동 서</span></div><span class="star">★1</span><div class="pts">48,600<em class="pos">+59</em></div></div>
+              <div class="bn b2"><div class="bnr">2<small>위</small></div><div class="bnw"><b>조성환</b><span>기동 남</span></div><div class="pts">28,700<em class="pos">+9</em></div></div>
+              <div class="bn b3"><div class="bnr">3<small>위</small></div><div class="bnw"><b>삿삐</b><span>기동 북</span></div><div class="pts">26,100<em class="neg">-14</em></div></div>
+              <div class="bn b4"><div class="bnr">4<small>위</small></div><div class="bnw"><b>박듬직</b><span>기동 동</span></div><span class="tobi">토비</span><div class="pts">-3,400<em class="neg">-53</em></div></div>
             </div>
             <div class="fin-ft"><div class="rules">시작 25000 · 반환 30000 · 우마 20-10 · 오카 20 · 오사육입</div><div class="ob fin-mv">☁ 마블리에 올리기</div><div class="fb">확인</div></div>
           </div>
@@ -958,37 +958,39 @@ button{font:inherit;cursor:pointer}
           <div class="scr scr-cmp" data-s="compare">
             <div class="cmp-side old">
               <div class="ttl">지금까지 — 1위가 휴대폰으로 직접</div>
-              <div class="sub">기록 사이트에 들어가 이름 · 점수 · 별 · 공탁금을 한 칸씩 넣습니다.</div>
+              <div class="sub">기록 사이트에 들어가 이름 · 점수 · 별을 서로 묻고 한 칸씩 넣습니다.</div>
               <div class="ph"><div class="ph-in">
                 <div class="ph-url">🔒 기록 사이트 · 대국 등록</div>
                 <div class="ph-h">대국 결과 입력</div>
-<div class="fr"><span class="w">東</span><div class="f"><i style="--d:1.6s">플레이어 1 ▾</i></div><div class="f"><i style="--d:2.3s">-3900</i></div><div class="f"><i style="--d:10.9s">0</i></div></div>
-<div class="fr"><span class="w">南</span><div class="f"><i style="--d:3.4s">플레이어 2 ▾</i></div><div class="f"><i style="--d:4.1s">29200</i></div><div class="f"><i style="--d:10.9s">0</i></div></div>
-<div class="fr"><span class="w">西</span><div class="f"><i style="--d:4.6s">플레이어 3 ▾</i></div><div class="f"><i style="--d:5.3s">47100</i></div><div class="f"><i style="--d:10.4s">1</i></div></div>
-<div class="fr"><span class="w">北</span><div class="f"><i style="--d:5.8s">플레이어 4 ▾</i></div><div class="f"><i style="--d:6.5s">27600</i></div><div class="f"><i style="--d:10.9s">0</i></div></div>
+<div class="fr"><span class="w">東</span><div class="f"><i style="--d:2.0s">박듬직 ▾</i></div><div class="f"><i style="--d:5.2s">-3400</i></div><div class="f"><i style="--d:10.9s">0</i></div></div>
+<div class="fr"><span class="w">南</span><div class="f"><i style="--d:2.4s">조성환 ▾</i></div><div class="f"><i style="--d:5.8s">28700</i></div><div class="f"><i style="--d:10.9s">0</i></div></div>
+<div class="fr"><span class="w">西</span><div class="f"><i style="--d:2.8s">진준형 ▾</i></div><div class="f"><i style="--d:6.4s">48600</i></div><div class="f"><i style="--d:10.4s">1</i></div></div>
+<div class="fr"><span class="w">北</span><div class="f"><i style="--d:3.2s">삿삐 ▾</i></div><div class="f"><i style="--d:7.0s">26100</i></div><div class="f"><i style="--d:10.9s">0</i></div></div>
                 <div class="fr"><span class="w"></span><div class="f" style="grid-column:2/4">공탁금&nbsp;<i style="--d:11.4s">0</i></div></div>
                 <div class="reg">등록</div>
               </div></div>
               <div class="chat">
-                <div class="bb bme" style="--d:.6s"><small>1위 · 플레이어 3</small>점수 불러 주세요. 플레이어 1 몇 점이에요?</div>
-                <div class="bb bot" style="--d:1.4s"><small>플레이어 1</small>마이너스 3,900요.</div>
-                <div class="bb bme" style="--d:7.2s"><small>1위 · 플레이어 3</small>별 있는 사람? 하네만 이상 난 판이요.</div>
-                <div class="bb bot" style="--d:8.4s"><small>플레이어 2</small>동4국에 플레이어 3 하네만 쯔모 했잖아요.</div>
-                <div class="bb bme" style="--d:9.6s"><small>1위 · 플레이어 3</small>아 맞다. 제 별 하나.</div>
+                <div class="bb bme" style="--d:.4s"><small>1위 · 진준형</small>이름은 목록에서 골라야 해요. 다들 사이트에 뭐로 등록돼 있어요?</div>
+                <div class="bb bot" style="--d:1.3s"><small>삿삐</small>저는 닉네임 "삿삐"로 돼 있어요.</div>
+                <div class="bb bme" style="--d:3.8s"><small>1위 · 진준형</small>점수 불러 주세요. 박듬직 님 몇 점이에요?</div>
+                <div class="bb bot" style="--d:4.6s"><small>박듬직</small>마이너스 3,400요.</div>
+                <div class="bb bme" style="--d:7.8s"><small>1위 · 진준형</small>별 있는 사람? 하네만 이상 난 판이요.</div>
+                <div class="bb bot" style="--d:8.8s"><small>조성환</small>동4국에 진준형 님 하네만 쯔모 했잖아요.</div>
+                <div class="bb bme" style="--d:9.8s"><small>1위 · 진준형</small>아 맞다. 제 별 하나.</div>
               </div>
               <div class="demo">예전 방식 재연</div>
             </div>
             <div class="cmp-side new">
               <div class="ttl">이 앱 — 버튼 한 번</div>
-              <div class="sub">대국 기록에 점수 · 별 · 공탁금이 이미 있어, 앱 안 브라우저가 한 번에 채웁니다.</div>
+              <div class="sub">이름은 회원 명단에서, 점수 · 별 · 공탁금은 대국 기록에서 가져와 앱 안 브라우저가 한 번에 채웁니다.</div>
               <div class="ap">
                 <span class="tap"></span>
                 <div class="ap-h"><span class="bk">←</span>마블리에 올리기</div>
-                <div class="ap-sum">東 플레이어 1 −3900 · 南 플레이어 2 29200 · 西 플레이어 3 47100 · 北 플레이어 4 27600 · 공탁 0</div>
-<div class="fr"><span class="w">東</span><div class="f"><i style="--d:0.60s">플레이어 1</i></div><div class="f"><i style="--d:0.66s">-3900</i></div><div class="f"><i style="--d:0.72s">0</i></div></div>
-<div class="fr"><span class="w">南</span><div class="f"><i style="--d:0.78s">플레이어 2</i></div><div class="f"><i style="--d:0.84s">29200</i></div><div class="f"><i style="--d:0.90s">0</i></div></div>
-<div class="fr"><span class="w">西</span><div class="f"><i style="--d:0.96s">플레이어 3</i></div><div class="f"><i style="--d:1.02s">47100</i></div><div class="f"><i style="--d:1.08s">1</i></div></div>
-<div class="fr"><span class="w">北</span><div class="f"><i style="--d:1.14s">플레이어 4</i></div><div class="f"><i style="--d:1.20s">27600</i></div><div class="f"><i style="--d:1.26s">0</i></div></div>
+                <div class="ap-sum">東 박듬직 −3400 · 南 조성환 28700 · 西 진준형 48600 · 北 삿삐 26100 · 공탁 0</div>
+<div class="fr"><span class="w">東</span><div class="f"><i style="--d:0.60s">박듬직</i></div><div class="f"><i style="--d:0.66s">-3400</i></div><div class="f"><i style="--d:0.72s">0</i></div></div>
+<div class="fr"><span class="w">南</span><div class="f"><i style="--d:0.78s">조성환</i></div><div class="f"><i style="--d:0.84s">28700</i></div><div class="f"><i style="--d:0.90s">0</i></div></div>
+<div class="fr"><span class="w">西</span><div class="f"><i style="--d:0.96s">진준형</i></div><div class="f"><i style="--d:1.02s">48600</i></div><div class="f"><i style="--d:1.08s">1</i></div></div>
+<div class="fr"><span class="w">北</span><div class="f"><i style="--d:1.14s">삿삐</i></div><div class="f"><i style="--d:1.20s">26100</i></div><div class="f"><i style="--d:1.26s">0</i></div></div>
                 <div class="fr"><span class="w"></span><div class="f" style="grid-column:2/4">공탁금&nbsp;<i style="--d:1.3s">0</i></div></div>
                 <div class="apdone">✓ 모든 칸이 채워졌습니다. 별은 이긴 판의 점수에서 앱이 셉니다.</div>
                 <div class="cmp-reg">등록 — 이것만 사람이 누릅니다</div>
@@ -1000,12 +1002,12 @@ button{font:inherit;cursor:pointer}
           <div class="scr light" data-s="mavely">
             <div class="sbar dark">2:33 &nbsp;11월 14일 토요일<span class="r">◔ ▾ <span class="bat">72</span></span></div>
             <div class="mv-head"><span class="back">←</span><h1>마블리에 올리기</h1><span class="mvr">⟳</span></div>
-            <div class="mv-sum" id="mv-sum"><b>東 플레이어 1 −3900 &nbsp; 南 플레이어 2 29200 &nbsp; 西 플레이어 3 47100 &nbsp; 北 플레이어 4 27600 &nbsp; 공탁 0</b><span>값을 확인하고 아래 '등록' 을 직접 누르세요.</span></div>
+            <div class="mv-sum" id="mv-sum"><b>東 박듬직 −3400 &nbsp; 南 조성환 28700 &nbsp; 西 진준형 48600 &nbsp; 北 삿삐 26100 &nbsp; 공탁 0</b><span>값을 확인하고 아래 '등록' 을 직접 누르세요.</span></div>
             <div class="mv-form">
-              <div class="mv-row"><span class="w">東</span><div class="mf name"><label>이름</label><em data-v="플레이어 1"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>−</s><em data-v="3900"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
-              <div class="mv-row"><span class="w">南</span><div class="mf name"><label>이름</label><em data-v="플레이어 2"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="29200"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
-              <div class="mv-row"><span class="w">西</span><div class="mf name"><label>이름</label><em data-v="플레이어 3"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="47100"></em></div><div class="mf star"><label>별</label><em data-v="1"></em></div></div>
-              <div class="mv-row"><span class="w">北</span><div class="mf name"><label>이름</label><em data-v="플레이어 4"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="27600"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row"><span class="w">東</span><div class="mf name"><label>이름</label><em data-v="박듬직"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>−</s><em data-v="3900"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row"><span class="w">南</span><div class="mf name"><label>이름</label><em data-v="조성환"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="28700"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
+              <div class="mv-row"><span class="w">西</span><div class="mf name"><label>이름</label><em data-v="진준형"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="48600"></em></div><div class="mf star"><label>별</label><em data-v="1"></em></div></div>
+              <div class="mv-row"><span class="w">北</span><div class="mf name"><label>이름</label><em data-v="삿삐"></em><i>▾</i></div><div class="mf score"><label>점수</label><s>＋</s><em data-v="26100"></em></div><div class="mf star"><label>별</label><em data-v="0"></em></div></div>
               <div class="mv-row last"><div class="mf dep"><label>공탁금</label><em data-v="0"></em></div><span class="pill2">후원 🎁</span><span class="pill2">역만 🏆</span></div>
               <div class="mv-row last"><span class="chk2">☑ 반환 전 점수</span><span class="reg">등록</span></div>
             </div>
@@ -1122,7 +1124,7 @@ button{font:inherit;cursor:pointer}
 
     { c:3, s:'summary', tag:'03 · AI 리뷰',
       title:'버린 패마다 등급을 매깁니다',
-      body:'이긴 플레이어 4도 동1국에서 큰 실수가 두 번 있었습니다.',
+      body:'이긴 삿삐도 동1국에서 큰 실수가 두 번 있었습니다.',
       hitSel:'.sm-go', hint:'복기 시작을 눌러 보세요', hpos:'right', hw:250, next:'복기 시작' },
 
     { c:3, s:'review', tag:'03 · AI 리뷰',
@@ -1132,7 +1134,7 @@ button{font:inherit;cursor:pointer}
 
     { c:3, s:'defense', tag:'03 · AI 리뷰 — 수비',
       title:'상대가 리치하면, 버릴 패마다 쏘일 위험을 셉니다',
-      body:'플레이어 3이 리치한 뒤의 두 차례입니다. 8순에 버린 9통은 약 7.3%, 손에 있던 6만은 모두에게 안전했습니다. 9순에는 9.6%짜리 4만으로 리치해 밀었고, 이 판을 이겼습니다.',
+      body:'진준형이 리치한 뒤, 삿삐의 두 차례입니다. 삿삐가 8순에 버린 9통은 약 7.3%였고, 손에 있던 6만은 모두에게 안전했습니다. 삿삐는 9순에 9.6%짜리 4만으로 리치해 밀었고, 이 판을 이겼습니다.',
       next:'04 기록 자동화 ▶' },
 
     { c:4, s:'final', tag:'04 · 기록 자동화',
@@ -1142,7 +1144,7 @@ button{font:inherit;cursor:pointer}
 
     { c:4, s:'compare', tag:'04 · 기록 자동화',
       title:'손으로 넣던 기록을, 앱이 한 번에 채웁니다',
-      body:'지금까지는 1위가 휴대폰으로 기록 사이트에 들어가 칸마다 직접 넣고, 별이 있었는지는 서로 기억을 맞춰 확인했습니다. 앱은 대국 기록으로 모든 칸을 채우고, 등록만 사람이 누릅니다.',
+      body:'지금까지는 1위가 휴대폰으로 기록 사이트에 들어가, 사이트에 등록된 이름과 점수를 서로 묻고 별이 있었는지 기억을 맞춰 가며 칸마다 직접 넣었습니다. 앱은 회원 명단과 대국 기록으로 모든 칸을 채우고, 등록만 사람이 누릅니다.',
       hitSel:'.cmp-reg', hint:'등록을 눌러 보세요', hpos:'above', nodim:true, next:'등록' },
 
     { c:4, s:'site', tag:'04 · 기록 자동화',
@@ -1157,7 +1159,7 @@ button{font:inherit;cursor:pointer}
 
   // 판 중 기록(11/14 2반장 동1국 — 앱 재생 기록 dart_app.json 의 칸별 처음 본 시각, 영상 0초 = 13:07:12.7)
   const REC = {"river":{"top":[["3z",36.3,0,null],["4z",62.3,0,null],["1z",86.3,0,null],["9s",114.3,0,null],["6s",144.3,0,null],["4z",164.3,0,null],["5s",192.3,0,null],["6z",222.3,0,null],["5z",266.3,0,276.3],["1s",336.3,0,null],["1s",366.3,0,null],["8p",396.3,0,null],["8p",422.3,0,null],["3s",450.3,0,null],["1p",468.3,0,null],["1s",494.3,0,null],["8m",540.3,0,null]],"left":[["4z",44.3,0,null],["2z",68.3,0,null],["1z",90.3,0,null],["2p",120.3,0,null],["2z",146.3,0,null],["1p",168.3,0,null],["9m",198.3,0,null],["9p",228.3,0,null],["9s",272.3,0,null],["4p",342.3,0,null],["7z",372.3,0,null],["8s",408.3,0,null],["4m",432.3,0,null],["3s",452.3,0,null],["5s",476.3,0,null],["8s",500.3,0,null]],"bottom":[["1z",48.3,0,null],["1s",74.3,0,null],["9s",96.3,0,null],["7s",126.3,0,null],["2p",152.3,0,null],["3p",174.3,0,null],["5z",204.3,0,null],["6m",240.3,1,null],["4p",276.3,0,null],["1m",344.3,0,null],["3z",374.3,0,null],["7p",410.3,0,null],["8s",438.3,0,null],["9m",456.3,0,null],["4p",480.3,0,null],["4s",500.3,0,null]],"right":[["9m",56.3,0,null],["1z",78.3,0,null],["1p",102.3,0,null],["1p",134.3,0,null],["6z",158.3,0,null],["2p",186.3,0,null],["4p",216.3,0,null],["9p",260.3,0,null],["4m",324.3,1,null],["7z",350.3,0,366.3],["5s",378.3,0,null],["6z",416.3,0,null],["0s",444.3,0,null],["6p",462.3,0,null],["3p",488.3,0,null],["7s",506.3,0,null]]},"melds":[{"side":"left","tiles":["5z","5z","5z"],"from":"top","t":276.3},{"side":"top","tiles":["7z","7z","7z"],"from":"right","t":366.3}],"riichi":{"bottom":240.3,"right":324.3},"dora":{"tile":"5m","t":174.4}};
-  const SIDES = [['top','동','플레이어 1'],['left','남','플레이어 2'],['bottom','서','플레이어 3'],['right','북','플레이어 4']];
+  const SIDES = [['top','동','박듬직'],['left','남','조성환'],['bottom','서','진준형'],['right','북','삿삐']];
   const NAME = Object.fromEntries(SIDES.map(x => [x[0], x[1] + ' ' + x[2]]));
   const LABEL = Object.fromEntries(SIDES.map(x => [x[0], `<b>${x[1]}</b>${x[2]}`]));
   // 패 그림: 앱과 같은 FluffyStuff riichi-mahjong-tiles(CC0) 무늬에 패 몸통을 그려 붙인 37종(tour/tiles_fl.png, 한 칸 72×96)
@@ -1190,7 +1192,7 @@ button{font:inherit;cursor:pointer}
     clearInterval(recTimer);
     if (on) { renderRec(vid.currentTime); recTimer = setInterval(() => renderRec(vid.currentTime), 120); }
   }
-  // 손패 줄 읽기(11/14 2반장 동2국 플레이어 3 — E2E B 의 차례 답 auto_h2_e2eoff__w12_131655/read/w12_d02 ~ d06(d03b = 4순) answer.json 과 최종 패보 w12_131655.json, 시각은 tour/hand2.mp4(4배속) 기준)
+  // 손패 줄 읽기(11/14 2반장 동2국 진준형 — E2E B 의 차례 답 auto_h2_e2eoff__w12_131655/read/w12_d02 ~ d06(d03b = 4순) answer.json 과 최종 패보 w12_131655.json, 시각은 tour/hand2.mp4(4배속) 기준)
   // 1단계(영상): LLM 답(칸 번호)만 뜸 · 손패 칸은 끝 손패. 2단계(영상 뒤): 7순 → 1순 거꾸로 되짚으며 패 종류를 채우고 손패를 되돌림.
   const HT = {"seg":[[2,0.0,3.85],[3,3.85,8.65],[4,8.65,16.8],[5,16.8,19.35],[6,19.35,22.3],[7,22.3,36.7]],"H":{"0":["3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s","4z"],"1":["3m","3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s"],"2":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"],"3":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"],"4":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"],"5":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"],"6":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"],"7":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},"T":{"1":{"k":13,"j":1,"d":"3m","x":"4z"},"2":{"k":5,"j":12,"d":"9p","x":"9m","p":72},"3":{"d":"5z","x":"5z","p":85},"4":{"k":13,"j":1,"d":"2m","x":"4s","p":85},"5":{"d":"9m","x":"9m","p":80},"6":{"d":"7p","x":"7p","p":88},"7":{"k":9,"j":5,"d":"4m","x":"3p","p":75,"ri":1}},"late":["2z","1p","8m","4s","5s","3z","6m"]};
   const HEND = HT.seg[HT.seg.length - 1][2];
