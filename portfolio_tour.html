@@ -520,6 +520,10 @@ button{font:inherit;cursor:pointer}
 }
 
 
+/* 결과 화면 도라 줄 둘째 칸: 뒷도라 표시패 3통(동1국 정답 — 녹화 564.5 ~ 568.5초에만) */
+.ura-fix{position:absolute;left:423px;top:227px;width:38px;height:52px;z-index:4;border-radius:5px;background:url(tour/tiles_fl.png) no-repeat 33.333% 0/3700% 100%,#f4f2ec}
+.ura-fix[hidden]{display:none}
+
 /* ---------- 판 중 기록 판(영상 왼쪽 + 기록 오른쪽) ---------- */
 .scr-game video{transition:transform .6s ease;transform-origin:0 0}
 .scr-game.split video{transform:translate(12px,180px) scale(.55)}
@@ -796,6 +800,7 @@ button{font:inherit;cursor:pointer}
           <!-- 실제 대국 녹화 -->
           <div class="scr scr-game" data-s="game">
             <video id="vid" src="tour/game1.mp4" poster="tour/game1_poster.jpg" muted playsinline preload="none"></video>
+            <i class="ura-fix" id="uraFix" hidden></i>
             <aside class="rec" id="rec" aria-label="앱이 판 중에 적는 기록">
               <div class="rec-h"><b>앱이 적는 판 기록</b><span id="recClock">동1국</span></div>
               <div class="rec-sec"><em>강</em><div class="rec-rows" id="recRiver"></div></div>
@@ -1186,6 +1191,9 @@ button{font:inherit;cursor:pointer}
     $('recRiver').innerHTML = river; $('recMeld').innerHTML = meld; $('recRiichi').innerHTML = ri; $('recDora').innerHTML = dora;
     $('recClock').textContent = `동1국 · 버린 패 ${n}장`;
   }
+  // 결과 화면(녹화 564.5 ~ 568.5초) 도라 줄 둘째 칸에 뒷도라 표시패 3통
+  const uraFix = document.getElementById('uraFix');
+  setInterval(() => { const t = vid.currentTime; uraFix.hidden = !(t >= 564.45 && t < 568.55); }, 80);
   let recTimer = 0;
   function setSplit(on) {
     document.querySelector('.scr-game').classList.toggle('split', on);
