@@ -1,0 +1,1974 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진준형 포트폴리오 — 오프라인 마작을 위한 AI</title>
+<meta name="description" content="진준형 · AI 엔지니어(에이전트) 지원. 탁자 위 카메라 한 대로 오프라인 마작의 점수 계산, 대국 기록, 복기, 전적 정리를 대신하는 1인 프로젝트">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="진준형 포트폴리오">
+<meta property="og:title" content="진준형 · AI 엔지니어(에이전트) 포트폴리오 — 오프라인 마작을 위한 AI">
+<meta property="og:description" content="탁자 위 카메라 한 대로 점수 계산 · 자동 패보 · AI 리뷰 · 기록 자동화. 직접 학습한 모델 3개와 LangGraph + LLM 에이전트, 매장 4회 방문으로 잰 1인 프로젝트입니다.">
+<meta property="og:url" content="https://jjh7757.github.io/mahjong-portfolio/">
+<meta property="og:image" content="https://jjh7757.github.io/mahjong-portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jjh7757.github.io/mahjong-portfolio/img/og.jpg">
+<meta name="theme-color" content="#0b1029">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2620'/%3E%3Crect x='14' y='8' width='36' height='48' rx='6' fill='%23fbfaf5' stroke='%23c3e66e' stroke-width='3'/%3E%3Cpath d='M32 17v30M22 25h20v12H22z' stroke='%23c2452f' stroke-width='4.5' fill='none'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --felt:#0e2620; --felt2:#13332a; --felt3:#1a4136;
+  --on:#f2f0e6; --on2:#b8c4bc; --on3:#9aaba2; --onl:rgba(242,240,230,.12);
+  --paper:#f5f3ec; --card:#ffffff; --ink:#18201c; --ink2:#46504a; --muted:#5f6963; --line:#e3e0d5; --line2:#d3cfc2;
+  --green:#17513f; --green2:#1f7054; --green-soft:#e4f1eb;
+  --lime:#c3e66e; --lime-soft:#eef6d8;
+  --red:#c2452f; --amber:#a4520a;
+  --r:16px; --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* ---------- 머리 내비 ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:60px;display:flex;align-items:center;
+  background:rgba(14,38,32,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--onl);color:var(--on)}
+.top .wrap{display:flex;align-items:center;gap:24px;width:100%}
+.brand{font-weight:800;font-size:14px;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--lime)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:13px;text-decoration:none;color:var(--on2);padding:6px 10px;border-radius:999px;white-space:nowrap;transition:.2s}
+.nav a:hover{color:var(--on)}
+.nav a.on{color:var(--felt);background:var(--lime);font-weight:700}
+.progress{position:fixed;top:60px;left:0;height:2px;width:0;background:var(--lime);z-index:51}
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px}
+.dots a{display:block;width:8px;height:8px;border-radius:50%;background:rgba(120,130,125,.45);position:relative;transition:.25s}
+.dots a.on{background:var(--green2);transform:scale(1.45)}
+.dots a span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:11px;white-space:nowrap;color:var(--ink2);
+  background:var(--card);border:1px solid var(--line);padding:2px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:.2s}
+.dots a:hover span{opacity:1}
+
+/* ---------- 공통 ---------- */
+.sec{padding:120px 0}
+.sec.dark{background:var(--felt);color:var(--on)}
+.sec.tint{background:#ece9df}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--green2);margin:0 0 18px;text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+.eyebrow i{font-style:normal;letter-spacing:0;font-weight:600;color:var(--muted);text-transform:none}
+.dark .eyebrow{color:var(--lime)} .dark .eyebrow i{color:var(--on3)}
+h2.title{font-size:clamp(28px,3.6vw,44px);line-height:1.3;font-weight:800;letter-spacing:-.035em;margin:0 0 18px}
+h2.title em,h1 em,.hl{font-style:normal;background:linear-gradient(transparent 62%,rgba(195,230,110,.55) 62%);padding:0 2px}
+.dark h2.title em,.dark .hl{background:none;color:var(--lime);padding:0}
+.lede{font-size:18px;color:var(--ink2);max-width:760px;margin:0 0 48px}
+.dark .lede{color:var(--on2)}
+h3{font-size:20px;line-height:1.4;letter-spacing:-.02em;margin:0 0 8px}
+.sub{margin-top:88px}
+.sub-h{display:flex;align-items:baseline;gap:14px;margin:0 0 22px;flex-wrap:wrap}
+.sub-h .tag{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--green);background:var(--green-soft);padding:4px 10px;border-radius:999px}
+.dark .sub-h .tag{color:var(--felt);background:var(--lime)}
+.sub-h h3{font-size:clamp(20px,2.3vw,26px);margin:0;font-weight:800}
+.sub-h p{flex-basis:100%;margin:6px 0 0;color:var(--ink2)}
+.dark .sub-h p{color:var(--on2)}
+.note{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+.dark .note{color:var(--on3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.dark .card{background:var(--felt2);border-color:var(--onl)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.big{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--green)}
+.big small{font-size:15px;font-weight:700;margin-left:3px;color:var(--ink2)}
+.dark .big{color:var(--lime)} .dark .big small{color:var(--on2)}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+.dark .card p{color:var(--on2)}
+.num-badge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:800;flex:0 0 auto}
+.dark .num-badge{background:var(--lime);color:var(--felt)}
+figure{margin:0}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.dark figcaption{color:var(--on3)}
+.shot{border-radius:12px;border:1px solid var(--line);background:#111;overflow:hidden;cursor:zoom-in}
+.shot img{width:100%;height:auto;transition:transform .4s}
+.shot:hover img{transform:scale(1.02)}
+.dark .shot{border-color:var(--onl)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);background:var(--card)}
+.dark .chip{border-color:var(--onl);background:transparent;color:var(--on2)}
+.arrow{display:grid;place-items:center;color:var(--green2);font-size:22px;font-weight:300}
+.dark .arrow{color:var(--lime)}
+
+/* ---------- 히어로 ---------- */
+.hero{min-height:100svh;padding:140px 0 80px;background:
+  radial-gradient(900px 520px at 85% 20%,rgba(42,143,110,.28),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(195,230,110,.08),transparent 60%),var(--felt);
+  color:var(--on);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--onl) 1px,transparent 1px),linear-gradient(90deg,var(--onl) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.22;font-weight:800;letter-spacing:-.045em;margin:0 0 22px}
+.hero h1 em{background:none;color:var(--lime);padding:0}
+.hero .proj{font-size:19px;color:var(--on);font-weight:600;margin:0 0 10px}
+.hero .proj b{color:var(--lime)}
+.hero .intro{color:var(--on2);font-size:16.5px;margin:0 0 28px;max-width:560px}
+.steps3{display:flex;align-items:center;gap:10px;margin:0 0 34px;flex-wrap:wrap}
+.steps3 span{font-size:12px;font-weight:800;letter-spacing:.14em;border:1px solid var(--onl);padding:7px 14px;border-radius:8px;color:var(--on)}
+.steps3 span b{color:var(--lime);margin-right:6px}
+.steps3 i{font-style:normal;color:var(--on3)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;border:1px solid var(--onl);color:var(--on);transition:.2s}
+.btn:hover{border-color:var(--lime);color:var(--lime)}
+.btn.pri{background:var(--lime);color:var(--felt);border-color:var(--lime)}
+.btn.pri:hover{background:#d3f08a;color:var(--felt)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 26px;border-top:1px solid var(--onl);padding-top:22px;font-size:13.5px}
+.facts div{display:flex;gap:12px} .facts dt{color:var(--on3);min-width:34px;font-weight:600} .facts dd{margin:0;color:var(--on2)}
+.tablet{background:#0a0d0c;border-radius:22px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);transform:rotate(-1.2deg)}
+.tablet img{border-radius:12px;cursor:zoom-in}
+.hero figcaption{color:var(--on3);margin-top:18px;transform:rotate(-1.2deg)}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:1;font-size:11px;letter-spacing:.2em;color:var(--on3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue::after{content:"";width:1px;height:34px;background:linear-gradient(var(--lime),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- 개요 카드 ---------- */
+.feat{display:flex;flex-direction:column;padding:0;overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,40,30,.12)}
+.feat .ph{aspect-ratio:16/10;overflow:hidden;background:#111}
+.feat .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.feat .bd{padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.feat .no{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--green2)}
+.feat h3{font-size:18px;margin:0}
+.pair{display:grid;gap:8px;font-size:14px;color:var(--ink2)}
+.pair div{display:grid;grid-template-columns:62px 1fr;gap:8px}
+.pair b{font-size:11.5px;color:var(--muted);font-weight:700;padding-top:2px}
+.pair .to b{color:var(--green)}
+.feat .more{margin-top:auto;font-size:13px;font-weight:700;color:var(--green)}
+
+/* ---------- 마작 설명 ---------- */
+.ctx{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.rule{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rule:first-child{padding-top:0}
+.rule h3{font-size:18px}
+.rule p{margin:0;color:var(--ink2);font-size:15px}
+.formula{display:flex;align-items:stretch;gap:10px;margin-top:14px;flex-wrap:wrap}
+.formula .f{flex:1 1 150px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink2)}
+.formula .f b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.formula .op{align-self:center;color:var(--green2);font-weight:800}
+details.glossary{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 18px}
+details.glossary summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;list-style:none;display:flex;justify-content:space-between}
+details.glossary summary::after{content:"+";color:var(--green2);font-size:18px}
+details.glossary[open] summary::after{content:"−"}
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 22px;padding:4px 0 16px;font-size:14px;color:var(--ink2)}
+.gl b{color:var(--ink)} .gl i{font-style:normal;color:var(--muted);font-size:12.5px}
+
+/* ---------- 케이스 머리 ---------- */
+.case-head{background:var(--felt);color:var(--on);padding:110px 0 90px;position:relative;overflow:hidden}
+.case-head .ghost{position:absolute;right:-10px;top:30px;font-size:clamp(160px,24vw,330px);font-weight:900;line-height:1;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(195,230,110,.22);pointer-events:none;user-select:none}
+.case-head .wrap{position:relative}
+.case-head .kick{font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--lime);margin:0 0 14px}
+.case-head .fname{font-size:15px;color:var(--on2);font-weight:600;margin:0 0 18px}
+.case-head h2{font-size:clamp(28px,3.8vw,46px);line-height:1.3;letter-spacing:-.04em;font-weight:800;margin:0 0 44px;max-width:900px}
+.case-head h2 em{font-style:normal;color:var(--lime)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.trio div{border:1px solid var(--onl);border-radius:14px;padding:20px;background:rgba(255,255,255,.03)}
+.trio b{display:block;font-size:11.5px;letter-spacing:.16em;color:var(--lime);margin-bottom:8px}
+.trio p{margin:0;color:var(--on);font-size:15.5px}
+.case-body{padding:20px 0 120px}
+
+/* ---------- 비교표 ---------- */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14.5px}
+.cmp th,.cmp td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font-size:13px;color:var(--muted);background:#faf9f5}
+.cmp thead th.me{color:var(--green);background:var(--green-soft)}
+.cmp td.me{background:#f5faf7;color:var(--ink);font-weight:600}
+.cmp td:first-child{font-weight:700;color:var(--ink2);width:110px}
+.cmp small{display:block;color:var(--muted);font-weight:400}
+
+/* ---------- 갤러리 ---------- */
+.gal-wrap{position:relative}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,560px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gal figure{scroll-snap-align:start}
+.gal .cap{display:flex;gap:10px;margin-top:12px;align-items:flex-start}
+.gal .cap b{display:block;font-size:15px;color:var(--ink)}
+.gal .cap span{font-size:14px;color:var(--ink2)}
+.gal .cap .num-badge{color:#fff;font-size:13px}
+.gal-ctl{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-bottom:14px}
+.gal-ctl small{margin-right:auto;color:var(--muted);font-size:13px}
+.gal-ctl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);cursor:pointer;font-size:16px;color:var(--ink)}
+.gal-ctl button:hover{border-color:var(--green2);color:var(--green2)}
+
+/* ---------- 흐름 ---------- */
+.vflow{display:flex;flex-direction:column;gap:10px}
+.vnode{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.vnode .lab{font-size:11px;font-weight:800;letter-spacing:.1em;text-align:center;border-radius:8px;padding:6px 0;background:var(--green);color:#fff}
+.vnode.code .lab{background:#47505a}
+.vnode h3{font-size:17px;margin:0 0 4px}
+.vnode p{margin:0;font-size:14px;color:var(--ink2)}
+.vnode p small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
+.vflow .down{text-align:center;color:var(--green2);line-height:1}
+.hflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.hflow.four{grid-template-columns:1fr auto 1fr auto 1fr auto 1fr}
+.hnode{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.dark .hnode{background:var(--felt2);border-color:var(--onl)}
+.hnode h3{font-size:16px;margin:0}
+.hnode p{margin:0;font-size:14px;color:var(--ink2)}
+.dark .hnode p{color:var(--on2)}
+.hnode .k{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--green2)}
+.dark .hnode .k{color:var(--lime)}
+.hflow.tall .shot{background:#0b0f0d}
+.hflow.tall .shot img{height:300px;object-fit:contain}
+.hnode.hi{border-color:var(--green2);box-shadow:0 0 0 3px var(--green-soft)}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.split.rev{grid-template-columns:.9fr 1.1fr}
+
+/* ---------- 전/후 ---------- */
+.before-after{display:grid;grid-template-columns:.8fr auto 1.7fr;gap:18px;align-items:stretch}
+.ba-box{border-radius:var(--r);padding:24px;border:1px solid var(--line);background:var(--card)}
+.ba-box.old{background:#f1efe8;border-style:dashed}
+.ba-box .k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--muted);margin-bottom:10px}
+.ba-box.new .k{color:var(--green2)}
+.ba-box h3{font-size:17px}
+.mini-steps{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mini-steps div{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:14px;padding:10px 12px;background:var(--paper);border-radius:10px;color:var(--ink2)}
+.mini-steps div b{color:var(--ink)}
+.mini-steps em{font-style:normal;font-weight:800;color:var(--red)}
+.mini-steps .ok{color:var(--green)}
+
+.sw-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sw{display:grid;grid-template-columns:1.15fr 1fr 18px 1fr;gap:12px;align-items:center;padding:12px 14px;background:var(--paper);border-radius:12px}
+.sw-q b{display:block;font-size:14px;color:var(--ink);line-height:1.4}
+.sw-q span{font-size:12px;color:var(--muted)}
+.sw-v small{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.sw-v b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.sw-v span{display:block;font-size:12px;color:var(--ink2);line-height:1.45}
+.sw-v.old b{color:var(--red)} .sw-v.new b{color:var(--green)}
+.sw>i{font-style:normal;color:var(--green2);font-weight:800;text-align:center}
+.sw.total{background:var(--green-soft)}
+/* ---------- 탭 ---------- */
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14.5px;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);cursor:pointer;transition:.2s}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.panel{display:none}
+.panel.on{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel h4{font-size:12px;letter-spacing:.14em;color:var(--green2);margin:0 0 8px;font-weight:800}
+.panel ul{margin:0 0 22px;padding-left:18px;color:var(--ink2);font-size:15px}
+.panel ul li{margin-bottom:4px}
+.rows{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.rows div{display:grid;grid-template-columns:76px 1fr;gap:12px;font-size:14.5px;color:var(--ink2)}
+.rows b{font-size:13px;color:var(--ink);padding-top:1px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res .card{padding:18px}
+.res .card p{font-size:13.5px;margin-top:6px}
+
+/* ---------- 작은 카드 격자 ---------- */
+.mini{display:flex;flex-direction:column;gap:10px}
+.mini h3{font-size:16.5px;margin:0}
+.mini p{font-size:14px}
+.mini .big{font-size:28px;margin-top:auto;padding-top:6px}
+.mini .big small{font-size:13px}
+.mini .cap{font-size:12.5px;color:var(--muted)}
+
+.cfig{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:4px}
+/* ---------- 방식 비교 사다리 ---------- */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+.rung{border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);position:relative}
+.rung .step{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.rung h3{font-size:17px;margin:0}
+.rung .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px}
+.rung .row b{white-space:nowrap;color:var(--red)}
+.rung .why{font-size:13px;color:var(--muted);margin-top:auto}
+.rung.win{background:var(--felt);border-color:var(--felt);color:var(--on)}
+.rung.win .step{color:var(--lime)}
+.rung.win .row{color:var(--on2);border-color:var(--onl)}
+.rung.win .row b{color:var(--lime)}
+.rung.win .why{color:var(--on3)}
+
+/* ---------- 큰 결과 판 ---------- */
+.board{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px}
+.board .card{display:flex;flex-direction:column;gap:6px}
+.board .big{font-size:44px}
+.board .lab{font-size:13px;color:var(--on3);font-weight:600}
+.costbar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:14px 0 10px}
+.costbar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--on2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.limits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.limits div{font-size:14px;color:var(--on2);border-left:2px solid var(--amber);padding:4px 0 4px 14px}
+
+/* ---------- 리뷰 ---------- */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.phones .shot{border-radius:18px;background:#000}
+.grades{display:flex;gap:6px;flex-wrap:wrap}
+.grades span{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:8px;color:#fff}
+.chk{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:16px 0}
+.chk .side{background:var(--paper);border-radius:12px;padding:14px;font-size:14px;color:var(--ink2);text-align:center}
+.chk .side b{display:block;color:var(--ink);font-size:15px}
+.match{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.match span{display:block;height:100%;background:var(--green2)}
+.bars{display:flex;align-items:flex-end;gap:28px;height:220px;padding:0 10px;border-bottom:1px solid var(--line2);margin-top:10px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.bars .b i{display:block;width:100%;max-width:90px;border-radius:10px 10px 0 0}
+.bars .b b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.bars-lab{display:flex;gap:28px;padding:10px 10px 0}
+.bars-lab span{flex:1;text-align:center;font-size:13px;color:var(--ink2)}
+.tries{display:flex;flex-direction:column;gap:10px}
+.tries div{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:14px;color:var(--ink2);align-items:start}
+.tries .x{color:var(--red);font-weight:800} .tries .o{color:var(--green);font-weight:800}
+
+/* ---------- 타임라인 ---------- */
+.tl{position:relative;margin-left:8px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--onl)}
+.tl-item{position:relative;display:grid;grid-template-columns:120px 1fr auto;gap:22px;padding:0 0 26px 36px;align-items:baseline}
+.tl-item::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--felt);border:2px solid var(--on3)}
+.tl-item.visit::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 5px rgba(195,230,110,.18)}
+.tl-item .d{font-size:clamp(20px,2.2vw,26px);font-weight:300;letter-spacing:-.02em;color:var(--on)}
+.tl-item.visit .d{color:var(--lime);font-weight:600}
+.tl-item h3{font-size:16.5px;margin:0;color:var(--on);font-weight:600}
+.tl-item h3 small{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--felt);background:var(--lime);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.tl-item .m{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tl-item .m span{font-size:12.5px;color:var(--on2);border:1px solid var(--onl);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tl-item .m span b{color:var(--lime);font-weight:700}
+.repo{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:56px}
+.repo div{border-top:1px solid var(--onl);padding-top:14px}
+.repo b{display:block;font-size:30px;font-weight:800;color:var(--on);letter-spacing:-.03em}
+.repo span{font-size:13px;color:var(--on3)}
+
+/* ---------- 일하는 방식 ---------- */
+.rule-card{display:flex;flex-direction:column;gap:14px}
+.rule-card .n{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--green2)}
+.rule-card h3{font-size:18px;margin:0}
+.evi{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink2);flex-wrap:wrap}
+.evi b{font-size:18px;color:var(--ink);font-weight:800;margin-right:4px}
+.evi .bad b{color:var(--red)}
+.evi i{font-style:normal;color:var(--green2);font-weight:800}
+
+/* ---------- 설치 설계 ---------- */
+.design-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--amber);border:1px solid rgba(164,82,10,.35);border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.cmp4{display:flex;flex-direction:column;gap:10px}
+.cmp4 .r{display:grid;grid-template-columns:120px 1fr 30px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14.5px}
+.cmp4 .r b{font-size:14.5px}
+.cmp4 .now{color:var(--muted)}
+.cmp4 .fut{color:var(--ink);font-weight:600}
+.cmp4 .r .arrow{font-size:18px}
+.cmp4 .hd{background:transparent;border:0;padding:0 18px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+
+/* ---------- 맺음 ---------- */
+.closing{text-align:center;padding:150px 0 110px}
+.closing .q{font-size:clamp(26px,3.6vw,44px);line-height:1.45;font-weight:300;letter-spacing:-.035em;margin:0 auto 64px;max-width:900px}
+.closing .q b{font-weight:800;color:var(--lime)}
+.closing .g3{text-align:left}
+.closing .end{margin:64px 0 0;color:var(--on2);font-size:17px}
+.contact{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:34px}
+footer{background:#0a1c17;color:var(--on3);font-size:12.5px;padding:22px 0;text-align:center}
+
+/* ---------- 구성도 SVG(슬라이드판에서 가져옴) ---------- */
+  
+  .archsvg .zone { fill: #fafbfb; stroke: #c3cad1; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .archsvg .zl { font-size: 13px; font-weight: 700; fill: #17513f; }
+  .archsvg .zn { font-size: 11.5px; fill: #78818a; }
+  .archsvg .nd { fill: #fff; stroke: #9aa3ab; stroke-width: 1.4; }
+  .archsvg .nd.key { fill: #e6f2ed; stroke: #17513f; stroke-width: 1.8; }
+  .archsvg .nt { font-size: 16px; font-weight: 700; fill: #1d2227; }
+  .archsvg .ns { font-size: 12.5px; fill: #47505a; }
+  .archsvg .nn { font-size: 11.5px; fill: #78818a; }
+  .archsvg .mb { fill: #f4f6f7; stroke: #c3cad1; }
+  .archsvg .mt { font-size: 13px; font-weight: 700; fill: #1d2227; }
+  .archsvg .ms { font-size: 11px; fill: #47505a; }
+  .archsvg .li circle, .archsvg .bc { fill: #17513f; }
+  .archsvg .bn { font-size: 12px; font-weight: 700; fill: #fff; text-anchor: middle; }
+  .archsvg .lt { font-size: 13.5px; fill: #1d2227; }
+  .archsvg .ar { fill: none; stroke: #47505a; stroke-width: 1.6; }
+  .archsvg .ar.g { stroke: #17513f; stroke-width: 2.2; }
+  .archsvg .al { font-size: 12px; fill: #47505a; paint-order: stroke; stroke: #fafbfb; stroke-width: 4px; stroke-linejoin: round; }
+.archsvg,.ag-map{width:100%;height:auto;display:block;font-family:inherit}
+
+/* ---------- 그림 확대 ---------- */
+dialog.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
+dialog.lb::backdrop{background:rgba(6,14,11,.86);backdrop-filter:blur(6px)}
+dialog.lb .in{background:#fff;border-radius:14px;padding:10px;max-height:92vh;overflow:auto}
+dialog.lb img{max-height:84vh;width:auto;margin:auto}
+dialog.lb svg{width:min(1200px,90vw);height:auto;display:block}
+dialog.lb p{margin:8px 6px 2px;font-size:13.5px;color:var(--ink2);max-width:900px}
+dialog.lb button{position:fixed;top:18px;right:22px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
+.zoomable{cursor:zoom-in}
+
+/* ---------- 나타나기 ---------- */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.scroll-cue::after{animation:none}}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width:980px){
+  .hero .wrap,.ctx,.split,.split.rev,.panel.on{grid-template-columns:1fr}
+  .g4,.board,.ladder{grid-template-columns:repeat(2,1fr)}
+  .repo{grid-template-columns:repeat(3,1fr)}
+  .dots{display:none}
+  .hflow,.hflow.four{grid-template-columns:1fr}
+  .hflow .arrow,.hflow.four .arrow{transform:rotate(90deg)}
+  .before-after{grid-template-columns:1fr}
+  .before-after .arrow{transform:rotate(90deg)}
+}
+@media (max-width:720px){
+  .sec{padding:84px 0} .case-head{padding:84px 0 64px}
+  .g2,.g3,.g4,.trio,.board,.ladder,.limits,.phones,.res,.gl,.facts{grid-template-columns:1fr}
+  .repo{grid-template-columns:repeat(2,1fr)}
+  .tl-item{grid-template-columns:1fr;gap:4px}
+  .tl-item .m{justify-content:flex-start}
+  .cmp4 .r{grid-template-columns:1fr}
+  .sw{grid-template-columns:1fr 18px 1fr}
+  .sw-q{grid-column:1/-1}
+  .cmp4 .r .arrow{transform:rotate(90deg);justify-self:start}
+  .cmp4 .hd{display:none}
+  .cmp{font-size:13px} .cmp th,.cmp td{padding:10px} .cmp td:first-child{width:auto}
+  .brand{font-size:12px}
+  .phones{grid-template-columns:repeat(3,1fr);gap:10px}
+}
+
+/* ---------- 인쇄 ---------- */
+@media print{
+  .top,.progress,.dots,.scroll-cue,.gal-ctl,.tabs{display:none!important}
+  .js .rv{opacity:1;transform:none}
+  .hero{min-height:auto;padding:60px 0}
+  .sec{padding:56px 0} .case-head{padding:56px 0 46px}
+  .panel{display:grid!important;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;break-inside:avoid}
+  .gal{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);overflow:visible}
+  .card,.vnode,.hnode,.rung,figure,.tl-item,.cmp4 .r{break-inside:avoid}
+  .sub-h{break-after:avoid}
+  details.glossary .gl{display:grid}
+}
+
+/* ---------- 맨 위 체험(앱 체험 페이지를 끼워 넣음) ---------- */
+.tour-sec{background:#0e2620}
+.tour-frame{display:block;width:100%;height:100vh;border:0;background:#0e2620}
+.top{transition:transform .35s ease}
+.top.away{transform:translateY(-100%)}
+.progress.away,.dots.away{opacity:0;pointer-events:none}
+.dots{transition:opacity .3s}
+
+
+/* ---------- CASE 03 실제 예시(수비) ---------- */
+.mt{display:inline-block;flex:0 0 auto;width:26px;height:35px;background:url(tour/tiles_fl.png) no-repeat;background-size:3700% 100%;vertical-align:middle}
+.c3x{background:var(--felt);color:var(--on);border-radius:24px;padding:32px}
+.c3x .xnote{margin:16px 0 0;font-size:13.5px;color:var(--on3)}
+.c3x .dz{display:grid;grid-template-columns:.85fr 1.6fr;gap:18px}
+.c3x .thr{background:var(--felt2);border:1px solid var(--onl);border-radius:16px;padding:16px;margin-bottom:12px}
+.c3x .thr h4{margin:0 0 10px;font-size:16px}
+.c3x .thr h4 span{color:#ff9a86}
+.c3x .thr .row{display:flex;gap:3px;align-items:flex-end;flex-wrap:wrap}
+.c3x .thr .mt.ri{transform:rotate(90deg);margin:0 6px}
+.c3x .thr .mt.gb{filter:drop-shadow(0 0 3px #6fd07f) drop-shadow(0 0 3px #6fd07f)}
+.c3x .thr p{margin:10px 0 0;font-size:14px;color:var(--on2)}
+.c3x .thr p b{color:#6fd07f}
+.c3x .rk{background:var(--felt2);border:1px solid var(--onl);border-radius:16px;padding:16px;margin-bottom:12px}
+.c3x .rk h4{margin:0 0 12px;font-size:16px;display:flex;gap:10px;align-items:baseline}
+.c3x .rk h4 small{font-size:13.5px;color:var(--on2);font-weight:500}
+.c3x .rkrow{display:flex;gap:4px;overflow-x:auto;padding-top:6px}
+.c3x .rkt{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:32px}
+.c3x .rkt .mt{width:30px;height:40px}
+.c3x .rkbar{width:26px;height:5px;border-radius:3px}
+.c3x .rkt em{font-style:normal;font-size:12px;font-weight:800;white-space:nowrap}
+.c3x .rkt.ract .mt{filter:drop-shadow(0 0 3px #e8c780) drop-shadow(0 0 2px #e8c780);transform:translateY(-4px)}
+.c3x .rkt.rbest .mt{filter:drop-shadow(0 0 3px #6fd07f) drop-shadow(0 0 2px #6fd07f)}
+.c3x .rkline{margin-top:12px;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.c3x .rkline .y{color:#e8c780;font-weight:800} .c3x .rkline .g{color:#6fd07f;font-weight:800}
+@media (max-width:980px){.c3x .dz{grid-template-columns:1fr}}
+@media (max-width:720px){.c3x{padding:16px}.c3x .rkrow{flex-wrap:wrap}}
+.c3x .dz>div{min-width:0}
+
+
+/* ---------- CASE 02 거꾸로 되짚기(본문) ---------- */
+.bkc{display:flex;flex-direction:column;gap:10px}
+.bk-r{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;background:var(--felt2);border:1px solid var(--onl);border-radius:14px;padding:12px 14px}
+.bk-r>b{font-size:15px;color:var(--on)}
+.bk-r>b small{display:block;font-size:12.5px;color:var(--on2);font-weight:500;margin-top:2px}
+.bk-r .q{font-size:14px;color:#f4d590;font-weight:700;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.bk-r .q span{color:var(--on2);font-weight:500}
+.bk-r .q .mt{width:22px;height:29px}
+.bk-h{display:flex;gap:2px;flex-wrap:wrap}
+.bk-h .mt{width:28px;height:38px}
+.bk-h .mt.in{filter:drop-shadow(0 0 3px #e8c780) drop-shadow(0 0 2px #e8c780)}
+.bk-r.end{border-color:var(--lime)}
+.bk-skip{font-size:13.5px;color:var(--on3);padding:0 14px}
+.bk-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--on2);margin-top:12px}
+.bk-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:720px){.bk-r{grid-template-columns:1fr}.bk-h .mt{width:22px;height:30px}}
+
+/* ---------- 11-29 검토 반영 ---------- */
+.brand{letter-spacing:.02em;font-size:15px}
+.hero .eyebrow{color:var(--lime)} .hero .eyebrow i{color:var(--on2)}
+.hero .stack{font-size:14px;color:var(--on2);margin:0 0 28px;max-width:600px;border-left:2px solid var(--lime);padding-left:12px}
+.hero .btns a[href^="mailto"]{white-space:nowrap}
+/* 키보드 초점 */
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.sec:not(.dark) :focus-visible,.case-body :focus-visible{outline-color:var(--green)}
+/* 작은 글씨 하한 12px */
+.dots a span,.sub-h .tag,.pair b,.vnode .lab,.hnode .k,.rung .step,.sw-v small,.ba-box .k,.trio b,.tl-item h3 small,.scroll-cue{font-size:12px}
+.sw-q span,.sw-v span{font-size:12.5px}
+/* 모바일 메뉴 */
+.menu-btn{display:none;margin-left:auto;font:inherit;font-size:14px;font-weight:700;color:var(--on);background:transparent;border:1px solid var(--onl);border-radius:999px;padding:7px 14px;cursor:pointer}
+.menu-btn span{margin-left:4px;color:var(--lime)}
+/* 구성도: 좁은 화면에서는 옆으로 밀어 보기 */
+.dia-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dia-hint{display:none;font-size:13px;color:var(--muted);margin:0 0 10px}
+/* 일하는 방식 요약(개요 바로 아래) */
+.how3{margin-top:56px}
+.how3-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.how3-h h3{margin:0;font-size:clamp(19px,2vw,23px);font-weight:800}
+.how3-h a{font-size:14px;font-weight:700;color:var(--green);text-decoration:none;margin-left:auto}
+.how3 .rule-card{padding:20px}
+.how3 .rule-card h3{font-size:16.5px}
+.how3{scroll-margin-top:80px}
+.how3-lede{margin:-8px 0 18px;color:var(--ink2);font-size:15px}
+.how3 .rule-card p{font-size:14.5px;line-height:1.6}
+/* 코드 한 토막 */
+pre.code{margin:0;background:#0b1512;color:#d8e6dd;border-radius:12px;padding:16px 18px;font:13px/1.6 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-x:auto;white-space:pre}
+pre.code .c{color:#8fb3a3} pre.code .k{color:#c3e66e} pre.code .s{color:#e8c780}
+.model-chip{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);margin-left:6px;vertical-align:2px;white-space:nowrap}
+.dark .model-chip{background:rgba(195,230,110,.16);color:var(--lime)}
+.code-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.code-links a{font-size:13.5px;font-weight:700;color:var(--green);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;background:var(--card)}
+.code-links a:hover{border-color:var(--green2)}
+@media (max-width:720px){
+  .menu-btn{display:inline-block}
+  .top .wrap{gap:12px}
+  .nav{display:none;position:fixed;top:60px;left:0;right:0;flex-direction:column;gap:2px;padding:10px 16px 16px;
+    background:rgba(14,38,32,.97);border-bottom:1px solid var(--onl);max-height:calc(100vh - 60px);overflow-y:auto}
+  .nav.open{display:flex}
+  .nav a{font-size:16px;padding:12px 14px;border-radius:10px}
+  .dia-hint{display:block}
+  .dia-scroll .archsvg{min-width:900px}
+  .dia-scroll .ag-map{min-width:700px}
+  .dia-scroll.card{padding:14px!important}
+}
+/* 판 중 기록(체험 4번째 장면과 같은 구성) */
+.dh{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:22px;align-items:start}
+.dh-vid{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#0e1a16;aspect-ratio:16/10}
+.dh-vid video{display:block;width:100%;height:100%;object-fit:cover}
+.dh-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:999px;background:#c3e66e;color:#0e2620;font:inherit;font-size:16px;font-weight:800;padding:12px 22px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);line-height:1.3}
+.dh-play small{display:block;font-size:12px;font-weight:600;opacity:.75}
+.dh-play[hidden]{display:none}
+.dh-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
+.dh-bar i{display:block;height:100%;width:0;background:#c3e66e}
+.dh-rec{background:#16211d;border:2px solid #2e4a40;border-radius:16px;padding:16px;color:#eef2ea;display:flex;flex-direction:column;gap:14px}
+.dh-h{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #2e4a40;padding-bottom:8px}
+.dh-h b{font-size:18px}
+.dh-h span{margin-left:auto;font-size:13.5px;color:#c3e66e;font-weight:700}
+.dh-sec{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:start}
+.dh-sec>em{font-style:normal;font-size:14px;font-weight:800;color:#c3e66e;padding-top:4px;border-right:3px solid #2e4a40;min-height:100%}
+.dh-rows{display:flex;flex-direction:column;gap:6px}
+.dh-row{display:grid;grid-template-columns:58px 1fr;gap:6px;align-items:start}
+.dh-row>small{font-size:12px;color:#a9b8b0;line-height:1.25;white-space:nowrap}
+.dh-row>small b{display:block;font-size:14px;color:#eef2ea}
+.dh-tls{display:flex;flex-wrap:wrap;gap:2px;min-height:28px;align-items:flex-end}
+.dh-t{flex:0 0 auto;display:block;width:20px;height:27px;background:url(tour/tiles_fl.png) no-repeat;background-size:3700% 100%}
+.dh-t.ri{transform:rotate(90deg);margin:0 4px;filter:drop-shadow(0 0 2px #c3e66e) drop-shadow(0 0 1px #c3e66e)}
+.dh-t.gone{opacity:.28}
+.dh-t.new{animation:dhnew .9s ease}
+.dh-t.ri.new{animation:none}
+@keyframes dhnew{0%{transform:translateY(-6px);filter:drop-shadow(0 0 4px #c3e66e)}100%{transform:none;filter:none}}
+.dh-meld{display:flex;align-items:center;gap:2px}
+.dh-meld i.from{font-style:normal;font-size:12px;color:#a9b8b0;margin-left:8px}
+.dh-none{font-size:13px;color:#7d8f86;padding-top:4px}
+.dh-rch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dh-rch div{border:2px solid #3a5248;border-radius:9px;padding:5px 3px;text-align:center;font-size:12px;color:#8fa39a;transition:.35s}
+.dh-rch div b{display:block;font-size:13px;color:#c9d4cd}
+.dh-rch div.on{background:#c3e66e;border-color:#c3e66e;color:#0e2620}
+.dh-rch div.on b{color:#0e2620}
+.dh-dora{display:flex;align-items:center;gap:10px;font-size:13px;color:#a9b8b0}
+.dh-foot{margin-top:auto;font-size:12px;color:#7d8f86;line-height:1.45}
+.dh-left{display:flex;flex-direction:column;gap:16px}
+.dh-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:dhn}
+.dh-notes>li{counter-increment:dhn;position:relative;padding-left:38px;display:flex;flex-direction:column;gap:3px}
+.dh-notes>li::before{content:counter(dhn);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--green2);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.dh-notes b{font-size:15.5px;color:var(--ink)}
+.dh-notes span{font-size:14px;color:var(--ink2);line-height:1.6}
+.dh-notes em{font-style:normal;font-weight:800;color:var(--green2);font-size:16px}
+@media (max-width:900px){.dh{grid-template-columns:1fr}}
+/* CASE 01 판 기록 카드 넷 */
+.rec4 .card{display:flex;flex-direction:column;gap:8px}
+.rec4 .card h3{font-size:16.5px;margin:0}
+.rec4 .card p{font-size:14px;line-height:1.6}
+.rec4-t{display:flex;align-items:center;gap:3px;min-height:40px}
+.rec4-t b{color:var(--green2);margin:0 4px}
+.rec4-ri{transform:rotate(90deg);margin:0 8px}
+.rec4-more{margin:18px 0 0;font-size:15px}
+.rec4-more a{color:var(--green);font-weight:700;text-decoration:none}
+@media (max-width:900px){.rec4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.rec4{grid-template-columns:1fr}}
+/* CASE 02 패보 = ① + ② */
+.pf-eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin:4px 0 30px}
+.pf-eq>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.pf-eq>div.hi{border-color:var(--green2);box-shadow:0 0 0 2px var(--green-soft)}
+.pf-eq b{font-size:16px}
+.pf-eq span{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.pf-eq>i{font-style:normal;font-size:24px;font-weight:800;color:var(--green2);align-self:center}
+@media (max-width:900px){.pf-eq{grid-template-columns:1fr}.pf-eq>i{justify-self:center}}
+.dh-step{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;margin:30px 0 0}
+.dh-step span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green2);color:#fff;font-size:15px}
+.dh-step + .dh{margin-top:14px}
+.hd-vid{aspect-ratio:904/400}
+.hd-lab{font-size:12.5px;color:#c3e66e;font-weight:700;margin:2px 0 6px}
+.hd-hand{display:flex;gap:2px;flex-wrap:nowrap}
+.hd-hand .dh-t{transition:transform .35s ease,opacity .35s ease,filter .35s ease}
+.hd-hand .dh-t.out{transform:translateY(-12px);opacity:.35;filter:drop-shadow(0 0 4px #c3e66e)}
+.hd-hand .dh-t.in{animation:hdin .7s ease both;filter:drop-shadow(0 0 3px #e8c780) drop-shadow(0 0 3px #e8c780)}
+@keyframes hdin{0%{transform:translateY(-16px);opacity:0}100%{transform:none;opacity:1}}
+.dh-t.qm{width:18px;height:24px;background:#2a3a33;border:1px dashed #5d7268;border-radius:3px}
+.hd-turns{display:flex;flex-direction:column;gap:4px}
+.hd-t{display:grid;grid-template-columns:54px 1fr;gap:6px;align-items:center;padding:4px 8px;border-radius:9px;background:#1c2a25}
+.hd-t.new{animation:hdnew .8s ease}
+@keyframes hdnew{0%{background:#3d5a2a}100%{background:#1c2a25}}
+.hd-t>b{font-size:14px;color:#eef2ea}
+.hd-t .q{font-size:12.5px;color:#e8c780;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hd-t .r{display:flex;align-items:center;gap:5px;font-size:12px;color:#a9b8b0;margin-top:2px;flex-wrap:wrap}
+.hd-t .q .dh-t,.hd-t .r .dh-t{width:17px;height:23px}
+.hd-t .r1{display:inline-flex;gap:2px;margin-left:4px;vertical-align:middle}
+.hd-t .wait{color:#7d8f86;font-size:12px}
+.hd-t .tag{font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:4px;background:#c3e66e;color:#0e2620}
+.hd-t.now{background:#22352d;border:1px solid #c3e66e}
+.hd-t.now .q{color:#c3e66e}
+@media (max-width:520px){.hd-hand .dh-t{width:17px;height:23px}}
+/* CASE 01 2차 검증 */
+.vx{display:grid;grid-template-columns:1fr auto 1fr auto 1.2fr;gap:12px;align-items:stretch;margin:0 0 18px}
+.vx>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.vx>div.hi{border-color:var(--green2);box-shadow:0 0 0 2px var(--green-soft)}
+.vx b{font-size:16px}
+.vx span{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.vx>i{font-style:normal;font-size:24px;font-weight:800;color:var(--green2);align-self:center}
+@media (max-width:900px){.vx{grid-template-columns:1fr}.vx>i{justify-self:center}}
+.vx-ex{margin-top:18px;background:var(--paper);border-radius:14px;padding:16px 18px}
+.vx-ex>b{display:block;font-size:14.5px;margin-bottom:8px}
+.vx-ex ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.vx-ex li{font-size:14px;color:var(--ink2);line-height:1.55;display:flex;gap:10px;align-items:baseline}
+.vx-ex li span{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:999px;padding:1px 9px}
+/* CASE 02 ① 판 기록 그림 + 패보로 가져가는 것 */
+.pfrec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+.pfrec-img{position:relative;margin:0 0 0 16px}
+.pfrec-img img{display:block;width:100%;height:auto;border-radius:16px}
+.pfrec-b{position:absolute;left:1.5%;width:97%;border:2px solid #c3e66e;border-radius:10px;box-shadow:0 0 0 3px rgba(195,230,110,.18)}
+.pfrec-b span{position:absolute;left:-28px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#c3e66e;color:#0e2620;font-size:13px;font-weight:800;display:grid;place-items:center}
+.pfrec-lead{margin:0 0 14px;font-size:15px;color:var(--ink2);line-height:1.65}
+.pfrec-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:pfr}
+.pfrec-list li{counter-increment:pfr;position:relative;padding-left:36px;display:flex;flex-direction:column;gap:3px}
+.pfrec-list li::before{content:counter(pfr);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#c3e66e;color:#0e2620;font-size:13px;font-weight:800;display:grid;place-items:center}
+.pfrec-list b{font-size:15.5px}
+.pfrec-list span{font-size:14px;color:var(--ink2);line-height:1.6}
+.pfrec-num{margin:16px 0 0;font-size:14px;color:var(--ink2)}
+.pfrec-num em{font-style:normal;font-weight:800;color:var(--green2);font-size:16px}
+@media (max-width:900px){.pfrec{grid-template-columns:1fr}}
+.dh-why{margin:6px 0 0;font-size:12px;line-height:1.5;color:#9fb3a9;padding-left:10px;border-left:2px solid #3a5248}
+.dh-ex{margin:6px 0 0;padding:0 0 0 2px;list-style:none;display:flex;flex-direction:column;gap:4px}
+.dh-ex li{font-size:13.5px;color:var(--ink2);line-height:1.55;padding-left:14px;position:relative}
+.dh-ex li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green2)}
+/* CASE 01 두 데이터 맞대 보기 그림 */
+.vf{margin:6px 0 28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.vf-src{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.vf-src figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.vf-src b{font-size:17px}
+.vf-src img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.vf-ph{position:relative;width:100%}
+.vf-hl{position:absolute;border:3px solid #c3e66e;border-radius:8px;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 14px rgba(195,230,110,.8)}
+.vf-hl-t{position:absolute;transform:translateX(-62%);margin-top:6px;background:#c3e66e;color:#0e2620;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.vf-k{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 10px}
+.vf-arrow{display:flex;align-items:center;gap:10px;color:var(--green2);font-size:13px;font-weight:800}
+.vf-arrow i{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--green2),transparent)}
+.vf-arrow span{white-space:nowrap}
+.vf-arrow span::after{content:" ↓"}
+.vf-tbl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vf-h,.vf-r{display:grid;grid-template-columns:120px .85fr 1.35fr 1fr;gap:10px;align-items:center;padding:10px 14px}
+.vf-h{background:var(--paper);font-size:12.5px;font-weight:800;color:var(--ink2)}
+.vf-r{border-top:1px solid var(--line);font-size:14px}
+.vf-n{font-weight:800}
+.vf-x{color:var(--muted)}
+.vf-v{display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:var(--ink2)}
+.vf-v .mt,.vf-o .mt{width:20px;height:27px}
+.vf-hand .mt{width:19px;height:25px;margin-right:-2px}
+.vf-v.bad{color:#b4412d}
+.vf-o{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-weight:800;border-radius:10px;padding:6px 10px;font-size:13.5px}
+.vf-o.ok{background:#e6f2dc;color:#2e6b22}
+.vf-o.ph{background:var(--paper);color:var(--ink)}
+.vf-o.warn{background:#fbecd6;color:#8a5a12}
+.vf-res{display:flex;flex-direction:column;align-items:center;gap:6px;background:#17513f;color:#eef2ea;border-radius:14px;padding:16px}
+.vf-res b{font-size:20px;color:#c3e66e}
+.vf-res .vf-k{background:rgba(195,230,110,.15);color:#c3e66e}
+@media (max-width:760px){
+  .vf{padding:14px}
+  .vf-h{display:none}
+  .vf-r{grid-template-columns:1fr;gap:6px}
+  .vf-r .vf-v::before{font-size:11px;font-weight:800;color:var(--muted);margin-right:6px}
+  .vf-r .vf-v:nth-child(2)::before{content:"① 판 기록"}
+  .vf-r .vf-v:nth-child(3)::before{content:"② 사진"}
+  .vf-r .vf-x{display:none}
+  .vf-res b{font-size:17px}
+}
+/* CASE 02 패보 정답 만들기 */
+.gt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.gt-shot{margin:0}
+.gt-shot figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55}
+.gt-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:gts}
+.gt-steps>li{counter-increment:gts;position:relative;padding-left:38px;display:flex;flex-direction:column;gap:4px}
+.gt-steps>li::before{content:counter(gts);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--green2);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.gt-steps b{font-size:15.5px}
+.gt-steps span{font-size:14px;color:var(--ink2);line-height:1.65}
+.gt-num{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.gt-num>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.gt-num b{font-size:28px;font-weight:800;color:var(--green2);letter-spacing:-.02em}
+.gt-num b small{font-size:14px;color:var(--ink2);margin-left:4px;font-weight:700}
+.gt-num span{font-size:13.5px;color:var(--ink2)}
+@media (max-width:900px){.gt{grid-template-columns:1fr}.gt-num{grid-template-columns:1fr}}
+.rs-left{display:flex;flex-direction:column;gap:22px}
+.rs-left figure{margin:0}
+.rs-links{margin:6px 0 0}
+.rs-links .btn{color:var(--ink);border-color:var(--line);background:var(--card)}
+.rs-links .btn:hover{border-color:var(--green2);color:var(--green)}
+.rs-links .btn.pri{background:var(--lime);color:var(--felt);border-color:var(--lime)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&display=swap">
+<link rel="stylesheet" href="mjs_theme.css">
+<!-- 작혼 결과 화면 풍 테마(11-29 적용) — 원본 색은 _removed/before_mjs1129_*.html -->
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#tour">진준형 <b>·</b> AI 엔지니어 포트폴리오</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">메뉴 <span aria-hidden="true">☰</span></button>
+    <nav class="nav" id="siteNav" aria-label="섹션">
+      <a href="#tour">체험</a>
+      <a href="#overview">개요</a>
+      <a href="#case1">점수 계산</a>
+      <a href="#case2">패보 에이전트</a>
+      <a href="#case3">AI 리뷰</a>
+      <a href="#case4">기록 자동화</a>
+      <a href="#journey">과정</a>
+      <a href="#next">설치 설계</a>
+    </nav>
+  </div>
+</header>
+<div class="progress" id="progress"></div>
+<nav class="dots" id="dots" aria-hidden="true"></nav>
+
+<main>
+
+<!-- 00 체험: 앱 첫 화면부터 눌러 가며 따라가기 -->
+<section class="tour-sec" id="tour" data-dot="체험">
+  <iframe class="tour-frame" id="tourFrame" src="portfolio_tour.html?embed=1" title="앱 체험 — 대국 시작부터 기록 자동화까지" allow="autoplay"></iframe>
+</section>
+
+<!-- 00 인사 -->
+<section class="hero" id="hello" data-dot="인사">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">진준형 <i>· AI 엔지니어(에이전트) 지원 · 1인 프로젝트 2026.10.22 ~ 11.27 (완료)</i></p>
+      <h1>사람이 손으로 하던 일을,<br><em>재 보고 고쳐 가며</em><br>AI로 바꿉니다.</h1>
+      <p class="proj"><b>오프라인 마작을 위한 AI</b> — 탁자 위 카메라 한 대로 점수 계산, 대국 기록, 복기까지</p>
+      <p class="stack">Python · PyTorch(YOLO · MobileNetV3 · Transformer) · ONNX Runtime · Flutter · FastAPI · PostgreSQL · LangGraph · Claude / Gemini API · AWS · GitHub Actions</p>
+      <div class="btns">
+        <a class="btn pri" href="https://youtu.be/4LbvlWbvBe0" target="_blank" rel="noopener">▶ 매장 실제 대국 영상</a>
+        <a class="btn" href="https://github.com/jjh7757/mahjong_calc" target="_blank" rel="noopener">GitHub · 앱과 개발 기록</a>
+        <a class="btn" href="https://github.com/jjh7757/mahjong-recognizer" target="_blank" rel="noopener">GitHub · 판독 서버</a>
+        <a class="btn" href="https://mahjong.ai-agent-develop.cloud/records/" target="_blank" rel="noopener">대국 기록 사이트</a>
+        <a class="btn" href="mailto:junhyeong7757@gmail.com">✉ junhyeong7757@gmail.com</a>
+      </div>
+      <dl class="facts">
+        <div><dt>형태</dt><dd>1인 프로젝트 · 37일, 완료</dd></div>
+        <div><dt>현장</dt><dd>매장 방문 4회, 손님이 낀 실제 대국에서 측정</dd></div>
+        <div><dt>시험</dt><dd>자동 시험 앱 1,767개 · 서버 636개</dd></div>
+        <div><dt>기록</dt><dd>문제·해결 기록 88항목 · 측정표 388개</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <div class="tablet"><img src="img/scr_live.jpg" width="1100" height="614" alt="대국 중 태블릿 화면" data-cap="11/14 매장 대국 중의 태블릿 화면입니다. 탁자 위 약 80cm에 거치한 휴대폰의 영상 위에 네 사람 점수가 겹쳐 보입니다."></div>
+      <figcaption>11/14 매장 대국 중의 태블릿 화면입니다. 탁자 위 약 80cm에 거치한 휴대폰의 영상 위에 네 사람 점수가 겹쳐 보입니다.</figcaption>
+    </figure>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<!-- 01 개요 -->
+<section class="sec" id="overview" data-dot="개요">
+  <div class="wrap">
+    <p class="eyebrow rv">Overview <i>· 기능 네 가지</i></p>
+    <h2 class="title rv">사람이 손으로 하던 <em>네 가지 일</em>을 앱이 대신합니다</h2>
+    <p class="lede rv">점수 계산에서 시작해, 그때 찍던 영상으로 기록을 만들고, 그 기록 위에 복기와 전적 관리를 올렸습니다. 실제 패 사진 0장에서 시작해 마작 카페를 네 번 오가며 만들고 쟀습니다.</p>
+    <div class="grid g4">
+      <a class="card feat rv" href="#case1">
+        <div class="ph"><img src="img/scr_result2.jpg" width="1100" height="614" alt="점수 계산 결과 화면"></div>
+        <div class="bd"><span class="no">CASE 01</span><h3>오프라인 마작 점수 자동 계산기</h3>
+          <div class="pair"><div><b>사람</b><span>이긴 사람이 자기 점수를 직접 계산합니다.</span></div><div class="to"><b>앱</b><span>탁자 사진 한 장으로 손패와 탁자 상태를 읽어 점수를 계산하고 대국 기록에 반영합니다.</span></div></div>
+          <span class="more">자세히 →</span></div>
+      </a>
+      <a class="card feat rv" href="#case2">
+        <div class="ph"><img src="img/pf_replay_crop.jpg" width="760" height="482" alt="패보 재생 화면"></div>
+        <div class="bd"><span class="no">CASE 02</span><h3>패보 자동 생성 에이전트</h3>
+          <div class="pair"><div><b>사람</b><span>오프라인 대국은 끝나면 기록이 남지 않습니다.</span></div><div class="to"><b>앱</b><span>버린 패는 앱이 판 중에 적고, 손패의 변화는 대국 뒤 영상에서 LLM 에이전트가 복원합니다.</span></div></div>
+          <span class="more">자세히 →</span></div>
+      </a>
+      <a class="card feat rv" href="#case3">
+        <div class="ph"><img src="img/rv_review_land.jpg" width="1750" height="984" alt="복기 화면"></div>
+        <div class="bd"><span class="no">CASE 03</span><h3>패보 AI 리뷰</h3>
+          <div class="pair"><div><b>사람</b><span>잘 치는 사람이 옆에서 봐 주지 않으면 복기할 수 없습니다.</span></div><div class="to"><b>앱</b><span>버린 패 하나하나를 평가해 등급을 매기고, 수비 판단을 붙입니다.</span></div></div>
+          <span class="more">자세히 →</span></div>
+      </a>
+      <a class="card feat rv" href="#case4">
+        <div class="ph"><img src="img/mavely_fill.jpg" width="1920" height="760" alt="기록 사이트 자동 입력 화면"></div>
+        <div class="bd"><span class="no">CASE 04</span><h3>기록 등록 자동화</h3>
+          <div class="pair"><div><b>사람</b><span>1위가 휴대폰으로 기록 사이트에 이름 · 점수 · 별 · 공탁금을 하나하나 넣었습니다.</span></div><div class="to"><b>앱</b><span>앱 안 브라우저가 입력 칸을 자동으로 채웁니다. 등록 버튼만 사람이 누릅니다.</span></div></div>
+          <span class="more">자세히 →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 배경 -->
+<section class="sec tint" id="context" data-dot="배경">
+  <div class="wrap">
+    <p class="eyebrow rv">Context <i>· 마작을 모르는 분을 위한 설명</i></p>
+    <h2 class="title rv">마작을 모르셔도 됩니다. 알아 두실 것은 <em>세 가지</em>입니다</h2>
+    <p class="lede rv">마작은 네 명이 패 136장으로 하는 게임입니다. 각자 13장을 세워 들고, 차례마다 한 장을 뽑고 한 장을 버리며 14장으로 정해진 조합을 먼저 완성한 사람이 이깁니다.</p>
+    <div class="ctx">
+      <figure class="rv">
+        <div class="shot"><img src="img/table_terms.jpg" width="1100" height="1061" alt="거치한 카메라로 위에서 찍은 탁자" data-cap="거치한 카메라로 위에서 찍은 탁자입니다. 눕혀서 공개한 손패, 모서리의 가져온 묶음, 보너스를 정하는 패, 버린 패, 선언 막대를 모두 읽어야 점수가 나옵니다."></div>
+        <figcaption>거치한 카메라로 위에서 찍은 탁자입니다. 눕혀서 공개한 손패, 모서리의 가져온 묶음, 보너스를 정하는 패, 버린 패, 선언 막대를 모두 읽어야 점수가 나옵니다.</figcaption>
+      </figure>
+      <div class="rv">
+        <div class="rule"><span class="num-badge">1</span><div>
+          <h3>점수 계산이 어렵습니다</h3>
+          <p>점수는 판수와 부수, 두 숫자로 정해집니다. 같은 14장을 여러 묶음으로 나눠 읽을 수 있고, 나누는 방식마다 족보와 부수가 달라져 그중 가장 높은 쪽을 골라야 합니다.</p>
+          <div class="formula">
+            <div class="f"><b>판수 (翻)</b>손패가 맞춘 족보(역)의 합입니다. 족보는 40가지쯤이고, 족보마다 1~6판입니다.</div>
+            <span class="op">×</span>
+            <div class="f"><b>부수 (符)</b>손패 모양에 붙는 잔점수입니다. 기본 20부에, 묶음과 기다린 패에 따라 더합니다.</div>
+            <span class="op">→</span>
+            <div class="f"><b>점수</b>판수가 하나 늘면 두 배가 됩니다. 같은 3판도 30부면 3,900점, 40부면 5,200점입니다.</div>
+          </div>
+        </div></div>
+        <div class="rule"><span class="num-badge">2</span><div>
+          <h3>이기는 방법은 두 가지입니다</h3>
+          <p>남이 버린 패로 이기면(론) 그 패를 버린 사람 혼자 점수를 내고, 직접 뽑은 패로 이기면(쯔모) 나머지 세 사람이 나눠 냅니다.</p>
+        </div></div>
+        <div class="rule"><span class="num-badge">3</span><div>
+          <h3>판마다 선이 있고, 여러 판이 모여 한 게임이 됩니다</h3>
+          <p>선이 지면 선은 다음 자리로 넘어갑니다. 보통 여덟 판 이상을 치고, 끝났을 때 가진 점수로 순위를 정합니다. 이긴 사람이 선이면 같은 판수·부수라도 1.5배입니다.</p>
+        </div></div>
+        <details class="glossary">
+          <summary>이 문서의 말 (괄호는 마작 용어) — 뒤에서 처음 나오는 용어도 여기에 있습니다</summary>
+          <div class="gl">
+            <div><b>손패</b> 각자 가진 패 13장입니다. 이기면 눕혀서 공개합니다.</div>
+            <div><b>가져온 묶음</b> <i>(울기)</i> 남이 버린 패를 가져와 만든 묶음입니다.</div>
+            <div><b>버린 패 줄</b> <i>(강)</i> 각자 버린 패를 순서대로 놓은 줄입니다.</div>
+            <div><b>보너스 표시패</b> <i>(도라 표시패)</i> 이 패의 다음 패를 한 장 가질 때마다 1판이 붙습니다.</div>
+            <div><b>선언 막대</b> <i>(리치봉)</i> 이길 준비를 선언할 때 내는 막대입니다.</div>
+            <div><b>쏘임</b> <i>(방총)</i> 내가 버린 패로 남이 이기는 것입니다.</div>
+            <div><b>대국 기록</b> <i>(패보)</i> 뽑고 버린 패를 차례대로 적은 기록입니다.</div>
+            <div><b>선</b> <i>(친)</i> 판마다 돌아가며 맡는 자리입니다.</div>
+            <div><b>이김</b> <i>(화료)</i> 14장 조합을 완성해 판을 이기는 것입니다.</div>
+            <div><b>선언</b> <i>(리치)</i> 완성 직전임을 알리고 막대를 내는 것입니다. 1판이 붙습니다.</div>
+            <div><b>완성 직전</b> <i>(텐파이)</i> 한 장만 더 오면 이기는 상태입니다.</div>
+            <div><b>완성까지 남은 단계</b> <i>(샹텐)</i> 몇 장을 더 바꿔야 완성 직전이 되는지의 수입니다.</div>
+            <div><b>뽑은 패 그대로 버림</b> <i>(쯔모기리)</i> 방금 뽑은 패를 손패에 넣지 않고 버리는 것입니다.</div>
+            <div><b>무승부</b> <i>(유국)</i> 아무도 이기지 못하고 패가 다 떨어진 판입니다.</div>
+            <div><b>쌓아 둔 패</b> <i>(패산)</i> 아직 뽑지 않은 패를 쌓아 둔 줄입니다.</div>
+            <div><b>순</b> 네 사람이 한 번씩 뽑고 버리는 한 바퀴입니다.</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 구성 -->
+<section class="sec" id="arch" data-dot="전체 구성">
+  <div class="wrap">
+    <p class="eyebrow rv">Architecture <i>· 전체 구성</i></p>
+    <h2 class="title rv">휴대폰이 찍고, 태블릿이 계산하고, <em>서버는 사진만 읽습니다</em></h2>
+    <p class="lede rv">점수 계산, 버린 패 기록, 복기 계산, 전적 집계는 모두 태블릿 앱 안의 코드가 합니다. 패보 에이전트는 판독 서버와 나눠, 대국 뒤에만 켜는 서버에서 돕니다. 동그라미 번호는 기능 번호입니다.</p>
+    <div class="card rv" style="margin:-24px 0 28px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;max-width:860px">
+      <span class="chip" style="background:var(--green-soft);border-color:transparent;color:var(--green);white-space:nowrap">사진 판독 경로</span>
+      <p style="margin:0;flex:1 1 260px">기본은 <b>판독 서버</b>입니다. 같은 모델 셋을 태블릿 앱 안에 넣어 서버 없이 읽는 방식도 만들었고, 11/14 매장 시험(CASE 01의 14 / 14장면 · 중앙 8.2초)은 이 <b>태블릿 안 판독</b>으로 쟀습니다.</p>
+    </div>
+    <p class="dia-hint">← 그림을 옆으로 밀어 보거나, 눌러서 크게 보세요 →</p>
+    <div class="card rv zoomable dia-scroll" data-cap="전체 구성도" style="padding:28px">
+      <svg class="archsvg" viewBox="0 0 1160 448" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#47505a"/></marker>
+        <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17513f"/></marker>
+      </defs>
+      <rect class="zone" x="1" y="1" width="508" height="290" rx="8"/><text class="zl" x="16" y="24">매장 · 탁자마다</text>
+      <rect class="zone" x="560" y="1" width="370" height="290" rx="8"/><text class="zl" x="575" y="24">AWS · 늘 켜 둔 서버</text><text class="zn" x="915" y="24" text-anchor="end">GitHub Actions로 시험 → 배포</text>
+      <rect class="zone" x="1" y="326" width="929" height="121" rx="8"/><text class="zl" x="915" y="349" text-anchor="end">AWS · 대국 뒤에만 켜는 별도 서버</text>
+      <rect class="zone" x="960" y="1" width="199" height="446" rx="8"/><text class="zl" x="975" y="24">외부 서비스</text>
+
+      <rect class="nd" x="22" y="44" width="170" height="112" rx="6"/>
+      <text class="nt" x="107" y="78" text-anchor="middle">거치한 휴대폰</text>
+      <text class="ns" x="107" y="102" text-anchor="middle">탁자 위 80cm에서</text>
+      <text class="ns" x="107" y="122" text-anchor="middle">계속 촬영 · 녹화</text>
+
+      <rect class="nd key" x="282" y="44" width="208" height="230" rx="6"/>
+      <text class="nt" x="386" y="72" text-anchor="middle">태블릿 앱</text>
+      <text class="ns" x="386" y="92" text-anchor="middle">Flutter · 계산은 모두 여기서</text>
+      <g class="li">
+        <circle cx="304" cy="121" r="10"/><text class="bn" x="304" y="125.5">1</text><text class="lt" x="322" y="126">점수 계산 · 대국 기록</text>
+        <circle cx="304" cy="152" r="10"/><text class="bn" x="304" y="156.5">2</text><text class="lt" x="322" y="157">버린 패 기록 · 패보 재생</text>
+        <circle cx="304" cy="183" r="10"/><text class="bn" x="304" y="187.5">3</text><text class="lt" x="322" y="188">복기 평가 · 복기 화면</text>
+        <circle cx="304" cy="214" r="10"/><text class="bn" x="304" y="218.5">4</text><text class="lt" x="322" y="219">전적 집계 · 기록 올리기</text>
+      </g>
+      <text class="nn" x="386" y="257" text-anchor="middle">서버 없이 태블릿 안에서 읽기도 시험</text>
+
+      <rect class="nd" x="582" y="44" width="326" height="138" rx="6"/>
+      <text class="nt" x="745" y="72" text-anchor="middle">판독 서버 (FastAPI)</text>
+      <text class="ns" x="745" y="92" text-anchor="middle">직접 학습한 모델 3개가 차례로 읽음</text>
+      <rect class="mb" x="596" y="106" width="88" height="44" rx="4"/><text class="mt" x="640" y="124" text-anchor="middle">어디</text><text class="ms" x="640" y="142" text-anchor="middle">YOLO</text>
+      <rect class="mb" x="701" y="106" width="88" height="44" rx="4"/><text class="mt" x="745" y="124" text-anchor="middle">무엇</text><text class="ms" x="745" y="142" text-anchor="middle">MobileNet</text>
+      <rect class="mb" x="806" y="106" width="88" height="44" rx="4"/><text class="mt" x="850" y="124" text-anchor="middle">누구 것</text><text class="ms" x="850" y="142" text-anchor="middle">Transformer</text>
+      <line class="ar" x1="684" y1="128" x2="699" y2="128" marker-end="url(#ah)"/><line class="ar" x1="789" y1="128" x2="804" y2="128" marker-end="url(#ah)"/>
+      <text class="nn" x="745" y="170" text-anchor="middle">GPU 없는 2코어 · ONNX Runtime</text>
+
+      <rect class="nd" x="582" y="200" width="326" height="74" rx="6"/>
+      <text class="nt" x="745" y="230" text-anchor="middle">대국 기록 사이트</text>
+      <text class="ns" x="745" y="252" text-anchor="middle">FastAPI · PostgreSQL · 순위와 전적을 웹에서</text>
+
+      <rect class="nd" x="150" y="362" width="200" height="70" rx="6"/>
+      <text class="nt" x="250" y="390" text-anchor="middle">업로드 저장소</text>
+      <text class="ns" x="250" y="412" text-anchor="middle">손패 줄 영상 · 앱 기록</text>
+
+      <rect class="nd key" x="420" y="362" width="380" height="70" rx="6"/>
+      <text class="nt" x="610" y="390" text-anchor="middle">패보 자동 생성 에이전트</text>
+      <text class="ns" x="610" y="412" text-anchor="middle">LangGraph 흐름 + 판마다 LLM이 손패 읽기</text>
+      <circle class="bc" cx="440" cy="380" r="10"/><text class="bn" x="440" y="384.5">2</text>
+
+      <rect class="nd" x="976" y="200" width="168" height="74" rx="6"/>
+      <text class="nt" x="1060" y="230" text-anchor="middle">모임 기록 사이트</text>
+      <text class="ns" x="1060" y="252" text-anchor="middle">(마블리)</text>
+
+      <rect class="nd" x="976" y="362" width="168" height="70" rx="6"/>
+      <text class="nt" x="1060" y="390" text-anchor="middle">LLM API</text>
+      <text class="ns" x="1060" y="412" text-anchor="middle">영상 장면을 보고 답함</text>
+
+      <line class="ar g" x1="192" y1="100" x2="280" y2="100" marker-end="url(#ahg)"/>
+      <text class="al" x="236" y="90" text-anchor="middle">사진 · 장면</text>
+      <text class="al" x="236" y="120" text-anchor="middle">같은 와이파이</text>
+
+      <line class="ar g" x1="490" y1="112" x2="580" y2="112" marker-end="url(#ahg)"/>
+      <text class="al" x="535" y="103" text-anchor="middle">사진</text>
+      <line class="ar g" x1="580" y1="142" x2="492" y2="142" marker-end="url(#ahg)"/>
+      <text class="al" x="535" y="160" text-anchor="middle">읽은 패</text>
+
+      <line class="ar" x1="490" y1="236" x2="580" y2="236" marker-end="url(#ah)"/>
+      <text class="al" x="535" y="227" text-anchor="middle">끝난 대국</text>
+
+      <path class="ar" d="M490,262 H534 V308 H1060 V276" marker-end="url(#ah)"/>
+      <text class="al" x="790" y="301" text-anchor="middle">앱 안 브라우저가 입력 칸을 채움</text>
+
+      <path class="ar" d="M107,156 V397 H148" marker-end="url(#ah)"/>
+      <text class="al" x="116" y="296">손패 줄만</text>
+      <text class="al" x="116" y="312">잘라 올림</text>
+
+      <line class="ar" x1="320" y1="274" x2="320" y2="360" marker-end="url(#ah)"/>
+      <text class="al" x="312" y="322" text-anchor="end">앱 기록</text>
+
+      <line class="ar" x1="350" y1="397" x2="418" y2="397" marker-end="url(#ah)"/>
+      <text class="al" x="384" y="388" text-anchor="middle">올라오면</text>
+      <text class="al" x="384" y="418" text-anchor="middle">시작</text>
+
+      <line class="ar" x1="470" y1="362" x2="470" y2="276" marker-end="url(#ah)"/>
+      <text class="al" x="480" y="326">패보</text>
+
+      <line class="ar" x1="800" y1="386" x2="974" y2="386" marker-end="url(#ah)"/>
+      <text class="al" x="887" y="377" text-anchor="middle">장면</text>
+      <line class="ar" x1="974" y1="410" x2="802" y2="410" marker-end="url(#ah)"/>
+      <text class="al" x="887" y="428" text-anchor="middle">손패 칸 답</text>
+    </svg>
+    </div>
+    <p class="note rv">그림을 누르면 크게 볼 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ============ CASE 01 ============ -->
+<section id="case1" data-dot="점수 계산">
+  <div class="case-head">
+    <div class="ghost">01</div>
+    <div class="wrap">
+      <p class="kick rv">CASE 01</p>
+      <p class="fname rv">오프라인 마작 점수 자동 계산기</p>
+      <h2 class="rv">손패만 읽는 앱은 많습니다. <em>탁자를 놓인 그대로 읽어 기록까지</em> 하는 제품은 찾지 못했습니다</h2>
+      <div class="trio rv">
+        <div><b>PROBLEM</b><p>판이 끝나면 이긴 사람이 자기 점수를 직접 계산해 말해야 합니다. 초보자는 숙련자 없이 한 판을 끝내기 어렵습니다.</p></div>
+        <div><b>WHAT I DID</b><p>이긴 순간 탁자 사진 한 장을 직접 학습한 모델 셋이 읽고, 점수는 코드가 계산해 대국 기록에 반영합니다.</p></div>
+        <div><b>RESULT</b><p>11/14 매장 대국에서 14 / 14장면을 점수까지 맞혔습니다. 같은 모델을 태블릿 안에 넣어 서버 없이 읽었고, 한 장면에 중앙 8.2초가 걸렸습니다.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="case-body"><div class="wrap">
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">PROBLEM</span><h3>기존 방식과는 읽는 범위와 결과가 다릅니다</h3></div>
+      <div class="rv" style="overflow-x:auto">
+      <table class="cmp">
+        <thead><tr><th></th><th>기존 점수 계산 앱</th><th>전용 패 · 탁자 제품</th><th class="me">이 앱</th></tr></thead>
+        <tbody>
+          <tr><td>읽는 것</td><td>손패<small>나머지는 사람이 직접 입력</small></td><td>패 속 칩<small>전용 패와 탁자 필요</small></td><td class="me">탁자 전체<small>손패 · 가져온 묶음 · 보너스 패 · 선언 막대</small></td></tr>
+          <tr><td>촬영</td><td>판마다 휴대폰을 들고 촬영</td><td>촬영 불필요</td><td class="me">거치한 휴대폰의 자동 촬영<small>버튼 하나로 판독</small></td></tr>
+          <tr><td>결과</td><td>점수 계산<small>기록은 사람이 따로 정리</small></td><td>점수 계산</td><td class="me">점수 계산과 대국 기록 반영</td></tr>
+          <tr><td>어려운 점</td><td>번거로운 입력</td><td>높은 가격, 판매 종료</td><td class="me">사진 한 장으로 모든 패를 정확히 판독</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="sub-h rv" style="margin-top:48px"><span class="tag">CONSTRAINTS</span><h3>조건 넷을 먼저 정했고, 뒤의 기술 선택은 모두 이 조건에서 나왔습니다</h3></div>
+      <div class="grid g4">
+        <div class="card mini rv"><span class="num-badge">1</span><h3>전부 맞아야 합니다</h3><p>패 한 장, 쏘인 사람, 선언 하나만 틀려도 점수가 틀립니다.</p></div>
+        <div class="card mini rv"><span class="num-badge">2</span><h3>10초 안에 끝나야 합니다</h3><p>숙련자가 계산하는 시간보다 느리면 쓰이지 않습니다.</p></div>
+        <div class="card mini rv"><span class="num-badge">3</span><h3>사람 손이 가지 않아야 합니다</h3><p>경고 없이 틀린 값이 기록되는 횟수 0을 목표로 했습니다.</p></div>
+        <div class="card mini rv"><span class="num-badge">4</span><h3>가진 것 없이 시작했습니다</h3><p>실제 패 사진 0장, 2코어 서버 한 대가 전부였습니다.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">SCREENS</span><h3>11/14 매장 대국의 태블릿 화면으로, 대국 시작부터 결과 기록까지 보여 드립니다</h3></div>
+      <div class="gal-wrap rv">
+        <div class="gal-ctl"><small>옆으로 넘기면 다음 화면이 나오고, 누르면 크게 볼 수 있습니다</small><button type="button" data-gal="-1" aria-label="이전">←</button><button type="button" data-gal="1" aria-label="다음">→</button></div>
+        <div class="gal">
+          <figure><div class="shot"><img src="img/scr_start.jpg" width="1100" height="614" alt="대국 시작 화면" loading="lazy"></div><div class="cap"><span class="num-badge">1</span><div><b>대국 시작</b><span>자리 순서와 카메라 쪽 자리를 정합니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_live_ov.jpg" width="1100" height="614" alt="대국 중 화면" loading="lazy"></div><div class="cap"><span class="num-badge">2</span><div><b>대국 중</b><span>카메라 영상 위에 네 사람 점수와, 판 중에 읽은 패를 상자로 겹쳐 보여 줍니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_read.jpg" width="1100" height="614" alt="판독 중 화면" loading="lazy"></div><div class="cap"><span class="num-badge">3</span><div><b>판독 중</b><span>"화료 촬영"을 누르면 읽는 동안 걸린 시간을 보여 주고, 취소하고 직접 넣을 수도 있습니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_result2.jpg" width="1100" height="614" alt="결과 화면" loading="lazy"></div><div class="cap"><span class="num-badge">4</span><div><b>결과</b><span>읽은 손패와 점수 근거를 보여 줍니다. 확인할 것이 있으면 맨 위에 알려 줍니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_confirm.jpg" width="1100" height="614" alt="대국에 반영 화면" loading="lazy"></div><div class="cap"><span class="num-badge">5</span><div><b>대국에 반영</b><span>이긴 사람과 점수 이동을 확인하고 기록합니다.</span></div></div></figure>
+          <figure><div class="shot"><img src="img/scr_draw_tab.jpg" width="1100" height="614" alt="유국 화면" loading="lazy"></div><div class="cap"><span class="num-badge">6</span><div><b>유국(무승부)</b><span>패를 공개한 자리를 화면에서 찾아 텐파이(완성 직전)로 자동 체크합니다.</span></div></div></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">DURING THE HAND</span><h3>판 중에 적은 기록과 모델 셋의 사진 판독을 맞대 보아, 한 번 더 확인합니다</h3></div>
+      <div class="vf rv" role="img" aria-label="판 중에 적은 판 기록과 이긴 순간 사진 판독을 항목마다 맞대 보고, 고른 값으로 점수를 계산하는 그림 — 11/14 동1국">
+        <div class="vf-src">
+          <figure class="vf-a"><span class="vf-k">판 중 · 영상에서 계속</span><b>① 판 기록</b><img src="img/rec_board_final.jpg" width="938" height="851" alt="동1국 판 기록" loading="lazy"></figure>
+          <figure class="vf-b"><span class="vf-k">이긴 순간 · 모델 셋</span><b>② 사진 판독</b><div class="vf-ph"><img src="img/r11_win_photo.jpg" width="720" height="720" alt="동1국 이긴 순간의 탁자 사진 — 오른쪽 손패 13장 표시" loading="lazy"><i class="vf-hl" style="left:80.9%;top:34.2%;width:8.1%;height:37%"></i><span class="vf-hl-t" style="left:80.9%;top:71.8%">손패 13장</span></div></figure>
+        </div>
+        <div class="vf-arrow" aria-hidden="true"><i></i><span>항목마다 맞대 보기</span><i></i></div>
+        <div class="vf-tbl">
+          <div class="vf-h"><span>항목</span><span>① 판 기록</span><span>② 사진 판독</span><span>쓴 값</span></div>
+          <div class="vf-r"><span class="vf-n">손패</span><span class="vf-x">—</span><span class="vf-v vf-hand"><i class="mt" data-t="1m"></i><i class="mt" data-t="2m"></i><i class="mt" data-t="3m"></i><i class="mt" data-t="6m"></i><i class="mt" data-t="7m"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="7p"></i><i class="mt" data-t="2s"></i><i class="mt" data-t="3s"></i><i class="mt" data-t="4s"></i><i class="mt" data-t="6s"></i><i class="mt" data-t="7s"></i><i class="mt" data-t="8s"></i></span><span class="vf-o ph">② 사진 · 13장</span></div>
+          <div class="vf-r"><span class="vf-n">이긴 패 · 쏜 사람</span><span class="vf-v">동 강 끝 <i class="mt" data-t="8m"></i></span><span class="vf-v">손패가 13장 → 이긴 패 없음</span><span class="vf-o ok">론 <i class="mt" data-t="8m"></i> · 동 박듬직</span></div>
+          <div class="vf-r"><span class="vf-n">리치</span><span class="vf-v">서 · 북</span><span class="vf-v">서 · 북 눕힌 패</span><span class="vf-o ok">✓ 같음</span></div>
+          <div class="vf-r"><span class="vf-n">도라 표시패</span><span class="vf-v"><i class="mt" data-t="5m"></i> 판 중 5번 같은 답</span><span class="vf-v bad"><i class="mt" data-t="2z"></i> 잘못 읽음</span><span class="vf-o warn">⚠ 다름 → ① <i class="mt" data-t="5m"></i> + 확인 표시</span></div>
+        </div>
+        <div class="vf-arrow" aria-hidden="true"><i></i><span>고른 값으로</span><i></i></div>
+        <div class="vf-res"><span class="vf-k">점수 계산 · 코드</span><b>리치 · 핑후 · 도라 &nbsp;3판 30부 = 3,900점</b></div>
+      </div>
+      <div class="dh rv" id="recPlayer">
+        <div class="dh-left">
+        <div class="dh-vid">
+          <video id="dhVid" src="tour/game1.mp4" poster="tour/game1_poster.jpg" muted playsinline preload="none"></video>
+          <button type="button" class="dh-play" id="dhPlay">▶ 판 중 기록 재생 <small>16배속 · 약 23초</small></button>
+          <div class="dh-bar"><i id="dhProg"></i></div>
+        </div>
+        <ol class="dh-notes">
+          <li><b>새로 생긴 패만 이어 붙입니다</b><span>장면마다 새로 생긴 패만 골라 자리별로 차례대로 적습니다. 재생을 누르면 동1국 한 판 동안 기록이 쌓이는 모습을 녹화와 함께 볼 수 있습니다.</span></li>
+          <li><b>이긴 순간, 사진 판독과 맞대 봅니다</b><span>이 판의 결과 화면 맨 위 "확인할 것" 세 줄입니다.</span>
+            <ul class="dh-ex">
+              <li>손패가 13장이라, 위 자리 강 끝의 8萬으로 론이라고 봤습니다.</li>
+              <li>사진에는 눕혀 버린 패가 보이는데 점수판에 리치가 눌려 있지 않아, 선언 막대 2개를 자동으로 넣었습니다.</li>
+              <li>사진은 표시패를 南으로 잘못 읽었지만, 판 중에 확정한 5萬을 썼습니다.</li>
+            </ul></li>
+          <li><b>버린 패는 하나도 빠뜨리지 않았습니다</b><span>처음 보는 아홉 판 <em>421 / 421장</em> · 태블릿에서 다시 읽혀도 같은 답입니다.</span></li>
+        </ol>
+        </div>
+        <aside class="dh-rec" aria-label="앱이 판 중에 적는 기록">
+          <div class="dh-h"><b>앱이 적는 판 기록</b><span id="dhClock">동1국</span></div>
+          <div class="dh-sec"><em>강</em><div><div class="dh-rows" id="dhRiver"></div><p class="dh-why">이긴 손패가 13장으로 읽히면, 강 끝 패로 쏜 사람과 이긴 패를 찾습니다.</p></div></div>
+          <div class="dh-sec"><em>울기</em><div><div class="dh-rows" id="dhMeld"></div><p class="dh-why">모서리에 놓이는 순간 읽어 두어, 이긴 순간에는 손패만 읽습니다.</p></div></div>
+          <div class="dh-sec"><em>리치</em><div><div class="dh-rch" id="dhRiichi"></div><p class="dh-why">사진에는 선언이 보이는데 기록에 없으면, 선언 막대를 자동으로 넣습니다.</p></div></div>
+          <div class="dh-sec"><em>도라</em><div><div class="dh-dora" id="dhDora"></div><p class="dh-why">여러 번 읽어 확정합니다. 사진에서 읽은 표시패와 다르면 확정값을 씁니다.</p></div></div>
+          <div class="dh-foot">11/14 매장 2반장 동1국에서 앱이 판 중에 적은 값입니다. 시각은 매장 녹화에 맞췄습니다. 대국이 끝나면 이 기록이 패보의 바탕이 됩니다(CASE 02).</div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">STRUCTURE</span><h3>AI는 사진만 읽고, 점수는 코드가 계산합니다</h3><p>사진 한 장을 세 가지 질문으로 나눠, 질문마다 작은 모델을 하나씩 직접 학습했습니다.</p></div>
+      <div class="split">
+        <div class="vflow rv">
+          <div class="vnode"><span class="lab">AI ①</span><div><h3>어디에 패가 있나?</h3><p>사진에서 패마다 위치와 기울기를 상자로 찾습니다.<small>검출 모델(YOLO 소형)을 매장 사진 35장의 패 상자 약 4,000개로 학습했습니다.</small></p></div></div>
+          <div class="down">↓</div>
+          <div class="vnode"><span class="lab">AI ②</span><div><h3>무슨 패인가?</h3><p>잘라 낸 패 한 장이 37종 가운데 무엇인지 읽습니다.<small>분류 모델(MobileNetV3)을 실제 패 조각 1,550장과 합성 조각 약 2만 3천 장으로 학습했습니다.</small></p></div></div>
+          <div class="down">↓</div>
+          <div class="vnode"><span class="lab">AI ③</span><div><h3>누구의 어떤 패인가?</h3><p>이긴 사람의 손패, 가져온 묶음, 버린 패, 보너스 표시패로 나눕니다.<small>역할 모델(작은 Transformer, 약 10만 파라미터)은 그림 없이 상자 배치만 입력받습니다.</small></p></div></div>
+          <div class="down">↓</div>
+          <div class="vnode code"><span class="lab">코드</span><div><h3>점수는 얼마인가?</h3><p>읽은 패로 판수와 부수를 세어 점수를 계산합니다.<small>무작위로 만든 이긴 손 30만 건을 공개 라이브러리와 비교해 차이가 0이었습니다.</small></p></div></div>
+          <p class="note">세 모델은 GPU 없는 2코어 · 메모리 2GB 서버에서 ONNX Runtime만으로 돌아갑니다.</p>
+        </div>
+        <figure class="rv">
+          <div class="shot"><img src="img/model_roles.jpg" width="1100" height="1214" alt="역할 정답을 그린 매장 사진" loading="lazy" data-cap="AI ③이 맞혀야 하는 정답을 실제 매장 사진 위에 그린 것입니다."></div>
+          <figcaption>AI ③이 맞혀야 하는 정답을 실제 매장 사진 위에 그린 것입니다. 같은 패라도 놓인 자리에 따라 이긴 사람의 손패, 가져온 묶음, 보너스 표시패, 버린 패로 나뉩니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">PROCESS</span><h3>LLM에게 통째로 맡기던 일을 세 단계로 쪼개, 단계마다 모델을 직접 학습했습니다</h3><p>한 번에 하던 일을 단계로 나눠 보니, 단계마다 막히는 이유가 따로 있었습니다. 점수 계산은 코드로 옮겼습니다.</p></div>
+      <div class="before-after rv">
+        <div class="ba-box old">
+          <div class="k">BEFORE · 처음</div>
+          <h3>LLM 하나에 통째로</h3>
+          <p style="margin:0;color:var(--ink2);font-size:14.5px">위치 찾기, 종류 읽기, 역할 정하기, 점수 계산을 사진 한 장으로 한 번에 했습니다.</p>
+          <div class="big" style="color:var(--red);margin-top:18px">5 <small>/ 약 25회</small></div>
+          <p class="note" style="margin-top:4px">점수까지 맞은 횟수 · 한 장면 60~70초</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="ba-box new">
+          <div class="k">AFTER · 단계마다 모델로 바꾸고 달라진 숫자</div>
+          <div class="sw-list">
+            <div class="sw">
+              <div class="sw-q"><b>① 어디에 패가 있나?</b><span>검출 모델로 교체</span></div>
+              <div class="sw-v old"><small>LLM</small><b>18~27초</b><span>한 번 묻는 시간 · 물을 때마다 다른 답</span></div>
+              <i>→</i>
+              <div class="sw-v new"><small>검출 모델</small><b>0.9초</b><span>위치 찾기(중앙) · 37 / 37장면</span></div>
+            </div>
+            <div class="sw">
+              <div class="sw-q"><b>② 무슨 패인가?</b><span>분류 모델로 교체</span></div>
+              <div class="sw-v old"><small>LLM</small><b>17.3초</b><span>한 장면 종류 읽기(중앙) · 최대 41.2초</span></div>
+              <i>→</i>
+              <div class="sw-v new"><small>분류 모델</small><b>0.92초</b><span>한 장면 종류 읽기(중앙) · 태블릿</span></div>
+            </div>
+            <div class="sw">
+              <div class="sw-q"><b>③ 누구의 어떤 패인가?</b><span>역할 모델로 교체</span></div>
+              <div class="sw-v old"><small>손으로 짠 규칙</small><b>91.4%</b><span>시험 사진 15장에서 역할을 맞힌 비율</span></div>
+              <i>→</i>
+              <div class="sw-v new"><small>역할 모델</small><b>99.6%</b><span>같은 시험 사진 15장</span></div>
+            </div>
+            <div class="sw total">
+              <div class="sw-q"><b>세 단계를 합친 한 장면 판독</b><span>세 모델로 바꾼 날(11/02)</span></div>
+              <div class="sw-v old"><small>LLM 하나에 통째로</small><b>60~70초</b><span>한 장면</span></div>
+              <i>→</i>
+              <div class="sw-v new"><small>직접 학습한 모델 셋</small><b>중앙 5.8초</b><span>최대 7.3초</span></div>
+            </div>
+          </div>
+          <p class="note">세 모델 모두 처음 보는 사진으로 채점하고, 시험 사진은 학습 재료에서 빼고, 합격 기준은 학습 전에 정했습니다.</p>
+        </div>
+      </div>
+
+      <div class="rv" style="margin-top:40px">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="m1">검출 모델 — 어디에 패가 있나</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="m2">분류 모델 — 무슨 패인가</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="m3">역할 모델 — 누구의 어떤 패인가</button>
+        </div>
+        <div class="panel on" id="m1" role="tabpanel">
+          <div>
+            <h3>공개 모델로 라벨 초안을 만들고, 눈으로 고쳐 가며 학습했습니다</h3>
+            <p style="color:var(--ink2);font-size:15px">목표는 종류와 상관없이 앞면이 보이는 패를 모두 상자로 찾는 것 하나입니다. 공개 사전학습 가중치(YOLO26n)에서 출발했습니다.</p>
+            <h4>WHY</h4>
+            <ul><li>LLM에게 패 위치를 물으면 한 번에 18~27초가 걸렸고, 답도 매번 달랐습니다.</li><li>공개 검출 모델로는 매장 사진 25장 중 8장만 탁자의 틀을 잡았습니다.</li></ul>
+            <h4>HOW</h4>
+            <div class="rows">
+              <div><b>라벨 초안</b><span>공개 검출 모델을 사진 조각마다 돌리고, 흰 앞면 · 크기 · 분류 모델 확신으로 걸러 상자 2,088개를 만들었습니다.</span></div>
+              <div><b>데이터</b><span>매장 사진 35장입니다. 패가 크게 보이도록 잘라 만든 토막까지 합치면 350장입니다.</span></div>
+              <div><b>학습</b><span>Kaggle 무료 GPU에서 1280px로 60에폭을 돌렸습니다. 뒤집기와 ±8° 회전을 섞고, 오전 · 오후 사진을 번갈아 빼 두 벌을 학습해 처음 보는 사진으로 채점했습니다.</span></div>
+              <div><b>라벨 수정</b><span>첫 모델이 찾은 상자를 새 라벨로 삼아 눈으로 고친 뒤(2,241개) 다시 학습했습니다.</span></div>
+            </div>
+            <div class="res">
+              <div class="card"><div class="big">0.9<small>초</small></div><p>패 위치 찾기 시간(중앙) · LLM은 18~27초</p></div>
+              <div class="card"><div class="big">37<small>/ 37장면</small></div><p>라벨을 고친 뒤 LLM 없이 맞은 장면 · 경고 없이 틀린 반영 0</p></div>
+            </div>
+          </div>
+          <figure><div class="shot"><img src="img/det_label_final.jpg" width="1400" height="1050" alt="검출 라벨의 예" loading="lazy"></div><figcaption>라벨의 예입니다. 앞면이 보이는 패를 모두 상자로 감쌉니다. 검출 모델은 상자가 없는 패를 "패 아님"으로 배우기 때문입니다.</figcaption></figure>
+        </div>
+        <div class="panel" id="m2" role="tabpanel">
+          <div>
+            <h3>패 조각 1,550장을 모아, 합성 조각으로 먼저 가르치고 실제 조각으로 마무리했습니다</h3>
+            <p style="color:var(--ink2);font-size:15px">작은 모델이라 GPU 없이 노트북 CPU에서 학습했습니다. 모델 여덟 벌을 학습하는 데 약 1시간 20분이 걸렸습니다.</p>
+            <h4>WHY</h4>
+            <ul><li>LLM이 패 종류를 읽으면 한 장면에 중앙 17.3초, 최대 41.2초가 걸렸습니다.</li><li>AI 없이 패 무늬를 견본과 맞춰 보는 방식은 패 하나 63~68%에 그쳤습니다.</li></ul>
+            <h4>HOW</h4>
+            <div class="rows">
+              <div><b>모델</b><span>MobileNetV3 Small입니다. 잘라 낸 패 한 장을 37종 가운데 하나로 고릅니다.</span></div>
+              <div><b>데이터</b><span>매장 원본 사진에서 모은 실제 패 조각 1,550장(37종 전부)과 합성 조각 약 2만 3천 장입니다.</span></div>
+              <div><b>순서</b><span>합성 조각으로 먼저 학습한 뒤 실제 조각으로 다듬었습니다. 절반은 180° 뒤집어 거꾸로 놓인 패도 배우게 했습니다.</span></div>
+              <div><b>검토</b><span>학습 조각 1,550장을 모두 다시 보고, 뒤집힌 패에 잘못 붙은 이름 4장을 고쳤습니다.</span></div>
+            </div>
+            <div class="res">
+              <div class="card"><div class="big">1,328<small>/ 1,329</small></div><p>학습에 안 쓴 패 조각에서 맞은 수</p></div>
+              <div class="card"><div class="big">19 → 0</div><p>거꾸로 놓인 삼만을 이만으로 읽은 수(37장 중)</p></div>
+            </div>
+          </div>
+          <figure><div class="shot"><img src="img/cls_samples.jpg" width="1740" height="852" alt="분류 학습 조각의 예" loading="lazy"></div><figcaption>위 네 줄은 매장 사진에서 잘라 낸 실제 조각, 아래 네 줄은 합성 조각입니다. 합성 조각은 색 · 밝기 · 흐림 · 크기를 일부러 흔들어 실제 사진에서 생길 모습을 미리 보여 줍니다.</figcaption></figure>
+        </div>
+        <div class="panel" id="m3" role="tabpanel">
+          <div>
+            <h3>실제 사진이 30장뿐이라, 규칙에 맞는 합성 배치 8,000장으로 먼저 가르쳤습니다</h3>
+            <p style="color:var(--ink2);font-size:15px">이 모델은 사진을 보지 않고 패 상자의 배치(위치 · 크기 · 기울기 · 종류)만 봅니다. 그래서 배치를 규칙대로 만들어 내면 학습 재료가 됩니다.</p>
+            <h4>WHY</h4>
+            <ul><li>같은 패라도 놓인 자리에 따라 손패, 가져온 묶음, 버린 패, 보너스 표시패로 역할이 갈립니다.</li><li>손으로 짠 규칙은 시험 사진 15장에서 91.4%였습니다.</li></ul>
+            <h4>HOW</h4>
+            <div class="rows">
+              <div><b>모델</b><span>약 10만 파라미터의 작은 Transformer입니다. 상자들 사이의 관계를 보고 상자마다 역할을 정합니다.</span></div>
+              <div><b>합성</b><span>마작 규칙에 맞는 배치를 만드는 생성기로 8,000장을 만들었습니다. 첫 생성기는 실제와 다른 배치를 냈고, 버린 패 줄의 장수와 실제로 잰 거리를 넣은 뒤에야 쓸 만해졌습니다.</span></div>
+              <div><b>마무리</b><span>실제 매장 사진의 라벨 30장 안팎으로 다듬고, 회전 · 패 빼기 같은 변형을 더했습니다.</span></div>
+            </div>
+            <div class="res">
+              <div class="card"><div class="big">99.6<small>%</small></div><p>시험 사진 15장에서 역할을 맞힌 비율</p></div>
+              <div class="card"><div class="big" style="color:var(--muted)">91.4<small>%</small></div><p>같은 사진에서 손으로 짠 규칙의 비율</p></div>
+            </div>
+          </div>
+          <figure><div class="shot"><img src="img/model_synth_v3_top.jpg" width="1440" height="720" alt="역할 모델 학습 입력의 예" loading="lazy"></div><figcaption>윗줄은 실제 매장 사진에서 뽑은 배치, 아랫줄은 생성기가 만든 합성 배치입니다. 색은 역할입니다(파랑 손패, 하늘색 가져온 묶음, 주황 버린 패, 빨강 보너스 표시패, 회색 뒷면 패).</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+
+  </div></div>
+</section>
+
+<!-- ============ CASE 02 ============ -->
+<section id="case2" data-dot="패보 에이전트">
+  <div class="case-head">
+    <div class="ghost">02</div>
+    <div class="wrap">
+      <p class="kick rv">CASE 02</p>
+      <p class="fname rv">패보 자동 생성 에이전트</p>
+      <h2 class="rv">녹화 폴더 하나로 한 게임 아홉 판을, <em>대국 종료 후 30분 만에 사람 손 없이</em> 패보로 만듭니다</h2>
+      <div class="trio rv">
+        <div><b>PROBLEM</b><p>온라인 마작에는 한 판을 다시 돌려 볼 기록(패보)이 남지만, 오프라인 대국은 끝나면 아무것도 남지 않습니다.</p></div>
+        <div><b>WHAT I DID</b><p>버린 패는 앱이 판 중에 적고, 뒷면만 보이는 손패의 변화는 대국 뒤 녹화를 LLM 에이전트가 읽어 복원합니다.</p></div>
+        <div><b>RESULT</b><p>손패 칸 읽기는 67 / 69차례가 맞았고, 버린 패 · 결과 · 판 정보는 9 / 9판이 같았습니다. 사람은 한 번도 손대지 않았습니다.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="case-body"><div class="wrap">
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">IDEA</span><h3>점수 계산을 위해 이미 찍고 있던 영상을, 버리지 않고 이으면 대국 기록이 됩니다</h3><p>패보는 두 가지를 합쳐 만듭니다. 버린 패 · 울기 · 리치 · 도라는 점수 계산을 위해 판 중에 이미 적던 판 기록(CASE 01)에서 필요한 것만 가져오고, 뒷면만 보이는 손패의 변화는 대국 뒤 LLM이 녹화를 읽어 채웁니다.</p></div>
+      <div class="pf-eq rv">
+        <div><b>① 판 기록</b><span>점수 계산에 쓰던 기록에서 필요한 것만 · 네 사람의 버린 패 · 울기 · 리치 · 도라</span></div>
+        <i>+</i>
+        <div><b>② 손패 LLM 분석</b><span>대국 뒤 녹화에서 · 한 사람의 매 순 손패</span></div>
+        <i>=</i>
+        <div class="hi"><b>패보</b><span>한 판을 처음부터 한 수씩 다시 돌려 볼 기록</span></div>
+      </div>
+      <h4 class="dh-step rv"><span>①</span>판 기록 — 점수 계산에 쓰던 기록에서 필요한 것만 가져옵니다</h4>
+      <div class="pfrec rv">
+        <figure class="pfrec-img"><img src="img/rec_board_final.jpg" width="938" height="851" alt="동1국이 끝났을 때의 판 기록 — 강 · 울기 · 리치 · 도라" loading="lazy"><i class="pfrec-b" style="top:15.67%;height:37.28%"><span>1</span></i><i class="pfrec-b" style="top:53.85%;height:19.13%"><span>2</span></i><i class="pfrec-b" style="top:73.88%;height:15.71%"><span>3</span></i><i class="pfrec-b" style="top:90.49%;height:8.95%"><span>4</span></i></figure>
+        <div class="pfrec-r">
+          <p class="pfrec-lead">점수 계산을 위해 판 중에 적은 기록(CASE 01)이 판이 끝났을 때 이렇게 남습니다. 새로 찍거나 적지 않고, 이 기록에서 패보에 필요한 네 가지만 꺼냅니다.</p>
+          <ol class="pfrec-list">
+            <li><b>강 → 버린 순서</b><span>네 사람이 버린 패를 자리별 순서 그대로 가져옵니다. 눕혀 버린 패는 리치 선언패로 표시됩니다.</span></li>
+            <li><b>울기 → 가져간 차례</b><span>누가 누구의 패를 가져갔는지와 그 차례입니다. 가져간 패는 강에서 흐리게 남습니다.</span></li>
+            <li><b>리치 → 선언한 순</b><span>점수 계산에는 선언했는지만 쓰지만, 패보에는 몇 순째에 선언했는지를 넣습니다.</span></li>
+            <li><b>도라 → 표시패</b><span>판 중에 여러 번 읽어 확정한 표시패입니다.</span></li>
+          </ol>
+          <p class="pfrec-num">버린 패 기록 · 처음 보는 아홉 판 <em>421 / 421장</em></p>
+        </div>
+      </div>
+      <h4 class="dh-step rv"><span>②</span>손패 LLM 분석 — 대국 뒤 녹화를 읽어 매 순 손패를 채웁니다</h4>
+      <div class="dh rv">
+        <div class="dh-left">
+        <div class="dh-vid hd-vid">
+          <video id="hdVid" src="tour/hand2.mp4" poster="tour/hand2_poster.jpg" muted playsinline preload="none"></video>
+          <button type="button" class="dh-play" id="hdPlay">▶ 손패 읽기 재생 <small>2배속 · 약 30초</small></button>
+          <div class="dh-bar"><i id="hdProg"></i></div>
+        </div>
+        <ol class="dh-notes">
+          <li><b>한 사람의 손패면 충분합니다</b><span>11/14 동2국 진준형의 손패 줄 녹화입니다. 위에서 찍어 세운 패는 등만 보여, 패 종류는 보이지 않습니다. 플레이를 평가할 때는 그 순간 본인에게 보이던 정보면 됩니다.</span></li>
+          <li><b>LLM은 칸 번호만 읽습니다</b><span>차례마다 이 영상 구간을 Claude Opus 5.5에 하나씩 맡깁니다. 몇 번 칸을 버렸고 뽑은 패를 몇 번 칸에 넣었는지만 답합니다.</span></li>
+          <li><b>코드가 끝 손패에서 거꾸로 되짚습니다</b><span>영상이 끝나면 이겨서 펼친 끝 손패에서 한 순씩 되돌려, 패 종류를 채우고 처음 손패까지 갑니다. 6차례 모두 최종 패보와 같았습니다.</span></li>
+        </ol>
+        </div>
+        <aside class="dh-rec" aria-label="LLM이 읽은 매순 기록">
+          <div class="dh-h"><b>LLM이 읽은 매순 기록</b><span>동2국 · 진준형</span></div>
+          <div class="dh-sec"><em>손패</em><div><div class="hd-lab" id="hdLab"></div><div class="hd-hand" id="hdHand"></div></div></div>
+          <div class="hd-turns" id="hdTurns"></div>
+          <div class="dh-foot">초록 = 그 순에 뽑아 넣은 패(빼냄) · 노랑 = 그 순에 버린 패(원래 칸으로 되돌림)</div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">GROUND TRUTH</span><h3>패보 정답은 제가 영상을 한 차례씩 보며 직접 골랐습니다</h3><p>어느 읽기 방식이 나은지 가리려면 정답이 먼저 있어야 했습니다. 차례마다 손패 줄 영상을 넘겨 보는 정답 입력 페이지를 만들고, 자동 판정과 AI 읽기를 보지 않은 채 답을 골랐습니다.</p></div>
+      <div class="gt rv">
+        <figure class="gt-shot"><div class="shot"><img src="img/truth_page.jpg" width="1400" height="1000" alt="정답 입력 페이지 — 차례 목록, 손패 줄 영상, 동작과 칸을 고르는 판" loading="lazy"></div><figcaption>정답 입력 페이지. 왼쪽에서 차례를 고르고, 가운데 영상을 0.25~2배로 넘겨 보며, 아래 칸 판에서 동작과 칸을 누릅니다. 맨 아래 메모는 제가 적은 그대로입니다.</figcaption></figure>
+        <ol class="gt-steps">
+          <li><b>버림 하나를 한 차례로 잘라 둡니다</b><span>차례마다 버리기 전후 구간의 영상만 모아, 한 차례씩 넘겨 봅니다.</span></li>
+          <li><b>동작과 칸을 직접 고릅니다</b><span>뽑은 패를 그대로 버렸는지(쯔모기리), 손에서 몇 번 칸을 냈고 뽑은 패를 몇 번 칸에 넣었는지 칸 판에서 누릅니다. 칸은 "그 동작 직전에 보이는 줄에서" 셉니다.</span></li>
+          <li><b>제 답도 따로 맞대 봅니다</b><span>제 답을 못 본 AI의 두 번째 읽기와 비교하고, 갈린 차례는 영상을 확대해 다시 봤습니다. 구조를 고정한 뒤 처음 연 두 판 24차례에서 갈린 4건은 모두 제 답이 맞았습니다.</span></li>
+        </ol>
+      </div>
+      <div class="gt-num rv">
+        <div><b>119<small>차례</small></b><span>제가 직접 고른 답 · 10판</span></div>
+        <div><b>117<small>차례</small></b><span>채점에 쓴 정답 · 9판</span></div>
+        <div><b>24 / 24<small>차례</small></b><span>처음 연 두 판 · 다시 봐도 제 답이 맞은 차례</span></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">EXPERIMENT</span><h3>정답부터 직접 만들고, 같은 정답으로 방식 열 가지를 견줬습니다</h3><p>위의 정답 하나로 채점했습니다. 방식이 바뀌어도 정답은 바꾸지 않았습니다.</p></div>
+      <div class="ladder">
+        <div class="rung rv"><span class="step">TRY 1</span><h3>볼 곳을 규칙으로 정해 두기</h3>
+          <div class="row"><span>화소 변화 규칙 · 처음 보는 판</span><b>0 / 9차례</b></div>
+          <div class="row"><span>손 관절 추적만으로</span><b>30 / 53차례</b></div>
+          <div class="row"><span>물체 추적 모델로 패마다 번호</span><b>기준 미달</b></div>
+          <p class="why">만든 판 몇 개의 손버릇에 맞춰졌고, 손이 가린 동안의 정보는 영상에 없었습니다.</p></div>
+        <div class="rung rv"><span class="step">TRY 2</span><h3>LLM에 통째로 넘겨주기</h3>
+          <div class="row"><span>장면을 글로 요약해 주기</span><b>0~2 / 8차례</b></div>
+          <div class="row"><span>Gemini Flash에 차례 영상 통째로</span><b>6 / 10차례</b></div>
+          <p class="why">글에는 필요한 정보가 남지 않았고, 영상을 통째로 주면 처음 보는 판에서 무너졌습니다.</p></div>
+        <div class="rung rv"><span class="step">TRY 3</span><h3>다른 모델에 도구를 주기</h3>
+          <div class="row"><span>Gemini Flash + 도구</span><b>5 / 8차례</b></div>
+          <div class="row"><span>Gemini Pro + 도구</span><b>0 / 3차례</b></div>
+          <div class="row"><span>Claude Sonnet + 도구</span><b>5 / 8차례</b></div>
+          <p class="why">같은 어려운 차례를 같은 모양으로 틀렸습니다. 차이는 도구가 아니라 모델에서 났습니다.</p></div>
+        <div class="rung win rv"><span class="step">CHOSEN · 11/20 확정</span><h3>Claude Opus가 도구를 골라 쓰며 읽기</h3>
+          <div class="row"><span>어려운 차례</span><b>8 / 8차례</b></div>
+          <div class="row"><span>처음 보는 차례</span><b>17 / 17차례</b></div>
+          <div class="row"><span>정답 없이 다섯 판 복원</span><b>68 / 68차례</b></div>
+          <div class="row"><span>원본 영상만 · 처음 보는 두 판</span><b>32 / 32차례</b></div></div>
+      </div>
+      <p class="note rv">숫자는 모두 11/14 하루의 녹화에서 나왔습니다. 일부 판의 정답은 같은 계열 모델의 두 번째 읽기를 함께 써서 만들었습니다.</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">AGENT</span><h3>에이전트가 손패를 읽으며 스스로 만들어 본 그림입니다</h3><p>11/14 대국 세 번째 게임의 한 판에서 LLM 에이전트가 도구로 만든 그림 그대로입니다. 어느 장면을 열고 어디를 키울지는 에이전트가 정합니다.</p></div>
+      <div class="hflow tall rv">
+        <div class="hnode"><span class="k">① 장면 골라 열기</span><div class="shot"><img src="img/ag3_frames.jpg" width="1416" height="992" alt="에이전트가 고른 장면" loading="lazy"></div><p>손이 손패 줄에 닿는 구간의 장면을 나란히 엽니다.</p></div>
+        <div class="arrow">→</div>
+        <div class="hnode"><span class="k">② 잘라서 키우기</span><div class="shot"><img src="img/ag3_zoom.jpg" width="720" height="840" alt="에이전트가 키운 자리" loading="lazy"></div><p>패를 빼고 넣는 자리를 확대합니다.</p></div>
+        <div class="arrow">→</div>
+        <div class="hnode"><span class="k">③ 같은 자리 쌓아 비교하기</span><div class="shot"><img src="img/ag3_strip.jpg" width="1000" height="1381" alt="같은 자리를 쌓은 그림" loading="lazy"></div><p>어느 칸이 비었다가 채워졌는지 봅니다.</p></div>
+      </div>
+      <div class="card rv" style="margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <span class="chip" style="background:var(--green-soft);border-color:transparent;color:var(--green)">답의 예</span>
+        <b style="font-size:17px">"5번 칸 패를 내고, 뽑은 패는 9번 칸에"</b>
+        <span class="arrow">→</span>
+        <span style="color:var(--ink2)">끝 손패에서 거꾸로 되짚어 매 순 손패가 됩니다</span>
+        <span style="margin-left:auto" class="big">32<small>/ 32차례 · 원본 영상만, 처음 보는 두 판</small></span>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">ARCHITECTURE</span><h3>흐름은 코드가 굴리고, LLM은 판마다 손패 칸 읽기와 다시 읽을 곳 고르기만 맡습니다</h3><p>제가 단계마다 하던 지휘를, 순서와 실행은 코드(LangGraph)에, 판단은 LLM에 나눠 옮겼습니다. 전체를 LLM에게 맡기지 않았습니다. 손패 줄 찾기 · 판 지휘 · 차례 읽기 LLM은 모두 Claude Opus 5.5(API)입니다.</p></div>
+      <p class="dia-hint">← 그림을 옆으로 밀어 보거나, 눌러서 크게 보세요 →</p>
+      <div class="card rv zoomable dia-scroll" data-cap="자동 패보 에이전트 구조" style="padding:28px;max-width:900px;margin:0 auto 18px"><svg class="ag-map" viewBox="0 0 760 484" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+          <defs>
+            <marker id="agA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#78818a"/></marker>
+            <marker id="agG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#17513f"/></marker>
+            <marker id="agO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a4520a"/></marker>
+          </defs>
+          <!-- 위 — 코드 -->
+          <rect x="0" y="6" width="760" height="72" rx="8" fill="#f8f9fa" stroke="#d9dee3"/>
+          <rect x="12" y="32" width="44" height="22" rx="11" fill="#47505a"/><text x="34" y="47.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">코드</text>
+          <g fill="#fff" stroke="#aeb6bd" stroke-width="1.3">
+            <rect x="70" y="20" width="160" height="44" rx="6"/><rect x="262" y="20" width="220" height="44" rx="6"/><rect x="514" y="20" width="234" height="44" rx="6"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="150" y="39" font-size="13.5" font-weight="700" fill="#1d2227">매장 폴더</text><text x="150" y="56" font-size="11.5" fill="#78818a">녹화 영상 · 앱 기록</text>
+            <text x="372" y="39" font-size="13.5" font-weight="700" fill="#1d2227">버린 패 · 결과 · 차례 목록</text><text x="372" y="56" font-size="11.5" fill="#78818a">앱 기록에서 그대로 확정</text>
+            <text x="631" y="39" font-size="13.5" font-weight="700" fill="#1d2227">차례마다 처음 · 끝 장면 찾기</text><text x="631" y="56" font-size="11.5" fill="#78818a">손패 줄이 가려지지 않은 장면</text>
+          </g>
+          <g stroke="#78818a" stroke-width="1.6" marker-end="url(#agA)"><path d="M232 42 H258"/><path d="M484 42 H510"/></g>
+          <path d="M380 80 V102" stroke="#78818a" stroke-width="1.6" marker-end="url(#agA)"/>
+          <text x="392" y="96" font-size="12" fill="#47505a">판마다 나눠 아홉 판을 동시에</text>
+
+          <!-- 가운데 — 판 하나 -->
+          <rect x="16" y="122" width="736" height="262" rx="8" fill="#fff" stroke="#cfe3da"/>
+          <rect x="8" y="114" width="736" height="262" rx="8" fill="#fff" stroke="#cfe3da"/>
+          <rect x="0" y="106" width="736" height="262" rx="8" fill="#fff" stroke="#2a8f6e" stroke-width="1.6"/>
+          <text x="14" y="130" font-size="14" font-weight="800" fill="#17513f">판 하나</text>
+          <text x="72" y="130" font-size="12" fill="#78818a">— 아홉 판이 같은 모양으로 따로 돕니다</text>
+          <rect x="584" y="119" width="14" height="14" rx="3" fill="#e6f2ed" stroke="#2a8f6e"/><text x="603" y="130.5" font-size="12" fill="#47505a">LLM</text>
+          <rect x="646" y="119" width="14" height="14" rx="3" fill="#fff" stroke="#aeb6bd"/><text x="665" y="130.5" font-size="12" fill="#47505a">코드</text>
+
+          <!-- 판 지휘 -->
+          <rect x="210" y="146" width="410" height="60" rx="8" fill="#17513f"/>
+          <text x="415" y="171" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">판 지휘 LLM</text>
+          <text x="415" y="192" font-size="12" fill="#e6f2ed" text-anchor="middle">첫 읽기 답을 보고 다시 읽힐 차례를 고름 · 영상은 보지 않음</text>
+
+          <!-- 손패 줄 찾기 -->
+          <rect x="14" y="250" width="150" height="52" rx="6" fill="#e6f2ed" stroke="#2a8f6e" stroke-width="1.3"/>
+          <text x="89" y="272" font-size="13.5" font-weight="700" fill="#17513f" text-anchor="middle">손패 줄 찾기</text>
+          <text x="89" y="291" font-size="11.5" fill="#47505a" text-anchor="middle">LLM · 판마다 한 번</text>
+          <path d="M166 276 H192" stroke="#17513f" stroke-width="1.6" marker-end="url(#agG)"/>
+
+          <!-- 차례 읽기 줄 -->
+          <g fill="#e6f2ed" stroke="#2a8f6e" stroke-width="1.3">
+            <rect x="200" y="252" width="62" height="48" rx="6"/><rect x="272" y="252" width="62" height="48" rx="6"/>
+            <rect x="416" y="252" width="62" height="48" rx="6"/><rect x="488" y="252" width="62" height="48" rx="6"/><rect x="560" y="252" width="62" height="48" rx="6"/>
+          </g>
+          <rect x="344" y="252" width="62" height="48" rx="6" fill="#fbeee0" stroke="#a4520a" stroke-width="2"/>
+          <g font-size="13" font-weight="700" fill="#17513f" text-anchor="middle">
+            <text x="231" y="281">1순</text><text x="303" y="281">2순</text><text x="375" y="281" fill="#a4520a">3순</text><text x="447" y="281">4순</text><text x="519" y="281">…</text><text x="591" y="281">14순</text>
+          </g>
+          <!-- 첫 읽기 답 ↑ / 다시 읽기 ↓ -->
+          <path d="M591 250 V210" stroke="#17513f" stroke-width="1.6" marker-end="url(#agG)"/>
+          <text x="582" y="234" font-size="12" fill="#17513f" font-weight="700" text-anchor="end">첫 읽기 답</text>
+          <path d="M375 208 V248" stroke="#a4520a" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#agO)"/>
+          <text x="385" y="234" font-size="12" fill="#a4520a" font-weight="700">골라서 다시 읽기</text>
+          <text x="411" y="320" font-size="12.5" font-weight="700" fill="#17513f" text-anchor="middle">차례 읽기 LLM — 호출 하나가 차례 하나, 차례끼리 나란히</text>
+          <rect x="200" y="330" width="422" height="28" rx="14" fill="#fff" stroke="#d9dee3"/>
+          <text x="411" y="349" font-size="12.5" fill="#1d2227" text-anchor="middle">답의 예: "5번 칸 패를 내고, 뽑은 패는 9번 칸에 넣음"</text>
+
+          <!-- 도구 -->
+          <path d="M624 276 H640" stroke="#aeb6bd" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <text x="688" y="236" font-size="12" font-weight="700" fill="#47505a" text-anchor="middle">쓰는 도구</text>
+          <g fill="#f8f9fa" stroke="#aeb6bd" stroke-width="1.1"><rect x="642" y="244" width="88" height="26" rx="5"/><rect x="642" y="276" width="88" height="26" rx="5"/><rect x="642" y="308" width="88" height="26" rx="5"/></g>
+          <g font-size="11.5" fill="#1d2227" text-anchor="middle"><text x="686" y="261.5">장면 골라 열기</text><text x="686" y="293.5">잘라 키우기</text><text x="686" y="325.5">나란히 붙이기</text></g>
+
+          <path d="M380 386 V408" stroke="#78818a" stroke-width="1.6" marker-end="url(#agA)"/>
+
+          <!-- 아래 — 코드 -->
+          <rect x="0" y="410" width="760" height="72" rx="8" fill="#f8f9fa" stroke="#d9dee3"/>
+          <rect x="12" y="436" width="44" height="22" rx="11" fill="#47505a"/><text x="34" y="451.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">코드</text>
+          <g fill="#fff" stroke="#aeb6bd" stroke-width="1.3"><rect x="70" y="424" width="262" height="44" rx="6"/><rect x="364" y="424" width="236" height="44" rx="6"/></g>
+          <rect x="632" y="424" width="116" height="44" rx="6" fill="#17513f"/>
+          <g text-anchor="middle">
+            <text x="201" y="443" font-size="13.5" font-weight="700" fill="#1d2227">끝 손패에서 거꾸로 되짚기</text><text x="201" y="460" font-size="11.5" fill="#78818a">한 순씩 되돌려 매 순 손패 · 앞뒤 검사</text>
+            <text x="482" y="443" font-size="13.5" font-weight="700" fill="#1d2227">자동 확정</text><text x="482" y="460" font-size="11.5" fill="#78818a">사람에게 묻지 않음 · 확신 낮으면 "짐작" 표시</text>
+            <text x="690" y="451" font-size="15" font-weight="800" fill="#fff">패보</text>
+          </g>
+          <g stroke="#78818a" stroke-width="1.6" marker-end="url(#agA)"><path d="M334 446 H360"/><path d="M602 446 H628"/></g>
+        </svg></div>
+        <div class="grid g3">
+          <div class="card rv"><span class="chip" style="background:#47505a;color:#fff;border-color:#47505a">코드</span><h3 style="margin-top:10px;font-size:17px">코드가 정하는 것</h3><p>단계의 순서, 판 아홉 개를 나란히 돌리기, 동시 호출 수와 비용 한도, 멈춘 곳에서 이어 가기, 검사와 패보 반영을 코드가 맡습니다.</p></div>
+          <div class="card rv"><span class="chip" style="background:var(--green);color:#fff;border-color:var(--green)">LLM</span><h3 style="margin-top:10px;font-size:17px">LLM이 정하는 것</h3><p>한 차례의 영상 안에서 어느 장면을 열고 어디를 키울지, 한 판에서 어느 차례를 다시 읽힐지를 LLM이 정합니다.</p></div>
+          <div class="card rv" style="background:var(--lime-soft);border-color:transparent"><h3 style="font-size:17px">왜 이 둘만 LLM인가</h3><p>볼 곳을 규칙으로 정한 방식은 처음 보는 판에서 9차례 중 0이었습니다. 나머지 단계는 규칙대로 하면 되는 일이라 코드에 남겼습니다.</p></div>
+        </div>
+        <div class="card rv" style="margin-top:18px">
+          <h3 style="font-size:17px">판 지휘 LLM이 받는 도구 정의 <span class="model-chip">Claude Opus 5.5</span></h3>
+          <p style="margin:6px 0 12px">판 지휘 LLM에는 영상을 여는 도구가 없습니다. 차례를 다시 읽히고, 답을 고르고, 검사하고, 마감하는 도구만 줍니다. 아래는 실제 코드의 한 토막입니다(설명 문장은 줄임).</p>
+<pre class="code"><span class="c"># experiments/paifu_frames/paifu_apihand.py — game_tool_defs()</span>
+{<span class="k">"name"</span>: <span class="s">"reread"</span>,  <span class="k">"description"</span>: <span class="s">"그 차례를 독립으로 다시 읽힌다(코드가 순 호출을 냄) …"</span>,
+ <span class="k">"input_schema"</span>: {<span class="s">"turn"</span>, <span class="s">"frames"</span>(더 볼 장면 범위 또는 null), <span class="s">"why"</span>}},
+{<span class="k">"name"</span>: <span class="s">"take"</span>,    <span class="k">"description"</span>: <span class="s">"그 차례의 초안 답을 first · r1 · r2 가운데 하나로 고른다."</span>},
+{<span class="k">"name"</span>: <span class="s">"check"</span>,   <span class="k">"description"</span>: <span class="s">"지금 초안으로 이 판을 거꾸로 복원 · 검사한다."</span>},
+{<span class="k">"name"</span>: <span class="s">"finish"</span>,  <span class="k">"description"</span>: <span class="s">"마감(판 보고 한 단락). 마감 검사를 통과 못 하면 까닭이 돌아온다."</span>}</pre>
+          <div class="code-links">
+            <a href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/experiments/paifu_frames/paifu_graph.py" target="_blank" rel="noopener">LangGraph 흐름 · paifu_graph.py</a>
+            <a href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/experiments/paifu_frames/paifu_apihand.py" target="_blank" rel="noopener">LLM 호출 · 도구 · 지시문 · paifu_apihand.py</a>
+            <a href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/experiments/paifu_frames/paifu_run.py" target="_blank" rel="noopener">명령 하나로 실행 · paifu_run.py</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">SIMPLIFY</span><h3>처음 구조에서 네 가지를 덜어 내고 지금 구조가 됐습니다</h3><p>돌려 보고 재 보면서, 없어도 되는 것을 하나씩 뺐습니다.</p></div>
+      <div class="grid g2">
+        <div class="card rv"><span class="num-badge">1</span><h3 style="margin-top:12px">전체를 지휘하는 관리자 LLM</h3>
+          <div class="evi" style="margin:12px 0"><span class="bad">LLM 하나가 판 아홉을 지휘</span><i>→</i><span><b style="font-size:15px">코드가 판 아홉을 나란히</b></span></div>
+          <p>판끼리는 서로 독립이라 위에서 판단할 거리가 없었습니다. 말을 옮기는 비용만 늘어서 뺐습니다.</p></div>
+        <div class="card rv"><span class="num-badge">2</span><h3 style="margin-top:12px">사람에게 묻던 확인 단계</h3>
+          <div class="evi" style="margin:12px 0"><span class="bad"><b>14</b>개 질문</span><i>→</i><span><b>0</b>개 · 자동 확정</span></div>
+          <p>14개를 답해도 고쳐지는 것은 두 판의 앞쪽 몇 차례뿐이었습니다. 확신이 낮은 차례는 패보에 "짐작"으로 표시해 복기 평가에서 뺍니다.</p></div>
+        <div class="card rv"><span class="num-badge">3</span><h3 style="margin-top:12px">미리 하던 손패 칸 검출</h3>
+          <div class="evi" style="margin:12px 0"><span class="bad"><b>49</b>분</span><i>→</i><span>약 <b>2</b>분</span></div>
+          <p>칸의 변화를 미리 검출해 주지 않고 원본 장면만 주어도 두 판 24차례 중 24차례를 맞혔습니다. 검출은 처음과 끝 장면 찾기에만 남겼습니다.</p></div>
+        <div class="card rv"><span class="num-badge">4</span><h3 style="margin-top:12px">실험할 때마다 다시 부르던 LLM</h3>
+          <div class="evi" style="margin:12px 0"><span class="bad">되풀이할 때마다 다시 호출</span><i>→</i><span><b style="font-size:15px">같은 입력이면 저장한 파일 사용</b></span></div>
+          <p>결과를 차례 단위 · 판 단위 파일로 남깁니다. 보낸 입력이 한 글자도 같으면 LLM을 부르지 않아, 같은 실험을 되풀이할 때 비용을 아꼈습니다.</p></div>
+      </div>
+      <div class="card rv" style="margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <b>남은 세 층</b>
+        <span class="chip">순서와 실행은 LangGraph 코드</span><span class="arrow" style="font-size:16px">·</span>
+        <span class="chip">판마다 판 지휘 LLM 하나</span><span class="arrow" style="font-size:16px">·</span>
+        <span class="chip">차례마다 차례 읽기 LLM 호출 하나</span>
+        <span class="note" style="margin:0">패보에 쓰는 일은 코드 한 곳에서만 합니다.</span>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sec dark rv" style="padding:48px;border-radius:24px">
+        <div class="sub-h" style="margin-bottom:28px"><span class="tag">FINAL TEST · 11/27</span><h3>11/14 매장 두 번째 게임을 처음부터 끝까지 LLM API(Claude Opus 5.5)로 돌린 결과입니다</h3><p>매장의 녹화 폴더 하나(녹화 영상 · 앱 기록)에 명령 하나를 실행하면 끝까지 갑니다. 멈춤도, 확인 페이지도 없습니다. 이 시험을 끝으로 프로젝트를 마쳤습니다.</p></div>
+        <div class="board">
+          <div class="card"><span class="lab">걸린 시간</span><div class="big">30<small>분</small></div><p>대국 종료 후</p></div>
+          <div class="card"><span class="lab">사람이 손댄 횟수</span><div class="big">0<small>회</small></div><p>자동 확정</p></div>
+          <div class="card"><span class="lab">손패 칸 읽기</span><div class="big">67<small>/ 69차례</small></div><p>정답과 같은 차례</p></div>
+          <div class="card"><span class="lab">버린 패 · 결과 · 판 정보</span><div class="big">9<small>/ 9판</small></div><p>예시 패보와 같은 판</p></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <span class="lab" style="font-size:13px;color:var(--on3);font-weight:600">한 게임 API 사용료</span>
+          <div class="big">70.92<small>달러</small></div>
+          <div class="costbar"><span style="flex:27.68;background:#c3e66e"></span><span style="flex:24.19;background:#8fc4a8"></span><span style="flex:14.42;background:#4f8f78"></span><span style="flex:4.62;background:#2e5c4e"></span></div>
+          <div class="legend"><span><i style="background:#c3e66e"></i>첫 읽기 27.68</span><span><i style="background:#8fc4a8"></i>다시 읽기 24.19</span><span><i style="background:#4f8f78"></i>손패 줄 찾기 14.42</span><span><i style="background:#2e5c4e"></i>판 지휘 4.62</span></div>
+        </div>
+        <div class="limits">
+          <div>한 게임에서 한 번 잰 값입니다. 처음 보는 게임은 새 매장 녹화가 있어야 해서 재지 못했습니다.</div>
+          <div>틀린 두 차례는 "짐작" 표시 없이 나갔고, 하나는 그 판 앞쪽 차례로 번졌습니다.</div>
+          <div>한 게임에 약 71달러로 비쌉니다. 34%가 다시 읽기 몫입니다.</div>
+        </div>
+      </div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- ============ CASE 03 ============ -->
+<section id="case3" data-dot="AI 리뷰">
+  <div class="case-head">
+    <div class="ghost">03</div>
+    <div class="wrap">
+      <p class="kick rv">CASE 03</p>
+      <p class="fname rv">패보 AI 리뷰</p>
+      <h2 class="rv">버린 패마다 <em>등급과 쏘일 위험</em>을 계산해, 배울 장면부터 보여 줍니다</h2>
+      <div class="trio rv">
+        <div><b>PROBLEM</b><p>패보를 넣으면 평가해 주는 리뷰 사이트는 모두 온라인 대국 기록만 받습니다. 오프라인 대국은 복기할 방법이 없었습니다.</p></div>
+        <div><b>WHAT I DID</b><p>체스 사이트의 AI 리뷰처럼, 기능 2로 생긴 기록 위에 버린 패마다 등급과 수비 판단을 붙였습니다.</p></div>
+        <div><b>RESULT</b><p>공개 도구의 원본과 1,108 / 1,122개 손이 일치했고, 옮긴 쪽의 버그는 0건이었습니다. 쏘일 위험은 예측 2.25%, 실제 2.27%입니다.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="case-body"><div class="wrap">
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">SCREENS</span><h3>기록된 판을 다시 돌려 보고, 복기는 배울 장면부터 보여 줍니다</h3><p>태블릿에서 찍은 화면입니다(①은 11/25, ②③은 11/23). 판은 11/14 매장 대국입니다.</p></div>
+      <div class="phones">
+        <figure class="rv"><div class="shot"><img src="img/rv_replay.jpg" width="760" height="1130" alt="패보 재생 화면" loading="lazy"></div><div class="cap" style="display:flex;gap:10px;margin-top:12px"><span class="num-badge">1</span><div><b>패보 재생</b><br><span style="font-size:14px;color:var(--ink2)">네 사람의 버린 패와 내 손패를 한 걸음씩 넘겨 봅니다.</span></div></div></figure>
+        <figure class="rv"><div class="shot"><img src="img/rv_summary.jpg" width="760" height="1130" alt="요약 화면" loading="lazy"></div><div class="cap" style="display:flex;gap:10px;margin-top:12px"><span class="num-badge">2</span><div><b>요약</b><br><span style="font-size:14px;color:var(--ink2)">등급별 개수와 "배울 장면"을 먼저 보여 줍니다.</span></div></div></figure>
+        <figure class="rv"><div class="shot"><img src="img/rv_review.jpg" width="760" height="1130" alt="복기 평가 화면" loading="lazy"></div><div class="cap" style="display:flex;gap:10px;margin-top:12px"><span class="num-badge">3</span><div><b>복기 평가</b><br><span style="font-size:14px;color:var(--ink2)">카드가 한 문장으로 먼저 말하고, 판을 한 걸음씩 넘겨 봅니다.</span></div></div></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">STRUCTURE</span><h3>버린 패마다 후보를 모두 계산하고, 결과는 등급과 한 문장으로 보여 줍니다</h3></div>
+      <div class="hflow rv">
+        <div class="hnode"><span class="k">① 그 차례를 되살림</span><p>패보에서 그 순간의 내 손패, 네 사람의 버린 패, 상대의 리치 · 울기를 되살립니다.</p></div>
+        <div class="arrow">→</div>
+        <div class="hnode"><span class="k">② 후보마다 계산</span><p>버릴 수 있는 패마다 완성까지 남은 단계, 쓸모 있는 패 수, 상대가 위협일 때 쏘일 위험을 앱의 코드가 계산합니다.</p></div>
+        <div class="arrow">→</div>
+        <div class="hnode hi"><span class="k">③ 등급과 한 문장</span><p>최선의 패와 비교해 등급을 매기고, "샹텐이 1 늘었습니다. 6만(또는 9통)을 버리면 그대로였습니다." 처럼 코드가 만든 한 문장과 후보별 숫자로 보여 줍니다.</p></div>
+      </div>
+      <div class="split" style="margin-top:24px">
+        <figure class="rv"><div class="shot"><img src="img/rv_review_land.jpg" width="1750" height="984" alt="가로 복기 화면" loading="lazy"></div><figcaption>복기 화면. 버린 패의 등급과 최선의 패를 한 문장으로 먼저 말하고, 아래에 후보별 숫자를 보여 줍니다.</figcaption></figure>
+        <div class="grid" style="grid-template-columns:1fr">
+          <div class="card rv"><h3 style="font-size:16.5px">버린 패마다 붙는 등급</h3>
+            <div class="grades" style="margin-top:10px"><span style="background:#17513f">최선</span><span style="background:#2a8f6e">좋음</span><span style="background:#9a9f6a">부정확</span><span style="background:#c98a2b">실수</span><span style="background:#c2452f">큰 실수</span></div></div>
+          <div class="card rv"><h3 style="font-size:16.5px">요약 화면</h3><p>배울 장면을 최대 세 개, 큰 실수부터 보여 줍니다.</p></div>
+          <div class="card rv"><h3 style="font-size:16.5px">등급에서 빼는 차례</h3><p>상대의 선언 때문에 수비하는 차례와 고를 수 없는 차례는 등급을 매기지 않습니다.</p></div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">DEFENSE</span><h3>상대가 리치하면, 버릴 수 있는 패마다 쏘일 위험을 셉니다</h3><p>동1국 8 · 9순, 진준형이 리치한 뒤 삿삐의 두 차례입니다. 숫자는 앱이 계산한 값 그대로입니다.</p></div>
+      <div class="c3x rv">
+        <div class="dz">
+          <div>
+            <div class="thr"><h4><span>서 · 진준형</span>이 리치</h4>
+              <div class="row"><i class="mt" data-t="1z"></i><i class="mt" data-t="1s"></i><i class="mt" data-t="9s"></i><i class="mt" data-t="7s"></i><i class="mt" data-t="2p"></i><i class="mt" data-t="3p"></i><i class="mt" data-t="5z"></i><i class="mt ri gb" data-t="6m"></i></div>
+              <p>리치 선언패 6만은 <b>현물</b>입니다. 리치한 사람이 이미 버린 패라 그 사람에게는 쏘이지 않습니다.</p></div>
+            <div class="thr"><h4><span>남 · 조성환</span>은 白 퐁</h4>
+              <div class="row"><i class="mt" data-t="5z"></i><i class="mt" data-t="5z"></i><i class="mt" data-t="5z"></i></div>
+              <p>가져온 묶음이 있는 자리도 위협으로 셉니다.</p></div>
+            <div class="thr"><h4>결과 — 위험을 안고 밀어서 이김</h4>
+              <p style="margin-top:0">삿삐는 9순에 리치하고 버텨, 동 박듬직이 버린 8만으로 론. 이런 차례는 패효율 등급에서 빼고 위험 숫자만 보여 줍니다.</p></div>
+          </div>
+          <div>
+            <div class="rk"><h4>8순 <small>1샹텐 · 리치한 상대 1명</small></h4>
+              <div class="rkrow"><div class="rkt"><i class="mt" data-t="1m"></i><span class="rkbar" style="background:#e0965a"></span><em>7.3</em></div><div class="rkt"><i class="mt" data-t="2m"></i><span class="rkbar" style="background:#e0965a"></span><em>8.5</em></div><div class="rkt"><i class="mt" data-t="3m"></i><span class="rkbar" style="background:#e8c780"></span><em>5.2</em></div><div class="rkt"><i class="mt" data-t="4m"></i><span class="rkbar" style="background:#d9574a"></span><em>11.3</em></div><div class="rkt rbest"><i class="mt" data-t="6m"></i><span class="rkbar" style="background:#5fb36b"></span><em>안전</em></div><div class="rkt"><i class="mt" data-t="7m"></i><span class="rkbar" style="background:#e0965a"></span><em>8.7</em></div><div class="rkt"><i class="mt" data-t="7p"></i><span class="rkbar" style="background:#e0965a"></span><em>8.7</em></div><div class="rkt"><i class="mt" data-t="7p"></i><span class="rkbar" style="background:#e0965a"></span><em>8.7</em></div><div class="rkt ract"><i class="mt" data-t="9p"></i><span class="rkbar" style="background:#e0965a"></span><em>7.3</em></div><div class="rkt"><i class="mt" data-t="2s"></i><span class="rkbar" style="background:#e0965a"></span><em>8.5</em></div><div class="rkt"><i class="mt" data-t="3s"></i><span class="rkbar" style="background:#e0965a"></span><em>8.7</em></div><div class="rkt"><i class="mt" data-t="4s"></i><span class="rkbar" style="background:#8fc4a8"></span><em>2.6</em></div><div class="rkt"><i class="mt" data-t="6s"></i><span class="rkbar" style="background:#e0965a"></span><em>7.1</em></div><div class="rkt"><i class="mt" data-t="8s"></i><span class="rkbar" style="background:#e8c780"></span><em>3.2</em></div></div>
+              <div class="rkline">버림 <i class="mt" data-t="9p"></i> <span class="y">약 7.3%</span> · 가장 안전 <i class="mt" data-t="6m"></i> <span class="g">모두에게 안전</span></div></div>
+            <div class="rk"><h4>9순 <small>텐파이 · 리치 선언</small></h4>
+              <div class="rkrow"><div class="rkt"><i class="mt" data-t="1m"></i><span class="rkbar" style="background:#e0965a"></span><em>6.2</em></div><div class="rkt"><i class="mt" data-t="2m"></i><span class="rkbar" style="background:#e0965a"></span><em>7.4</em></div><div class="rkt"><i class="mt" data-t="3m"></i><span class="rkbar" style="background:#e8c780"></span><em>4.7</em></div><div class="rkt ract"><i class="mt" data-t="4m"></i><span class="rkbar" style="background:#d9574a"></span><em>9.6</em></div><div class="rkt"><i class="mt" data-t="6m"></i><span class="rkbar" style="background:#8fc4a8"></span><em>1.5</em></div><div class="rkt"><i class="mt" data-t="7m"></i><span class="rkbar" style="background:#e0965a"></span><em>8.2</em></div><div class="rkt"><i class="mt" data-t="7p"></i><span class="rkbar" style="background:#e8c780"></span><em>4.1</em></div><div class="rkt"><i class="mt" data-t="7p"></i><span class="rkbar" style="background:#e8c780"></span><em>4.1</em></div><div class="rkt"><i class="mt" data-t="2s"></i><span class="rkbar" style="background:#e0965a"></span><em>7.4</em></div><div class="rkt"><i class="mt" data-t="3s"></i><span class="rkbar" style="background:#e0965a"></span><em>8.2</em></div><div class="rkt"><i class="mt" data-t="4s"></i><span class="rkbar" style="background:#e8c780"></span><em>3.2</em></div><div class="rkt"><i class="mt" data-t="6s"></i><span class="rkbar" style="background:#e8c780"></span><em>6.0</em></div><div class="rkt rbest"><i class="mt" data-t="7s"></i><span class="rkbar" style="background:#8fc4a8"></span><em>1.2</em></div><div class="rkt"><i class="mt" data-t="8s"></i><span class="rkbar" style="background:#e8c780"></span><em>3.3</em></div></div>
+              <div class="rkline">리치 선언패 <i class="mt" data-t="4m"></i> <span class="y">약 9.6%</span> · 가장 안전 <i class="mt" data-t="7s"></i> <span class="g">1.2%</span></div></div>
+            <p class="xnote" style="margin-top:6px">막대 색: 초록 안전 → 빨강 위험. 위험 %는 엔진 값을 실제로 쏘인 비율에 맞춰 보정한 값입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- ============ CASE 04 ============ -->
+<section id="case4" data-dot="기록 자동화">
+  <div class="case-head">
+    <div class="ghost">04</div>
+    <div class="wrap">
+      <p class="kick rv">CASE 04</p>
+      <p class="fname rv">전적·순위 관리와 기록 등록 자동화</p>
+      <h2 class="rv">손으로 옮겨 적던 결과를 입력 화면까지 자동으로 채우고, <em>등록은 사람이 누릅니다</em></h2>
+      <div class="trio rv">
+        <div><b>PROBLEM</b><p>대국이 끝날 때마다 1위가 휴대폰으로 사이트에 등록된 이름을 묻고, 점수 · 별 · 공탁금을 하나하나 넣었습니다. 별은 여덟 판이 넘는 동안 각자 기억해야 했습니다.</p></div>
+        <div><b>WHAT I DID</b><p>앱 안 브라우저로 기록 사이트에 접속해 입력 칸을 채웁니다. 별은 이긴 판의 점수에서 앱이 셉니다. LLM은 쓰지 않습니다.</p></div>
+        <div><b>RESULT</b><p>대국 기록 사이트를 따로 만들어 운영에 올렸고, 모임의 지난 기록 1,600판을 같은 순위 규칙으로 셉니다.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="case-body"><div class="wrap">
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">BEFORE → AFTER</span><h3>이름을 묻고, 점수를 불러 주고, 별을 기억으로 맞추던 일을 버튼 한 번으로</h3><p>왼쪽은 예전 방식을 재연한 것, 오른쪽은 앱 안 브라우저가 채운 입력 칸입니다. 값은 11/14 2반장 마블리 등록값입니다.</p></div>
+      <figure class="rv"><div class="shot"><img src="img/tour_compare.jpg" width="1600" height="983" alt="손 입력 대 앱 자동 입력" loading="lazy"></div></figure>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">FLOW</span><h3>정해진 칸을 채우는 브라우저 자동화입니다</h3></div>
+      <div class="split" style="grid-template-columns:.7fr 2fr .7fr;align-items:center">
+        <div class="hnode rv"><span class="k">정산 화면의 "올리기"</span><p>올릴 수 있는 대국인지 먼저 검사합니다.</p></div>
+        <figure class="rv"><div class="shot"><img src="img/mavely_fill.jpg" width="1920" height="760" alt="앱 안 브라우저가 채운 입력 화면" loading="lazy"></div><figcaption>앱 안 브라우저가 채운 입력 화면입니다. 이름 · 최종 점수 · 별 · 공탁금을 자동으로 넣고, 맨 위에 한 줄로 요약합니다.</figcaption></figure>
+        <div class="hnode hi rv"><span class="k">마지막 "등록"</span><p>앱은 제출 버튼을 누르지 않고, 사람이 누릅니다.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">GUARDS</span><h3>손으로 넣을 때 생기던 실수를 앱이 막습니다</h3></div>
+      <div class="grid g3">
+        <div class="card mini rv"><h3>이름은 명단에서만</h3><p>손으로 치면 오타 하나로 다른 사람이 됩니다.</p></div>
+        <div class="card mini rv"><h3>점수 합계 검산</h3><p>네 사람 점수 + 공탁금 = 100,000이 아니면 올리지 않습니다.</p></div>
+        <div class="card mini rv"><h3>별 자동 계산</h3><p>큰 점수로 이긴 횟수를 이긴 기록에서 되살려 셉니다.</p></div>
+        <div class="card mini rv"><h3>명단에 없는 이름</h3><p>그 칸을 비워 두고 빨간 글씨로 알립니다.</p></div>
+        <div class="card mini rv"><h3>이미 올린 대국</h3><p>버튼이 "올림"으로 바뀌고, 다시 누르면 중복이라고 경고합니다.</p></div>
+        <div class="card mini rv"><h3>사이트의 확인 창</h3><p>앱 안 브라우저에서 안 보여 조용히 실패하던 것을 앱의 창으로 보여 줍니다.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-h rv"><span class="tag">RECORDS SITE</span><h3>끝난 대국은 앱이 기록 사이트에 올리고, 순위와 전적은 웹에서 봅니다</h3><p>모임이 원래 쓰던 기록 사이트(마블리)는 제가 운영하는 곳이 아니어서, 판마다의 기록이나 패보 데이터를 올릴 수 없었습니다. 그래서 기록용 사이트를 따로 만들어 11/25에 운영에 올렸습니다. 마블리에는 지금처럼 최종 결과를 올리고, 순위표와 대국은 각자 휴대폰으로 이 사이트에서 봅니다.</p></div>
+      <div class="split">
+        <div class="rs-left">
+        <figure class="rv"><div class="shot"><img src="img/web_rank.jpg" width="1320" height="728" alt="대국 기록 사이트 순위표" loading="lazy"></div><figcaption>11/25에 캡처한 순위표입니다. 정산 합, 평균 순위, 1위율, 4위율, 별, 국 수를 보여 줍니다.</figcaption></figure>
+        <figure class="rv"><div class="shot"><img src="img/site_paifu.jpg" width="1400" height="984" alt="대국 기록 사이트의 패보 재생 화면 — 11/14 동2국 진준형 론" loading="lazy"></div><figcaption>대국마다 붙은 패보를 웹에서 한 수씩 다시 돌려 봅니다. 11/14 동2국 마지막 장면(진준형 론 7,700점)이며, 복기 요약과 점수 결과도 함께 볼 수 있습니다.</figcaption></figure>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr">
+          <div class="card mini rv"><h3>실패하면 다시 올리기</h3><p>실패한 대국은 남겨 두었다가 앱을 켤 때 다시 올립니다.</p></div>
+          <div class="card mini rv"><h3>두 번 올려도 한 대국</h3><p>같은 매장 키와 대국 번호는 한 대국으로 셉니다.</p></div>
+          <div class="card mini rv"><h3>보기는 누구나, 올리기는 매장 키로</h3><p>관리자는 대국을 지우지 않고 숨기기만 합니다.</p></div>
+          <div class="card mini rv" style="background:var(--felt);border-color:var(--felt)"><h3 style="color:var(--on)">지난 기록도 같은 규칙으로</h3><p style="color:var(--on2)">모임의 지난 기록(멤버 180명)을 가져와 앱과 같은 순위 규칙으로 셉니다.</p><div class="big" style="color:var(--lime)">1,600<small style="color:var(--on2)">판</small></div></div>
+          <div class="chips rv"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Docker</span></div>
+          <div class="btns rs-links rv">
+            <a class="btn pri" href="https://mahjong.ai-agent-develop.cloud/records/" target="_blank" rel="noopener">대국 기록 사이트 열기 ↗</a>
+            <a class="btn" href="https://mahjong.ai-agent-develop.cloud/records/games/1438/paifu/1" target="_blank" rel="noopener">11/14 동2국 패보 보기 ↗</a>
+            <a class="btn" href="https://github.com/jjh7757/mahjong-records" target="_blank" rel="noopener">GitHub · 기록 사이트</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div></div>
+</section>
+
+<!-- 과정 -->
+<section class="sec dark" id="journey" data-dot="과정">
+  <div class="wrap">
+    <p class="eyebrow rv">Journey <i>· 진행 일정</i></p>
+    <h2 class="title rv">매장을 네 번 오갔고, <em>다녀올 때마다 방식이 바뀌었습니다</em></h2>
+    <p class="lede rv">빛나는 점이 매장 방문입니다. 정답은 점수까지 맞은 수 / 전체, 시간은 한 장면을 읽는 데 걸린 시간입니다.</p>
+    <div class="tl">
+      <div class="tl-item rv"><span class="d">10/22</span><h3>실제 패 사진 0장에서 시작했습니다</h3><div class="m"></div></div>
+      <div class="tl-item visit rv"><span class="d">10/24</span><h3><small>매장 1차</small>최신 비전 LLM에 사진을 통째로 맡겼습니다</h3><div class="m"><span>정답 <b>5 / 약 25회</b></span><span>60~70초</span></div></div>
+      <div class="tl-item rv"><span class="d">10/25~28</span><h3>구역으로 잘라 위치는 검출 모델, 종류는 LLM에 맡겼습니다</h3><div class="m"><span>준비한 사진 <b>12 / 12회</b></span><span>중앙 8.7초</span></div></div>
+      <div class="tl-item visit rv"><span class="d">10/31</span><h3><small>매장 2차</small>같은 방식으로, 카메라를 반듯하게 거치했습니다</h3><div class="m"><span>정답 <b>5 / 10회</b></span><span>중앙 17.3초 · 최대 41.2초</span></div></div>
+      <div class="tl-item rv"><span class="d">11/02</span><h3>LLM을 빼고 직접 학습한 모델 3개로 바꿨습니다</h3><div class="m"><span>중앙 5.8초 · 최대 7.3초</span></div></div>
+      <div class="tl-item visit rv"><span class="d">11/07</span><h3><small>매장 3차</small>손님이 낀 실제 대국에서 쟀습니다</h3><div class="m"><span>정답 <b>10 / 11장면</b></span><span>중앙 8.6초 · 최대 14.6초</span></div></div>
+      <div class="tl-item visit rv"><span class="d">11/14</span><h3><small>매장 4차</small>서버 없이 태블릿 안에서 판독했습니다</h3><div class="m"><span>정답 <b>14 / 14장면</b></span><span>중앙 8.2초 · 최대 12.9초</span></div></div>
+      <div class="tl-item rv"><span class="d">11/17~20</span><h3>손패 복원 방식을 여러 가지로 견준 끝에 확정했습니다</h3><div class="m"></div></div>
+      <div class="tl-item rv"><span class="d">11/18~23</span><h3>복기 평가와 복기 화면을 만들었습니다</h3><div class="m"></div></div>
+      <div class="tl-item rv"><span class="d">11/24~25</span><h3>전적 · 순위, 기록 등록 자동화, 대국 기록 사이트를 만들었습니다</h3><div class="m"></div></div>
+      <div class="tl-item rv"><span class="d">11/24~27</span><h3>패보 에이전트를 완성하고 프로젝트를 마쳤습니다</h3><div class="m"><span>한 게임 <b>대국 뒤 30분</b></span></div></div>
+    </div>
+    <div class="repo">
+      <div class="rv"><b>88</b><span>문제·해결 기록 항목</span></div>
+      <div class="rv"><b>388</b><span>측정표</span></div>
+      <div class="rv"><b>29</b><span>설계서와 계획서</span></div>
+      <div class="rv"><b>33</b><span>날짜별 개발일지</span></div>
+      <div class="rv"><b>1,767</b><span>앱 자동 시험</span></div>
+      <div class="rv"><b>636</b><span>서버 자동 시험</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 다음 -->
+<section class="sec tint" id="next" data-dot="설치 설계">
+  <div class="wrap">
+    <p class="eyebrow rv">Next Chapter <i>· 매장에 정식으로 설치한다면</i></p>
+    <span class="design-tag rv">만든 것이 아니라 설계안입니다</span>
+    <h2 class="title rv">탁자마다 카메라 다섯 대로, <em>손패 앞면을 직접 보게</em> 하는 설계입니다</h2>
+    <p class="lede rv">휴대폰 한 대를 스탠드에 달아 쓰면서 드러난 한계를 모아, 정식으로 설치한다면 어떤 모습이어야 하는지를 설계했습니다.</p>
+    <div class="split">
+      <figure class="rv"><div class="shot"><img src="img/store_install.jpg" width="1600" height="893" alt="매장 설치 구상도" loading="lazy"></div><figcaption>매장 설치 구상도(이미지 생성 모델로 그린 그림입니다).</figcaption></figure>
+      <div class="grid g2">
+        <div class="card mini rv"><div class="big">5<small>대</small></div><h3>탁자마다 카메라</h3><p>테두리 안쪽 네 대가 각자의 손패 앞면을, 위의 한 대가 버린 패를 봅니다.</p></div>
+        <div class="card mini rv"><div class="big">1<small>선</small></div><h3>탁자에서 나가는 선</h3><p>랜선 한 가닥으로 전기와 데이터를 함께 받습니다. 카메라 20대를 합쳐도 약 96Mbps라 1GbE면 충분합니다.</p></div>
+        <div class="card mini rv"><div class="big">0<small>장</small></div><h3>매장 밖으로 나가는 영상</h3><p>판독은 카운터의 미니 PC 안에서 끝내고, 점수와 패보만 기록 사이트로 보냅니다.</p></div>
+        <div class="card mini rv"><div class="big">2<small>개</small></div><h3>카메라마다 스트림</h3><p>저화질로 움직임만 보다가, 읽을 순간에만 고화질 장면을 꺼냅니다.</p></div>
+      </div>
+    </div>
+    <div class="sub" style="margin-top:56px">
+      <div class="sub-h rv"><span class="tag">BEFORE → AFTER</span><h3>지금 방식의 한계 넷에 이 설계가 답합니다</h3><p>손패 앞면이 직접 보이면 거꾸로 되짚을 필요가 없고, 네 사람 모두 기록할 수 있습니다.</p></div>
+      <div class="cmp4">
+        <div class="r hd"><span></span><span>지금 — 휴대폰 한 대</span><span></span><span>설계 — 탁자마다 카메라 다섯 대</span></div>
+        <div class="r rv"><b>1. 점수 계산기</b><span class="now">스탠드를 건드리면 구역 다시 맞추기 · 배터리와 발열</span><span class="arrow">→</span><span class="fut">고정 카메라 · 랜선 전원</span></div>
+        <div class="r rv"><b>2. 패보 생성</b><span class="now">뒷면 손패를 LLM이 영상에서 추론 · 한 게임 약 71달러 · 대국 뒤 30분 · 끝 손패를 아는 한 사람만</span><span class="arrow">→</span><span class="fut">손패 앞면을 LLM 없이 분류기로 읽어 비용 0 · 매장 안 미니 PC가 대국 중에 미리 읽어 끝나자마자 패보 · 네 사람 모두</span></div>
+        <div class="r rv"><b>3. AI 리뷰</b><span class="now">손패가 복원된 판에서만</span><span class="arrow">→</span><span class="fut">모든 판, 네 사람 모두</span></div>
+        <div class="r rv"><b>4. 전적 관리</b><span class="now">태블릿을 돌려 가며 보여 주기</span><span class="arrow">→</span><span class="fut">각자의 휴대폰과 벽의 화면 · 자리의 QR 코드로 접속해 보고 고치기</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 맺음 -->
+<section class="sec dark closing" id="closing" data-dot="맺으며">
+  <div class="wrap">
+    <p class="eyebrow rv" style="justify-content:center">Closing <i>· 맺으며</i></p>
+    <p class="q rv">가장 많이 한 일은 모델을 만드는 것이 아니라<br><b>예상을 재서 확인하고, 틀리면 고치는 것</b>이었습니다.</p>
+    <div class="grid g3">
+      <div class="card rv"><div class="shot" style="margin-bottom:16px"><img src="img/scr_result2.jpg" width="1100" height="614" alt="점수 결과 화면" loading="lazy"></div><h3>10초 안에 점수</h3><p>최신 LLM이면 될 줄 알았던 일은, 직접 학습한 작은 모델로 바뀌었습니다.</p></div>
+      <div class="card rv"><div class="shot" style="margin-bottom:16px;aspect-ratio:16/9"><img src="img/ag3_zoom.jpg" width="720" height="840" alt="에이전트가 키운 그림" loading="lazy" style="height:100%;object-fit:cover"></div><h3>추론이 필요한 손패 복원</h3><p>여기서는 LLM 에이전트가 다른 어떤 방법보다 나았습니다.</p></div>
+      <div class="card rv"><div class="shot" style="margin-bottom:16px;aspect-ratio:16/9"><img src="img/pf_replay_crop.jpg" width="760" height="482" alt="패보 재생 화면" loading="lazy" style="height:100%;object-fit:cover"></div><h3>사람 손 없이 패보까지</h3><p>녹화 폴더 하나로 한 게임을 패보로 만드는 것을 확인하고 마쳤습니다.</p></div>
+    </div>
+    <p class="end rv">어디에 무엇을 써야 하는지는 재 보기 전에는 알 수 없었습니다.</p>
+    <div class="contact rv">
+      <a class="btn pri" href="mailto:junhyeong7757@gmail.com">✉ junhyeong7757@gmail.com</a>
+      <a class="btn" href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/docs/metrics.md" target="_blank" rel="noopener">측정표 (metrics.md)</a>
+      <a class="btn" href="https://github.com/jjh7757/mahjong_calc/blob/exp/on-device-read/docs/problem_log.md" target="_blank" rel="noopener">문제·해결 기록 (problem_log.md)</a>
+      <a class="btn" href="https://github.com/jjh7757/mahjong_calc/tree/exp/on-device-read/docs" target="_blank" rel="noopener">설계서 (docs/)</a>
+      <a class="btn" href="https://github.com/jjh7757/mahjong-recognizer" target="_blank" rel="noopener">판독 서버</a>
+      <a class="btn" href="https://mahjong.ai-agent-develop.cloud/records/" target="_blank" rel="noopener">대국 기록 사이트</a>
+      <a class="btn" href="https://youtu.be/4LbvlWbvBe0" target="_blank" rel="noopener">▶ 대국 영상</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>© 2026 진준형 · 오프라인 마작을 위한 AI</footer>
+
+<dialog class="lb" id="lb"><button type="button" aria-label="닫기" id="lbx">✕</button><div class="in" id="lbin"></div></dialog>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 나타나기
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if(reduce||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});rv.forEach(function(e){io.observe(e)})}
+  window.addEventListener('beforeprint',function(){rv.forEach(function(e){e.classList.add('in')})});
+
+  // 진행 막대
+  var bar=document.getElementById('progress');
+  function prog(){var h=root.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'}
+  addEventListener('scroll',prog,{passive:true});prog();
+
+  // 오른쪽 점 · 위 내비 활성
+  var secs=[].slice.call(document.querySelectorAll('[data-dot]')),dots=document.getElementById('dots');
+  secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+s.dataset.dot+'</span>';dots.appendChild(a)});
+  var dotLinks=[].slice.call(dots.children),navLinks=[].slice.call(document.querySelectorAll('.nav a'));
+  var navMap={tour:'tour',overview:'overview',context:'overview',arch:'overview',case1:'case1',case2:'case2',case3:'case3',case4:'case4',journey:'journey',next:'next',closing:'next'};
+  function active(){
+    var y=innerHeight*.35,cur=secs[0];
+    secs.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s});
+    dotLinks.forEach(function(a,i){a.classList.toggle('on',secs[i]===cur)});
+    var k=navMap[cur.id];navLinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+k)});
+  }
+  addEventListener('scroll',active,{passive:true});active();
+
+  // 패 그림(data-t → 묶음 그림 위치, 체험과 같은 tour/tiles_fl.png)
+  var TILES='0m,0p,0s,1m,1p,1s,1z,2m,2p,2s,2z,3m,3p,3s,3z,4m,4p,4s,4z,5m,5p,5s,5z,6m,6p,6s,6z,7m,7p,7s,7z,8m,8p,8s,9m,9p,9s'.split(',');
+  [].slice.call(document.querySelectorAll('.mt[data-t]')).forEach(function(e){e.style.backgroundPosition=(TILES.indexOf(e.dataset.t)/36*100).toFixed(3)+'% 0'});
+
+  // 모바일 메뉴
+  var mb=document.getElementById('menuBtn'),nav=document.getElementById('siteNav');
+  function setMenu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)}
+  mb.addEventListener('click',function(){setMenu(!nav.classList.contains('open'))});
+  navLinks.forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  // 탭
+  [].slice.call(document.querySelectorAll('.tabs')).forEach(function(t){
+    var bs=[].slice.call(t.querySelectorAll('button'));
+    bs.forEach(function(b){b.addEventListener('click',function(){
+      bs.forEach(function(x){x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.tab).classList.toggle('on',x===b)});
+    })});
+  });
+
+  // 갤러리 버튼
+  [].slice.call(document.querySelectorAll('[data-gal]')).forEach(function(b){
+    b.addEventListener('click',function(){var g=b.closest('.gal-wrap').querySelector('.gal');g.scrollBy({left:(+b.dataset.gal)*g.clientWidth*.8,behavior:reduce?'auto':'smooth'})});
+  });
+
+  // 그림 확대
+  var lb=document.getElementById('lb'),lbin=document.getElementById('lbin');
+  function open(node,cap){lbin.innerHTML='';lbin.appendChild(node);if(cap){var p=document.createElement('p');p.textContent=cap;lbin.appendChild(p)}
+    if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}
+  document.addEventListener('click',function(e){
+    var img=e.target.closest('.shot img, .tablet img');
+    if(img&&!e.target.closest('a')){var i=new Image();i.src=img.src;i.alt=img.alt;
+      var cap=img.dataset.cap||(img.closest('figure')&&img.closest('figure').querySelector('figcaption')?img.closest('figure').querySelector('figcaption').textContent:'');open(i,cap);return}
+    var z=e.target.closest('.zoomable');
+    if(z){var s=z.querySelector('svg');if(s){open(s.cloneNode(true),'')}}
+  });
+  document.getElementById('lbx').addEventListener('click',function(){lb.close()});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+})();
+</script>
+<script>
+(function(){
+  // 체험 칸: 높이 맞추기 · 보는 동안 위 메뉴 숨기기 · 건너뛰기 · 키보드 넘기기
+  var fr=document.getElementById('tourFrame'), top=document.querySelector('.top'),
+      bar=document.getElementById('progress'), dots=document.getElementById('dots');
+  function sendVh(){ if(fr.contentWindow) fr.contentWindow.postMessage({type:'vh', vh:innerHeight}, '*'); }
+  fr.addEventListener('load', sendVh); addEventListener('resize', sendVh);
+  addEventListener('message', function(e){
+    if(e.source!==fr.contentWindow) return;
+    var d=e.data||{};
+    if(d.type==='tour-h') fr.style.height=Math.max(innerHeight, d.h)+'px';
+    if(d.type==='tour-skip') document.getElementById('hello').scrollIntoView({behavior:'smooth'});
+  });
+  var inTour=true;
+  function mark(){
+    var r=fr.getBoundingClientRect(); inTour = r.bottom > innerHeight*0.5;
+    [top,bar,dots].forEach(function(el){ el.classList.toggle('away', inTour); });
+  }
+  addEventListener('scroll', mark, {passive:true}); mark();
+  addEventListener('keydown', function(e){
+    if(!inTour || /INPUT|TEXTAREA/.test((e.target||{}).tagName||'')) return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); fr.contentWindow.postMessage({type:'key', key:e.key}, '*'); }
+  });
+})();
+</script>
+<script>
+/* 판 중 기록 — 체험 4번째 장면과 같은 값(11/14 2반장 동1국, 앱 재생 기록의 칸별 처음 본 시각, 영상 0초 = 13:07:12.7) */
+(() => {
+  const vid = document.getElementById('dhVid'); if (!vid) return;
+  const REC = {"river":{"top":[["3z",36.3,0,null],["4z",62.3,0,null],["1z",86.3,0,null],["9s",114.3,0,null],["6s",144.3,0,null],["4z",164.3,0,null],["5s",192.3,0,null],["6z",222.3,0,null],["5z",266.3,0,276.3],["1s",336.3,0,null],["1s",366.3,0,null],["8p",396.3,0,null],["8p",422.3,0,null],["3s",450.3,0,null],["1p",468.3,0,null],["1s",494.3,0,null],["8m",540.3,0,null]],"left":[["4z",44.3,0,null],["2z",68.3,0,null],["1z",90.3,0,null],["2p",120.3,0,null],["2z",146.3,0,null],["1p",168.3,0,null],["9m",198.3,0,null],["9p",228.3,0,null],["9s",272.3,0,null],["4p",342.3,0,null],["7z",372.3,0,null],["8s",408.3,0,null],["4m",432.3,0,null],["3s",452.3,0,null],["5s",476.3,0,null],["8s",500.3,0,null]],"bottom":[["1z",48.3,0,null],["1s",74.3,0,null],["9s",96.3,0,null],["7s",126.3,0,null],["2p",152.3,0,null],["3p",174.3,0,null],["5z",204.3,0,null],["6m",240.3,1,null],["4p",276.3,0,null],["1m",344.3,0,null],["3z",374.3,0,null],["7p",410.3,0,null],["8s",438.3,0,null],["9m",456.3,0,null],["4p",480.3,0,null],["4s",500.3,0,null]],"right":[["9m",56.3,0,null],["1z",78.3,0,null],["1p",102.3,0,null],["1p",134.3,0,null],["6z",158.3,0,null],["2p",186.3,0,null],["4p",216.3,0,null],["9p",260.3,0,null],["4m",324.3,1,null],["7z",350.3,0,366.3],["5s",378.3,0,null],["6z",416.3,0,null],["0s",444.3,0,null],["6p",462.3,0,null],["3p",488.3,0,null],["7s",506.3,0,null]]},"melds":[{"side":"left","tiles":["5z","5z","5z"],"from":"top","t":276.3},{"side":"top","tiles":["7z","7z","7z"],"from":"right","t":366.3}],"riichi":{"bottom":240.3,"right":324.3},"dora":{"tile":"5m","t":174.4}};
+  const SIDES = [['top','동','박듬직'],['left','남','조성환'],['bottom','서','진준형'],['right','북','삿삐']];
+  const NAME = Object.fromEntries(SIDES.map(x => [x[0], x[1] + ' ' + x[2]]));
+  const LABEL = Object.fromEntries(SIDES.map(x => [x[0], `<b>${x[1]}</b>${x[2]}`]));
+  const TILES = '0m,0p,0s,1m,1p,1s,1z,2m,2p,2s,2z,3m,3p,3s,3z,4m,4p,4s,4z,5m,5p,5s,5z,6m,6p,6s,6z,7m,7p,7s,7z,8m,8p,8s,9m,9p,9s'.split(',');
+  const HON = {1:'東',2:'南',3:'西',4:'北',5:'白',6:'發',7:'中'}, SU = {m:'萬', p:'筒', s:'索'};
+  const tileName = c => c[1] === 'z' ? HON[+c[0]] : (c[0] === '0' ? '빨간 5' : c[0]) + SU[c[1]];
+  const tileHTML = (c, cls = '') => `<i class="dh-t ${cls}" style="background-position:${(TILES.indexOf(c) / 36 * 100).toFixed(3)}% 0" title="${tileName(c)}"></i>`;
+  const $ = id => document.getElementById(id);
+  const T0 = 2.6, T1 = 376, RATE = 16;
+  let key = '';
+  function render(now, anim) {
+    const fresh = x => anim && now - x < 2 ? ' new' : '';
+    let n = 0;
+    const river = SIDES.map(([sd]) => {
+      const tl = REC.river[sd].filter(x => x[1] <= now); n += tl.length;
+      return `<div class="dh-row"><small>${LABEL[sd]}</small><div class="dh-tls">${tl.map(x =>
+        tileHTML(x[0], (x[2] ? 'ri' : '') + (x[3] != null && x[3] <= now ? ' gone' : '') + fresh(x[1]))).join('')}</div></div>`;
+    }).join('');
+    const ms = REC.melds.filter(m => m.t <= now);
+    const meld = ms.length ? ms.map(m => `<div class="dh-row"><small>${LABEL[m.side]}</small><div class="dh-meld">${m.tiles.map(c => tileHTML(c, fresh(m.t))).join('')}<i class="from">퐁 ← ${NAME[m.from].split(' ')[0]}</i></div></div>`).join('')
+      : '<div class="dh-none">아직 없음</div>';
+    const ri = SIDES.map(([sd, w, nm]) => `<div class="${REC.riichi[sd] != null && REC.riichi[sd] <= now ? 'on' : ''}"><b>${w}</b>${nm}</div>`).join('');
+    const dora = REC.dora.t <= now ? `${tileHTML(REC.dora.tile, fresh(REC.dora.t))}<span>표시패 확정 → 도라</span>${tileHTML('6m', fresh(REC.dora.t))}` : '<span class="dh-none">표시패 읽는 중…</span>';
+    const k = river + meld + ri + dora;
+    if (k === key) return; key = k;
+    $('dhRiver').innerHTML = river; $('dhMeld').innerHTML = meld; $('dhRiichi').innerHTML = ri; $('dhDora').innerHTML = dora;
+    $('dhClock').textContent = `동1국 · 버린 패 ${n}장`;
+  }
+  render(T1, false);  // 재생 전에는 끝 상태를 보여 줌
+  const btn = $('dhPlay'), prog = $('dhProg');
+  let timer = 0;
+  function stop(done) {
+    clearInterval(timer); vid.pause();
+    if (done) { render(T1, false); prog.style.width = '100%'; }
+    btn.innerHTML = '↻ 다시 재생 <small>16배속 · 약 23초</small>'; btn.hidden = false;
+  }
+  function tick() {
+    const now = vid.currentTime;
+    render(now, true);
+    prog.style.width = Math.max(0, Math.min(100, (now - T0) / (T1 - T0) * 100)) + '%';
+    if (now >= T1 || vid.ended) stop(true);
+  }
+  btn.addEventListener('click', () => {
+    btn.hidden = true; key = ''; render(T0, false); prog.style.width = '0%';
+    const go = () => { vid.currentTime = T0; vid.playbackRate = RATE; vid.play().catch(() => stop(false)); clearInterval(timer); timer = setInterval(tick, 120); };
+    if (vid.readyState >= 1) go(); else { vid.preload = 'auto'; vid.addEventListener('loadedmetadata', go, {once: true}); vid.load(); }
+  });
+})();
+</script>
+<script>
+/* 손패 LLM 분석 — 체험 9번째 장면과 같은 값(11/14 2반장 동2국 진준형, E2E B 의 차례 답 + 최종 패보 w12, 시각은 tour/hand2.mp4 기준) */
+(() => {
+  const hv = document.getElementById('hdVid'); if (!hv) return;
+  const HT = {"seg":[[2,0.0,3.85],[3,3.85,8.65],[4,8.65,16.8],[5,16.8,19.35],[6,19.35,22.3],[7,22.3,36.7]],"H":{"0":["3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s","4z"],"1":["3m","3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s"],"2":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"],"3":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"],"4":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"],"5":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"],"6":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"],"7":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},"T":{"1":{"k":13,"j":1,"d":"3m","x":"4z"},"2":{"k":5,"j":12,"d":"9p","x":"9m","p":72},"3":{"d":"5z","x":"5z","p":85},"4":{"k":13,"j":1,"d":"2m","x":"4s","p":85},"5":{"d":"9m","x":"9m","p":80},"6":{"d":"7p","x":"7p","p":88},"7":{"k":9,"j":5,"d":"4m","x":"3p","p":75,"ri":1}},"late":["2z","1p","8m","4s","5s","3z","6m"]};
+  const TILES = '0m,0p,0s,1m,1p,1s,1z,2m,2p,2s,2z,3m,3p,3s,3z,4m,4p,4s,4z,5m,5p,5s,5z,6m,6p,6s,6z,7m,7p,7s,7z,8m,8p,8s,9m,9p,9s'.split(',');
+  const HON = {1:'東',2:'南',3:'西',4:'北',5:'白',6:'發',7:'中'}, SU = {m:'萬', p:'筒', s:'索'};
+  const tileName = c => c[1] === 'z' ? HON[+c[0]] : (c[0] === '0' ? '빨간 5' : c[0]) + SU[c[1]];
+  const tl = (c, cls = '') => `<i class="dh-t ${cls}" style="background-position:${(TILES.indexOf(c) / 36 * 100).toFixed(3)}% 0" title="${tileName(c)}"></i>`;
+  const $ = id => document.getElementById(id);
+  const QT = '<i class="dh-t qm"></i>';
+  const HEND = HT.seg[HT.seg.length - 1][2], RATE = 2;
+  const FIRST = '끝 손패 · 화료 때 펼쳐서 알게 된 13장';
+  const hs = { phase: 'read', open: new Set(), cur: null, hand: HT.H[7], out: -1, ins: -1, lab: FIRST };
+  let key = '';
+  function rowFor(n, t, readDone) {
+    const a = HT.T[n], open = hs.open.has(n), cls = hs.cur === n ? ' now' : '';
+    const tag = a.ri ? '<span class="tag">리치</span>' : '';
+    let q;
+    if (n === 1) q = '손패 줄 읽기 시작 전 차례 — 끝까지 되짚어 채움';
+    else if (!readDone) return `<div class="hd-t now"><b>${n}순</b><div><div class="q">영상을 읽는 중…</div></div></div>`;
+    else q = a.k ? `"${a.k}번 칸을 버리고, 뽑은 패는 ${a.j}번 칸에"` : '"뽑은 패를 그대로 버림"';
+    const r = !open ? `<span class="wait">패 종류는 거꾸로 되짚을 때 채움</span> ${QT}`
+      : a.k ? `뽑음 ${tl(a.d)} → ${a.j}번 칸 · 버림 ${tl(a.x)}${tag}` : `뽑고 바로 버림 ${tl(a.d)}${tag}`;
+    const fresh = readDone && n > 1 && hs.phase === 'read' && t - HT.seg.find(x => x[0] === n)[2] < 1.2 ? ' new' : '';
+    if (!a.k) return `<div class="hd-t${cls}${fresh}"><b>${n}순</b><div><div class="q">${q}<span class="r1">${open ? tl(a.d) : QT}</span></div></div></div>`;
+    return `<div class="hd-t${cls}${fresh}"><b>${n}순</b><div><div class="q">${q}</div><div class="r">${r}</div></div></div>`;
+  }
+  function render(t) {
+    const done = HT.seg.filter(x => x[2] <= t + 0.05).map(x => x[0]);
+    const cur = HT.seg.find(x => x[1] <= t && t < x[2] - 0.05);
+    const rows = [rowFor(1, t, true)];
+    HT.seg.forEach(([n]) => { if (done.includes(n)) rows.push(rowFor(n, t, true)); else if (cur && cur[0] === n) rows.push(rowFor(n, t, false)); });
+    if (done.includes(7)) {
+      const open = hs.open.has(8);
+      rows.push(`<div class="hd-t${hs.cur === 8 ? ' now' : ''}"><b>8~14순</b><div><div class="q">리치 뒤 그대로 버림<span class="r1">${open ? HT.late.map(c => tl(c)).join('') : QT}</span></div></div></div>`);
+    }
+    const hand = hs.hand.map((c, k) => tl(c, k === hs.out ? 'out' : k === hs.ins ? 'in' : '')).join('');
+    const k = hs.lab + hand + rows.join('');
+    if (k === key) return; key = k;
+    $('hdLab').textContent = hs.lab; $('hdHand').innerHTML = hand; $('hdTurns').innerHTML = rows.join('');
+  }
+  const finalState = () => { Object.assign(hs, { phase: 'done', open: new Set([1, 2, 3, 4, 5, 6, 7, 8]), cur: null, hand: HT.H[0], out: -1, ins: -1, lab: '처음 손패(배패)까지 되짚음' }); key = ''; render(HEND); };
+  finalState();  // 재생 전에는 다 되짚은 끝 상태
+  const btn = $('hdPlay'), prog = $('hdProg');
+  let timer = 0, run = 0;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function backCalc(id) {
+    hs.phase = 'back'; hs.cur = 8; hs.open.add(8); hs.lab = '거꾸로 되짚는 중 · 리치 뒤는 손패 그대로'; render(HEND);
+    await sleep(1100); if (id !== run) return;
+    for (let n = 7; n >= 1; n--) {
+      const a = HT.T[n];
+      hs.cur = n; hs.open.add(n); hs.lab = `거꾸로 되짚는 중 · ${n}순 전 손패`;
+      if (a.k) {
+        hs.hand = HT.H[n]; hs.out = a.j - 1; hs.ins = -1; render(HEND);
+        await sleep(650); if (id !== run) return;
+        hs.hand = HT.H[n - 1]; hs.out = -1; hs.ins = a.k - 1; render(HEND);
+        await sleep(850); if (id !== run) return;
+      } else {
+        hs.out = -1; hs.ins = -1; render(HEND);
+        await sleep(700); if (id !== run) return;
+      }
+    }
+    finalState();
+    btn.innerHTML = '↻ 다시 재생 <small>2배속 · 약 30초</small>'; btn.hidden = false;
+  }
+  function tick(id) {
+    const t = hv.currentTime;
+    render(t);
+    prog.style.width = Math.min(100, t / HEND * 100) + '%';
+    if (t >= HEND - 0.05 || hv.ended) { clearInterval(timer); hv.pause(); render(HEND); backCalc(id); }
+  }
+  btn.addEventListener('click', () => {
+    const id = ++run;
+    btn.hidden = true; prog.style.width = '0%';
+    Object.assign(hs, { phase: 'read', open: new Set(), cur: null, hand: HT.H[7], out: -1, ins: -1, lab: FIRST }); key = ''; render(0);
+    const go = () => { hv.currentTime = 0; hv.playbackRate = RATE; hv.play().catch(() => { btn.hidden = false; }); clearInterval(timer); timer = setInterval(() => tick(id), 120); };
+    if (hv.readyState >= 1) go(); else { hv.preload = 'auto'; hv.addEventListener('loadedmetadata', go, {once: true}); hv.load(); }
+  });
+})();
+</script>
+</body>
+</html>
