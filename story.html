@@ -564,6 +564,14 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .onetouch{position:relative}
 .onetouch h3{padding-top:22px}
 .think-hd .dec-hd{display:block;margin:0 0 6px -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--gold);text-shadow:0 4px 0 #3a2e12,0 8px 24px rgba(0,0,0,.55)}
+.rsd .wm-box{align-items:flex-start;justify-content:flex-start;gap:14px}
+.rsd-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.rsd-l li{position:relative;padding-left:16px;font-size:16px;line-height:1.55;color:var(--ink)}
+.rsd-l li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--prob)}
+.rsd .good .rsd-l li::before{background:var(--res)}
+.rsd-r{margin:0;font-size:15.5px;font-weight:700;color:var(--ink2)}
+.rsd .good .rsd-r{color:var(--res)}
+.rsd-end{margin:18px 0 0;font-size:16px;color:var(--ink2);text-align:center}
 .fdef b{color:var(--gold2)}
 .band{position:relative;margin-top:68px}
 .band .hd{position:absolute;left:-14px;top:0;transform:translateY(-62%);margin:0;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--prob);text-shadow:0 4px 0 #3a1830,0 8px 24px rgba(0,0,0,.55);pointer-events:none}
@@ -1105,7 +1113,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     </div>
 
     <div class="rsite">
-      <div class="rs-head"><span class="rs-tag">RECORDS SITE</span><h3>끝난 대국은 앱이 기록 사이트에 올리고, 순위와 전적은 웹에서 봅니다</h3><p>모임이 원래 쓰던 기록 사이트(마블리)는 제가 운영하는 곳이 아니어서, 판마다의 기록이나 패보 데이터를 올릴 수 없었습니다. 그래서 기록용 사이트를 따로 만들어 11/25에 운영에 올렸습니다. 마블리에는 지금처럼 최종 결과를 올리고, 순위표와 대국은 각자 휴대폰으로 이 사이트에서 봅니다.</p></div>
+      <div class="rs-head"><span class="rs-tag">RECORDS SITE</span><h3>끝난 대국은 앱이 기록 사이트에 올리고, 순위와 전적은 웹에서 봅니다</h3></div>
       <div class="rs-split">
         <div class="rs-left">
           <figure><a href="img/web_rank.jpg" target="_blank"><img src="img/web_rank.jpg" width="1320" height="728" alt="대국 기록 사이트 순위표" loading="lazy"></a></figure>
@@ -1116,6 +1124,19 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
         </div>
       </div>
     </div>
+
+    <div class="think-hd"><span class="dec-hd" aria-label="만들면서 고민한 것">DECISION</span><h3>기록 사이트는 왜 따로 만들었나</h3></div>
+    <div class="wm-split rsd">
+      <div class="wm-box bad"><span class="wm-cap">모임이 쓰던 사이트(마블리)</span>
+        <ul class="rsd-l"><li>제가 운영하는 곳이 아니라 고칠 수 없습니다</li><li>최종 점수만 올릴 수 있습니다</li></ul>
+        <p class="rsd-r">→ 앱이 입력 칸을 대신 채워 주는 데까지만 합니다</p>
+      </div>
+      <div class="wm-box good"><span class="wm-cap">직접 만든 기록 사이트 ✓</span>
+        <ul class="rsd-l"><li>필요한 기능을 직접 넣을 수 있습니다</li><li>판마다의 기록과 패보까지 올립니다</li></ul>
+        <p class="rsd-r">→ 순위표와 패보를 각자 휴대폰으로 봅니다</p>
+      </div>
+    </div>
+    <p class="rsd-end">모임은 지금처럼 마블리를 쓰고, 마블리에 없는 것만 따로 만들었습니다.</p>
   </div>
 </section>
 
