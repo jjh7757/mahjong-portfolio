@@ -467,7 +467,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .nx-tags{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:22px}
 .rs-tag small{font-size:12.5px;letter-spacing:0;font-weight:700;margin-left:6px}
 .nx-design{font-size:14px;font-weight:700;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:6px 16px}
-.nx-split{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.nx-split{display:block}
 .nx-fig{margin:0}
 .nx-fig a{display:block;cursor:zoom-in}
 .nx-fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line2)}
@@ -552,7 +552,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .vdlg-in{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .vdlg-box,.vdlg-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vdlg-x{position:absolute;right:-6px;top:-46px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:#1c2558;color:var(--ink);font-size:17px;cursor:pointer}
-.cl-video{margin:0 auto 32px;max-width:900px}
+.cl-video{margin:0 auto 72px;max-width:900px}
 .cl-vbox{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line2)}
 .cl-vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .cl-video figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
@@ -1119,8 +1119,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     <h2>탁자마다 카메라 다섯 대로, <em>손패 앞면을 직접 보게</em> 하는 설계입니다</h2>
     <p class="lede">휴대폰 한 대를 스탠드에 달아 쓰면서 드러난 한계를 모아, 정식으로 설치한다면 어떤 모습이어야 하는지를 설계했습니다.</p>
     <div class="nx-split">
-      <figure class="nx-fig"><a href="img/store_install.jpg" target="_blank"><img src="img/store_install.jpg" width="1600" height="893" alt="매장 설치 구상도" loading="lazy"></a><figcaption>매장 설치 구상도(이미지 생성 모델로 그린 그림입니다).</figcaption></figure>
-      <div class="nx-grid"><div class="nx-card"><div class="nx-big">5<small>대</small></div><h4>탁자마다 카메라</h4><p>테두리 안쪽 네 대가 각자의 손패 앞면을, 위의 한 대가 버린 패를 봅니다.</p></div><div class="nx-card"><div class="nx-big">1<small>선</small></div><h4>탁자에서 나가는 선</h4><p>랜선 한 가닥으로 전기와 데이터를 함께 받습니다. 카메라 20대를 합쳐도 약 96Mbps라 1GbE면 충분합니다.</p></div><div class="nx-card"><div class="nx-big">0<small>장</small></div><h4>매장 밖으로 나가는 영상</h4><p>판독은 카운터의 미니 PC 안에서 끝내고, 점수와 패보만 기록 사이트로 보냅니다.</p></div><div class="nx-card"><div class="nx-big">2<small>개</small></div><h4>카메라마다 스트림</h4><p>저화질로 움직임만 보다가, 읽을 순간에만 고화질 장면을 꺼냅니다.</p></div></div>
+      <figure class="nx-fig"><a href="img/store_install.jpg" target="_blank"><img src="img/store_install.jpg" width="1600" height="893" alt="매장 설치 구상도" loading="lazy"></a></figure>
     </div>
     <div class="nx-cmp">
       <div class="nx-head"><span class="rs-tag">BEFORE → AFTER</span><h3>지금 방식의 한계 넷에 이 설계가 답합니다</h3></div>
@@ -1136,6 +1135,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 <!-- ════════ 맺으며 ════════ -->
 <section class="sec closing" id="closing">
   <div class="wrap">
+    <figure class="cl-video"><div class="cl-vbox"><iframe src="https://www.youtube-nocookie.com/embed/4LbvlWbvBe0?rel=0" title="11/14 매장 실제 대국 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>11/14 매장 실제 대국 영상</figcaption></figure>
     <div class="cl-tag"><span class="rs-tag">◆ CLOSING <small>· 맺으며</small></span></div>
     <p class="cl-q"><span class="cl-q1">모델을 잘 만드는 것보다 중요했던 것은</span><span class="cl-q2"><em class="llm">LLM</em>으로 풀 문제와 <em class="dl">딥러닝</em>으로 풀 문제를<br>나누는 일이었습니다.</span></p>
     <div class="cl-grid">
@@ -1143,9 +1143,6 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
       <div class="nx-card cl-card"><div class="cl-shot"><img src="img/ag3_zoom.jpg" alt="에이전트가 키운 그림" loading="lazy"></div><span class="cl-k llm">LLM</span><h4>보고 판단해야 하는 일</h4><p>손에 가려진 장면에서 어느 칸을 바꿨는지 추론하는 일은, LLM 에이전트가 다른 어떤 방법보다 나았습니다.</p></div>
       <div class="nx-card cl-card"><div class="cl-shot"><img src="img/rv_review.jpg" alt="등급과 최선의 패를 보여 주는 복기 화면" loading="lazy"></div><span class="cl-k code">코드</span><h4>틀리면 안 되는 일</h4><p>점수와 리뷰 등급은 어느 모델에도 맡기지 않고, 코드로 계산했습니다.</p></div>
     </div>
-    <p class="cl-end">어디에 무엇을 써야 하는지는 재 보기 전에는 알 수 없었습니다.</p>
-    <figure class="cl-video"><div class="cl-vbox"><iframe src="https://www.youtube-nocookie.com/embed/4LbvlWbvBe0?rel=0" title="11/14 매장 실제 대국 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>11/14 매장 실제 대국 영상</figcaption></figure>
-    <div class="cl-links"><a class="cl-btn pri" href="mailto:junhyeong7757@gmail.com">✉ junhyeong7757@gmail.com</a></div>
   </div>
 </section>
 
@@ -1153,10 +1150,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
   <div class="wrap">
     <div class="links">
       <a class="main" href="https://jjh7757.github.io/mahjong-portfolio/full.html">기능 체험 포트폴리오 ↗</a>
-      <a href="https://youtu.be/4LbvlWbvBe0">▶ 매장 실제 대국 영상</a>
       <a href="https://github.com/jjh7757/mahjong_calc">GitHub · 앱</a>
-      <a href="https://github.com/jjh7757/mahjong-recognizer">GitHub · 판독 서버</a>
-      <a href="https://mahjong.ai-agent-develop.cloud/records/">대국 기록 사이트</a>
     </div>
     © 2026 진준형 · 오프라인 마작을 위한 AI · ✉ junhyeong7757@gmail.com
   </div>
