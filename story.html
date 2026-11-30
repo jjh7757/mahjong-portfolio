@@ -572,6 +572,18 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .rsd-r{margin:0;font-size:15.5px;font-weight:700;color:var(--ink2)}
 .rsd .good .rsd-r{color:var(--res)}
 .rsd-end{margin:18px 0 0;font-size:16px;color:var(--ink2);text-align:center}
+.vf-big{margin:0 0 6px -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--sol);text-shadow:0 4px 0 #1d2b5c,0 8px 24px rgba(0,0,0,.55)}
+.vfy{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.vfy-c{display:flex;flex-direction:column;gap:18px;border:1px solid var(--line2);background:rgba(10,16,48,.5);border-radius:14px;padding:24px}
+.vfy-c h4{margin:0;font-size:22px}
+.vfy-im{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#05081a;border:1px solid var(--line2)}
+.vfy-im a{display:block;width:100%;height:100%;cursor:zoom-in}
+.vfy-im img{width:100%;height:100%;object-fit:cover;object-position:top}
+.vfy-step{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+.vfy-step span{font-size:14px;font-weight:800;color:var(--bg0);background:var(--sol);border-radius:999px;padding:3px 0;text-align:center;margin-top:2px}
+.vfy-step ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.vfy-step li{font-size:16.5px;line-height:1.55;color:var(--ink)}
+@media (max-width:900px){.vfy{grid-template-columns:1fr}}
 .fdef b{color:var(--gold2)}
 .band{position:relative;margin-top:68px}
 .band .hd{position:absolute;left:-14px;top:0;transform:translateY(-62%);margin:0;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--prob);text-shadow:0 4px 0 #3a1830,0 8px 24px rgba(0,0,0,.55);pointer-events:none}
@@ -1140,6 +1152,29 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
   </div>
 </section>
 
+
+
+<!-- ════════ 검증 ════════ -->
+<section class="sec" id="verify">
+  <div class="wrap">
+    <p class="vf-big" aria-label="검증">VERIFY</p>
+    <h2>결과 숫자는 <em>이렇게 채점했습니다</em></h2>
+    <div class="vfy">
+      <div class="vfy-c">
+        <h4>사진 판독</h4>
+        <div class="vfy-im"><img style="object-position:center" src="img/r11_win_photo.jpg" alt="매장 실제 대국에서 찍은 탁자 사진" loading="lazy"></div>
+        <div class="vfy-step"><span>정답</span><ul><li>학습에 쓰지 않은 매장 실제 대국 사진만 시험에 씁니다.</li><li>손이 가린 사진은 채점 전에 미리 뺍니다.</li></ul></div>
+        <div class="vfy-step"><span>채점</span><ul><li>합격 기준은 학습 전에 정합니다.</li><li>점수까지 맞았는지로 셉니다.</li></ul></div>
+      </div>
+      <div class="vfy-c">
+        <h4>패보</h4>
+        <div class="vfy-im"><a href="img/truth_page.jpg" target="_blank"><img src="img/truth_page.jpg" alt="직접 만든 정답 입력 페이지" loading="lazy"></a></div>
+        <div class="vfy-step"><span>정답</span><ul><li>정답 입력 페이지를 따로 만들었습니다.</li><li>녹화를 한 차례씩 보며 직접 정답을 적었습니다.</li></ul></div>
+        <div class="vfy-step"><span>채점</span><ul><li>방식을 바꿔도 정답은 바꾸지 않습니다.</li><li>처음 보는 판에서 채점합니다.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ════════ 설치 설계 ════════ -->
 <section class="sec" id="next">
