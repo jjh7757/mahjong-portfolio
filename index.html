@@ -465,6 +465,8 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .archsvg .ar.g{stroke:#17513f;stroke-width:2.2}
 /* 배포 흐름 띠(12-01) — 서버 줄 · 앱 줄, 단계 이름만 */
 .cicd{margin-top:56px}
+.big-hd{margin:0 0 10px -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--gold);text-shadow:0 4px 0 #3a2e12,0 8px 24px rgba(0,0,0,.55)}
+@media (max-width:600px){.big-hd{font-size:clamp(34px,10.5vw,56px)}}
 .cicd-big{margin:0 0 6px -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--gold);text-shadow:0 4px 0 #3a2e12,0 8px 24px rgba(0,0,0,.55)}
 .cicd-lead{margin:0 0 22px;font-size:clamp(18px,1.9vw,22px);font-weight:700;color:var(--ink)}
 .cicd-lane{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:stretch}
@@ -744,7 +746,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 
 <section class="sec" id="mahjong">
   <div class="wrap">
-    <p class="eyebrow">What is Mahjong</p>
+    <p class="big-hd" aria-label="마작이란">WHAT IS MAHJONG</p>
     <h1>마작을 모르셔도 됩니다.<br>알아 두실 것은 <em>세 가지</em>입니다</h1>
     <p class="lede">마작은 4명이 여러 판을 진행해 최종 점수가 높은 사람이 이기는 보드게임입니다.</p>
 
@@ -767,7 +769,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 <!-- ════════ 전체 구성 ════════ -->
 <section class="sec" id="arch">
   <div class="wrap">
-    <p class="eyebrow">Architecture · 전체 구성</p>
+    <p class="big-hd" aria-label="전체 구성">ARCHITECTURE</p>
     <h2>휴대폰이 찍고, 태블릿이 계산하고, <em>서버는 사진만 읽습니다</em></h2>
     <div class="arch-card">
       <svg class="archsvg" viewBox="0 0 1160 448" xmlns="http://www.w3.org/2000/svg">
