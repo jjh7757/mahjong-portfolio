@@ -463,32 +463,24 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .archsvg .lt{font-size:13.5px;fill:#1d2227}
 .archsvg .ar{fill:none;stroke:#47505a;stroke-width:1.6}
 .archsvg .ar.g{stroke:#17513f;stroke-width:2.2}
-/* 배포 흐름 띠(12-01) — 서버 줄 · 앱 줄 */
-.cicd{margin-top:22px;border:1px solid var(--line2);background:rgba(20,28,66,.55);padding:22px 24px 18px}
-.cicd-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px}
-.cicd-hd b{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold)}
-.cicd-hd span{font-size:15px;color:var(--ink)}
-.cicd-lane{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:stretch}
+/* 배포 흐름 띠(12-01) — 서버 줄 · 앱 줄, 단계 이름만 */
+.cicd{margin-top:56px}
+.cicd-big{margin:0 0 6px -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--gold);text-shadow:0 4px 0 #3a2e12,0 8px 24px rgba(0,0,0,.55)}
+.cicd-lead{margin:0 0 22px;font-size:clamp(18px,1.9vw,22px);font-weight:700;color:var(--ink)}
+.cicd-lane{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:stretch}
 .cicd-lane + .cicd-lane{margin-top:14px}
-.cicd-who{display:flex;flex-direction:column;justify-content:center;border-right:2px solid var(--gold3);padding-right:12px}
-.cicd-who b{font-size:15px;color:var(--ink)}
-.cicd-who small{font-size:11.5px;color:var(--muted);line-height:1.4}
-.cicd-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);gap:22px;margin:0;padding:0;list-style:none}
-.cicd-flow li{position:relative;border:1px solid var(--line2);padding:12px 14px 11px;background:rgba(11,16,41,.6)}
+.cicd-who{display:flex;align-items:center;border-right:2px solid var(--gold3);padding-right:12px}
+.cicd-who b{font-size:17px;color:var(--ink)}
+.cicd-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
+.cicd-flow li{position:relative;display:flex;align-items:center;min-height:64px;border:1px solid var(--line2);padding:12px 16px;background:rgba(11,16,41,.6)}
 .cicd-flow li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:0;height:0;border:6px solid transparent;border-left:8px solid var(--gold);transform:translateY(-50%)}
-.cicd-flow h4{margin:0 0 4px;font-size:15px;color:var(--ink)}
-.cicd-flow p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.5}
+.cicd-flow h4{margin:0;font-size:16px;color:var(--ink)}
 .cicd-flow li.chk{border-color:var(--gold);border-width:1.5px;background:rgba(233,196,106,.08)}
 .cicd-flow li.chk h4{color:var(--gold2)}
-.cicd-flow li.chk p.ok{display:flex;gap:6px}
-.cicd-flow li.chk p.ok::before{content:"✓";color:var(--res);font-weight:800}
 .cicd-flow li.man{border-style:dashed;background:transparent}
 .cicd-flow li.man h4{color:var(--ink2)}
 .cicd-flow li.man h4 small{font-size:11px;font-weight:700;color:var(--bg0);background:var(--muted);padding:1px 6px;margin-left:6px;vertical-align:2px}
-.cicd-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
-.cicd-notes p{margin:0;font-size:13px;color:var(--ink2);line-height:1.6}
-.cicd-notes b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
-@media (max-width:900px){.cicd-lane{grid-template-columns:1fr}.cicd-who{border-right:0;border-bottom:2px solid var(--gold3);padding:0 0 6px}.cicd-lane + .cicd-lane{margin-top:24px}.cicd-flow,.cicd-notes{grid-template-columns:1fr}.cicd-flow{gap:18px}.cicd-flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;border:6px solid transparent;border-top:8px solid var(--gold);transform:translateX(-50%)}}
+@media (max-width:900px){.cicd-lane{grid-template-columns:1fr}.cicd-who{border-right:0;border-bottom:2px solid var(--gold3);padding:0 0 6px}.cicd-lane + .cicd-lane{margin-top:24px}.cicd-flow{grid-template-columns:1fr;gap:18px}.cicd-flow li{min-height:0}.cicd-flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;border:6px solid transparent;border-top:8px solid var(--gold);transform:translateX(-50%)}}
 .archsvg .al{font-size:12px;fill:#47505a;paint-order:stroke;stroke:#fafbfb;stroke-width:4px;stroke-linejoin:round}
 .nx-tags{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:22px}
 .rs-tag small{font-size:12.5px;letter-spacing:0;font-weight:700;margin-left:6px}
@@ -514,7 +506,10 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .nx-r .fut{color:var(--ink);font-weight:700}
 .nx-r .ar{color:var(--gold);font-size:20px;font-weight:800}
 .nx-r.hd{background:transparent;border:0;padding:0 22px;margin-bottom:8px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
-.closing{text-align:center}
+.closing{text-align:left}
+.cl-big{margin:0 0 6px -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--ink);text-shadow:0 4px 0 #3a3426,0 8px 24px rgba(0,0,0,.55)}
+.cl-h{margin-bottom:40px}
+.cl-h em.dl{color:var(--res)}
 .cl-tag{margin-bottom:26px}
 .cl-q{font-size:clamp(26px,3.6vw,46px);line-height:1.45;font-weight:300;letter-spacing:-.035em;margin:0 auto 60px;max-width:1120px}
 .cl-q b{font-weight:800;color:var(--gold)}
@@ -523,7 +518,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .cl-q2 em{font-style:normal}
 .cl-q2 em.llm{color:var(--gold)}
 .cl-q2 em.dl{color:var(--res)}
-.cl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
+.cl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;text-align:left}
 .cl-shot{aspect-ratio:16/9;overflow:hidden;border-radius:6px;margin-bottom:16px;background:#000}
 .cl-shot img{width:100%;height:100%;object-fit:cover;display:block}
 .cl-end{margin:56px 0 28px;color:var(--ink2);font-size:17px}
@@ -549,15 +544,21 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .cb-list .no{color:var(--prob);background:rgba(255,138,152,.1)}
 .cb-src{margin:12px 0 0;font-size:13px;color:var(--muted)}
 @media (max-width:900px){.cb{grid-template-columns:1fr}.cb-ar{justify-self:center;transform:rotate(90deg)}}
+.cl-card .cl-kbig{margin:0 0 14px -4px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(26px,2.9vw,36px);line-height:1;letter-spacing:.01em;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.45)}
+@media (max-width:900px){.cl-card .cl-kbig{font-size:34px}}
+.cl-card .cl-kbig.dl{color:var(--res)}
+.cl-card .cl-kbig.llm{color:var(--gold)}
+.cl-card .cl-kbig.code{color:var(--sol)}
 .cl-k{display:inline-block;font-size:13px;font-weight:800;padding:3px 12px;border-radius:999px;margin-bottom:10px;color:var(--bg0)}
 .cl-k.dl{background:var(--res)}
 .cl-k.llm{background:var(--gold)}
 .cl-k.code{background:var(--sol)}
 .cl-card .cl-shot img[src*="rv_review"]{object-position:top}
 .ba-hd,.ba-r{display:grid;grid-template-columns:1fr 40px 1fr;gap:14px;align-items:stretch}
-.ba-hd{margin-bottom:10px;font-size:14px;font-weight:800;letter-spacing:.04em}
-.ba-hd .now{color:var(--prob);padding-left:4px}
-.ba-hd .fut{color:var(--res);padding-left:4px}
+.ba-hd{margin-bottom:14px;align-items:end;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:.01em}
+.ba-hd .now{color:var(--prob);text-shadow:0 4px 0 #3a1830,0 8px 24px rgba(0,0,0,.55);margin-left:-8px}
+.ba-hd .mid{visibility:hidden}
+.ba-hd .fut{color:var(--res);text-shadow:0 4px 0 #123a2a,0 8px 24px rgba(0,0,0,.55);margin-left:-8px}
 .ba-r{margin-bottom:12px}
 .ba-r > b{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--ink)}
 .ba-r > b i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--bg0);font-size:15px;flex:0 0 auto}
@@ -572,7 +573,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .ba-fut li{color:var(--ink);font-weight:700}
 .ba-fut li::before{background:var(--res)}
 .ba-ar{align-self:center;justify-self:center;font-size:24px;font-weight:800;color:var(--gold)}
-@media (max-width:900px){.ba-hd{display:none}.ba-r{grid-template-columns:1fr}.ba-ar{transform:rotate(90deg);justify-self:start}}
+@media (max-width:900px){.ba-hd{display:flex;gap:14px;align-items:center;font-size:clamp(34px,9vw,44px)}.ba-hd .mid{visibility:visible;font-family:inherit;font-style:normal;font-size:.6em;color:var(--gold)}.ba-r{grid-template-columns:1fr}.ba-ar{transform:rotate(90deg);justify-self:start}}
 .vdlg{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:min(1100px,94vw);overflow:visible}
 .vdlg::backdrop{background:rgba(4,6,20,.85)}
 .vdlg-in{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -602,6 +603,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 #next h2{margin-bottom:32px}
 .nx-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:0 0 6px}
 .nx-big-hd{margin:0 0 0 -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:#c7a8ff;text-shadow:0 4px 0 #2e1f5c,0 8px 24px rgba(0,0,0,.55)}
+@media (max-width:600px){.nx-big-hd{font-size:clamp(36px,11.5vw,56px)}}
 .nx-hd .nx-design{color:#e3d4ff;border-color:#c7a8ff}
 .vfy{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
 .vfy-c{display:flex;flex-direction:column;gap:18px;border:1px solid var(--line2);background:rgba(10,16,48,.5);border-radius:14px;padding:24px}
@@ -860,31 +862,27 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     </svg>
     </div>
     <div class="cicd" aria-label="배포 흐름">
-      <p class="cicd-hd"><b>CI/CD</b><span>GitHub Actions로 서버와 앱 모두 push 한 번이면 시험부터 확인까지 자동으로 진행됩니다</span></p>
+      <p class="cicd-big">CI/CD</p>
+      <p class="cicd-lead">GitHub Actions로 서버와 앱 모두 push 한 번이면 test부터 확인까지 자동으로 진행됩니다</p>
       <div class="cicd-lane">
-        <div class="cicd-who"><b>서버</b><small>판독 서버<br>기록 사이트</small></div>
+        <div class="cicd-who"><b>서버</b></div>
         <ol class="cicd-flow">
-          <li><h4>git push</h4><p>master에 올리면 시작합니다</p></li>
-          <li><h4>시험</h4><p>pytest, 기록 사이트는 실제 PostgreSQL로. 실패하면 멈춥니다</p></li>
-          <li><h4>이미지 빌드</h4><p>Docker 이미지를 만들어 ECR에 올립니다</p></li>
-          <li><h4>배포</h4><p>SSM으로 EC2에 새 이미지를 띄웁니다</p></li>
-          <li class="chk"><h4>운영 확인</h4><p class="ok">방금 올린 버전이 운영에 떴는지</p><p class="ok">코드의 API가 운영에 모두 있는지</p></li>
+          <li><h4>git push</h4></li>
+          <li><h4>test</h4></li>
+          <li><h4>이미지 빌드</h4></li>
+          <li><h4>배포</h4></li>
+          <li class="chk"><h4>운영 확인</h4></li>
         </ol>
       </div>
       <div class="cicd-lane">
-        <div class="cicd-who"><b>앱</b><small>Flutter<br>태블릿 · 휴대폰</small></div>
+        <div class="cicd-who"><b>앱</b></div>
         <ol class="cicd-flow">
-          <li><h4>git push</h4><p>PR과 master 모두 시작합니다</p></li>
-          <li><h4>시험</h4><p>정적 분석과 시험. 실패하면 멈춥니다</p></li>
-          <li><h4>APK 빌드</h4><p>master만. 운영 서버 키는 저장소 비밀값에서 넣습니다</p></li>
-          <li class="chk"><h4>서명 확인</h4><p>태블릿에 깔린 앱과 서명이 같은 APK만 올립니다</p></li>
-          <li class="man"><h4>태블릿 설치<small>사람</small></h4><p>올라온 APK를 adb로 덮어 설치합니다. 대국 기록이 지워지지 않게 직접 합니다</p></li>
+          <li><h4>git push</h4></li>
+          <li><h4>test</h4></li>
+          <li><h4>APK 빌드</h4></li>
+          <li class="chk"><h4>서명 확인</h4></li>
+          <li class="man"><h4>태블릿 설치<small>사람</small></h4></li>
         </ol>
-      </div>
-      <div class="cicd-notes">
-        <p><b>저장해 둔 키가 없습니다</b>실행마다 GitHub OIDC로 임시 권한만 받고, 서버에 SSH 포트를 열지 않습니다.</p>
-        <p><b>성공 표시를 그대로 믿지 않습니다</b>서버는 운영의 커밋 번호가 방금 올린 것과 같아야, 앱은 서명이 같아야 끝납니다.</p>
-        <p><b>실행 기록</b>서버 · 기록 사이트 배포 53회 중 52회 성공, 앱 CI 34회 성공 · 실패 0회입니다.</p>
       </div>
     </div>
   </div>
@@ -1237,14 +1235,13 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 <!-- ════════ 설치 설계 ════════ -->
 <section class="sec" id="next">
   <div class="wrap">
-    <div class="nx-hd"><p class="nx-big-hd" aria-label="설계안">BLUEPRINT</p></div>
+    <div class="nx-hd"><p class="nx-big-hd" aria-label="개선 방안">IMPROVEMENT</p></div>
     <h2>휴대폰 한 대의 한계를 고쳐,<br>탁자마다 카메라 다섯 대로 <em>손패 앞면을 직접 보게</em> 하는 설계입니다</h2>
     <div class="nx-split">
       <figure class="nx-fig"><a href="img/store_install.jpg" target="_blank"><img src="img/store_install.jpg" width="1600" height="893" alt="매장 설치 구상도" loading="lazy"></a></figure>
     </div>
     <div class="nx-cmp">
-      <div class="nx-head"><span class="rs-tag">BEFORE → AFTER</span><h3>지금 방식의 한계 넷에 이 설계가 답합니다</h3></div>
-      <div class="ba-hd"><span class="now">지금 — 휴대폰 한 대</span><span></span><span class="fut">설계 — 탁자마다 카메라 다섯 대</span></div>
+      <div class="ba-hd"><span class="now" aria-label="지금 방식">BEFORE</span><span class="mid" aria-hidden="true">→</span><span class="fut" aria-label="개선한 설계">AFTER</span></div>
       <div class="ba-r"><div class="ba-now"><ul><li>스탠드를 건드리면 구역을 다시 맞춰야 합니다</li><li>배터리가 닳고 발열이 생깁니다</li></ul></div><span class="ba-ar">→</span><div class="ba-fut"><ul><li>카메라를 고정해 둡니다</li><li>랜선 한 가닥으로 전원을 받습니다</li></ul></div></div>
       <div class="ba-r"><div class="ba-now"><ul><li>뒷면 손패를 LLM이 영상에서 추론합니다</li><li>한 게임에 약 71달러, 대국 뒤 30분이 걸립니다</li><li>끝 손패를 아는 한 사람만 기록됩니다</li></ul></div><span class="ba-ar">→</span><div class="ba-fut"><ul><li>앞면을 분류기로 읽어 비용이 들지 않습니다</li><li>대국 중에 미리 읽어 끝나자마자 패보가 나옵니다</li><li>네 사람 모두 기록됩니다</li></ul></div></div>
       <div class="ba-r"><div class="ba-now"><ul><li>손패가 복원된 판에서만 리뷰할 수 있습니다</li></ul></div><span class="ba-ar">→</span><div class="ba-fut"><ul><li>모든 판에서 네 사람 모두 리뷰할 수 있습니다</li></ul></div></div>
@@ -1257,12 +1254,12 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 <section class="sec closing" id="closing">
   <div class="wrap">
     <figure class="cl-video"><div class="cl-vbox"><iframe src="https://www.youtube-nocookie.com/embed/4LbvlWbvBe0?rel=0" title="11/14 매장 실제 대국 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption>11/14 매장 실제 대국 영상</figcaption></figure>
-    <div class="cl-tag"><span class="rs-tag">◆ CLOSING <small>· 맺으며</small></span></div>
-    <p class="cl-q"><span class="cl-q1">모델을 잘 만드는 것보다 중요했던 것은</span><span class="cl-q2"><em class="llm">LLM</em>으로 풀 문제와 <em class="dl">딥러닝</em>으로 풀 문제를<br>나누는 일이었습니다.</span></p>
+    <p class="cl-big" aria-label="맺으며">CLOSING</p>
+    <h2 class="cl-h">모델을 잘 만드는 것보다 중요했던 것은,<br><em>LLM</em>으로 풀 문제와 <em class="dl">딥러닝</em>으로 풀 문제를 나누는 일이었습니다</h2>
     <div class="cl-grid">
-      <div class="nx-card cl-card"><div class="cl-shot"><img src="img/scr_result2.jpg" alt="점수 결과 화면" loading="lazy"></div><span class="cl-k dl">딥러닝</span><h4>정해진 답을 빠르게 읽는 일</h4><p>패의 위치와 종류처럼 답이 정해진 일은, 직접 학습한 작은 모델이 LLM보다 빠르고 정확했습니다.</p></div>
-      <div class="nx-card cl-card"><div class="cl-shot"><img src="img/ag3_zoom.jpg" alt="에이전트가 키운 그림" loading="lazy"></div><span class="cl-k llm">LLM</span><h4>보고 판단해야 하는 일</h4><p>손에 가려진 장면에서 어느 칸을 바꿨는지 추론하는 일은, LLM 에이전트가 다른 어떤 방법보다 나았습니다.</p></div>
-      <div class="nx-card cl-card"><div class="cl-shot"><img src="img/rv_review.jpg" alt="등급과 최선의 패를 보여 주는 복기 화면" loading="lazy"></div><span class="cl-k code">코드</span><h4>틀리면 안 되는 일</h4><p>점수와 리뷰 등급은 어느 모델에도 맡기지 않고, 코드로 계산했습니다.</p></div>
+      <div class="nx-card cl-card"><p class="cl-kbig dl" aria-label="딥러닝">DEEP LEARNING</p><div class="cl-shot"><img src="img/scr_result2.jpg" alt="점수 결과 화면" loading="lazy"></div><h4>정해진 답을 빠르게 읽는 일</h4><p>패의 위치와 종류처럼 답이 정해진 일은, 직접 학습한 작은 모델이 LLM보다 빠르고 정확했습니다.</p></div>
+      <div class="nx-card cl-card"><p class="cl-kbig llm" aria-label="LLM">LLM</p><div class="cl-shot"><img src="img/ag3_zoom.jpg" alt="에이전트가 키운 그림" loading="lazy"></div><h4>보고 판단해야 하는 일</h4><p>손에 가려진 장면에서 어느 칸을 바꿨는지 추론하는 일은, LLM 에이전트가 다른 어떤 방법보다 나았습니다.</p></div>
+      <div class="nx-card cl-card"><p class="cl-kbig code" aria-label="코드">CODE</p><div class="cl-shot"><img src="img/rv_review.jpg" alt="등급과 최선의 패를 보여 주는 복기 화면" loading="lazy"></div><h4>틀리면 안 되는 일</h4><p>점수와 리뷰 등급은 어느 모델에도 맡기지 않고, 코드로 계산했습니다.</p></div>
     </div>
   </div>
 </section>
