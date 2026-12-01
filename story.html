@@ -49,6 +49,7 @@ img{max-width:100%;height:auto;display:block}
 .eyebrow{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold);margin:0 0 14px;text-transform:uppercase}
 h1,h2{line-height:1.3;letter-spacing:-.035em;font-weight:800;margin:0 0 16px}
 h1{font-size:clamp(30px,4.4vw,50px)}
+h1.mj-h{font-size:clamp(26px,3.4vw,40px)}
 h2{font-size:clamp(26px,3.4vw,40px)}
 h1 em,h2 em{font-style:normal;color:var(--gold)}
 .lede{font-size:17.5px;color:var(--ink2);max-width:800px;margin:0 0 40px}
@@ -677,7 +678,10 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .hero{padding:96px 0 80px;border-bottom:1px solid var(--line);
   background:radial-gradient(900px 420px at 15% 0%,rgba(233,196,106,.10),transparent 70%)}
 .pname{font-size:clamp(44px,8vw,96px);line-height:1.08;letter-spacing:-.05em;margin:0 0 20px}
-.psub{font-size:clamp(17px,2vw,21px);color:var(--ink2);margin:0 0 22px}
+.psub{font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:var(--ink);margin:0 0 24px}
+.psub b{font-weight:800}
+.psub b.dl{color:var(--res)}
+.psub b.ag{color:var(--gold)}
 .pmeta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--muted);margin-bottom:56px}
 .pmeta b{color:var(--gold2);font-weight:700;margin-right:4px}
 .stack-hd{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold);margin:0 0 14px}
@@ -732,7 +736,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
   <div class="wrap">
     <p class="who"><b>진준형</b> · AI 엔지니어(에이전트) 지원</p>
     <h1 class="pname">오프라인 마작을 위한 <em>AI</em></h1>
-    <p class="psub">마작 카페 탁자 위 휴대폰 한 대로 점수 계산 · 대국 기록 · 복기 · 전적 등록까지</p>
+    <p class="psub"><b class="dl">딥러닝 모델</b>로 점수를 계산하고, <b class="ag">AI 에이전트</b>로 대국을 되살려 복기까지</p>
     <div class="pmeta"><span><b>기간</b> 2026.10.22 ~ 11.27 (37일)</span><span><b>형태</b> 1인 프로젝트</span><span><b>현장</b> 마작 카페 4회 방문, 실제 대국에서 측정</span></div>
 
     <p class="stack-hd">관련 기술</p>
@@ -749,7 +753,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 <section class="sec" id="mahjong">
   <div class="wrap">
     <p class="big-hd" aria-label="마작이란">WHAT IS MAHJONG</p>
-    <h1>마작을 모르셔도 됩니다.<br>알아 두실 것은 <em>세 가지</em>입니다</h1>
+    <h1 class="mj-h">마작을 모르셔도 됩니다. 알아 두실 것은 <em>세 가지</em>입니다</h1>
     <p class="lede">마작은 4명이 여러 판을 진행해 최종 점수가 높은 사람이 이기는 보드게임입니다.</p>
 
     <div class="intro">
