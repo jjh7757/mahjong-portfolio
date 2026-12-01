@@ -486,23 +486,27 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .big-hd.data{color:#6fd6cf;text-shadow:0 4px 0 #11403c,0 8px 24px rgba(0,0,0,.55)}
 .data-h{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em;margin:0 0 24px}
 .data-h em{font-style:normal;color:#6fd6cf}
-.data-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
-.data-flow li{position:relative;border:1px solid var(--line2);background:rgba(20,28,66,.5);padding:14px 14px 16px;display:flex;flex-direction:column}
-.data-flow li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;border:6px solid transparent;border-left:8px solid #6fd6cf;transform:translateY(-50%)}
-.data-im{display:block;aspect-ratio:4/3;overflow:hidden;background:#05081a;border:1px solid var(--line);margin-bottom:12px;cursor:zoom-in}
+.data-lead{margin:-8px 0 24px;font-size:16px;color:var(--ink2)}
+.data-lead b{color:var(--ink)}
+.dm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dm{border:1px solid var(--line2);background:rgba(20,28,66,.5);padding:16px 16px 18px;display:flex;flex-direction:column}
+.data-im{display:block;aspect-ratio:16/10;overflow:hidden;background:#05081a;border:1px solid var(--line);margin-bottom:14px;cursor:zoom-in}
 .data-im img{width:100%;height:100%;object-fit:cover;display:block}
-.data-flow h4{margin:0 0 6px;font-size:16.5px;color:var(--ink);display:flex;align-items:center;gap:8px}
-.data-flow h4 b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#6fd6cf;color:var(--bg0);font-size:13px;flex:0 0 auto}
-.data-flow p{margin:0;font-size:14px;color:var(--ink2);line-height:1.6}
-.data-flow strong{color:var(--ink)}
-.data-flow li.data-res{border-color:#6fd6cf;background:rgba(111,214,207,.07);justify-content:center}
-.data-num{font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(52px,5vw,68px)!important;line-height:1!important;color:#6fd6cf!important;margin:10px 0 8px!important}
+.dm h4{margin:0 0 12px;font-size:19px;color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.dm h4 small{font-size:13px;font-weight:600;color:#6fd6cf}
+.dm dl{margin:0;display:flex;flex-direction:column;gap:9px;flex:1}
+.dm dl div{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.dm dt{font-size:12.5px;font-weight:800;color:var(--muted);padding-top:2px}
+.dm dd{margin:0;font-size:14px;color:var(--ink2);line-height:1.55}
+.dm strong{color:var(--ink)}
+.dm-acc{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2)}
+.dm-acc p{margin:0;font-size:13.5px;color:var(--ink2)}
+.data-num{font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(46px,4.4vw,60px)!important;line-height:1!important;color:#6fd6cf!important;margin:0 0 6px!important}
 .data-num small{font-size:.5em;margin-left:2px}
 .data-lesson{margin:22px 0 0;padding:14px 18px;border-left:4px solid #6fd6cf;background:rgba(111,214,207,.06);font-size:16px;color:var(--ink2);line-height:1.6}
 .data-lesson b{display:block;color:#6fd6cf;font-size:13px;letter-spacing:.08em;margin-bottom:2px}
 .data-lesson em{font-style:normal;color:var(--ink);font-weight:700}
-@media (max-width:900px){.data-flow{grid-template-columns:1fr 1fr}.data-flow li::after{display:none}}
-@media (max-width:560px){.data-flow{grid-template-columns:1fr}}
+@media (max-width:900px){.dm-grid{grid-template-columns:1fr}}
 .cicd-big{margin:0 0 6px -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--gold);text-shadow:0 4px 0 #3a2e12,0 8px 24px rgba(0,0,0,.55)}
 .cicd-lead{margin:0 0 22px;font-size:clamp(18px,1.9vw,22px);font-weight:700;color:var(--ink)}
 .cicd-lane{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:stretch}
@@ -1009,13 +1013,28 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 
     <div class="data-sec">
       <p class="big-hd data" aria-label="학습 데이터">DATA</p>
-      <h3 class="data-h">매장에서 직접 찍은 사진에 <em>합성 데이터</em>를 더해 학습했습니다</h3>
-      <ol class="data-flow">
-        <li><a class="data-im" href="img/r11_win_photo.jpg" target="_blank"><img src="img/r11_win_photo.jpg" alt="매장에서 거치한 휴대폰으로 찍은 실제 대국 사진" loading="lazy"></a><h4><b>1</b>매장 촬영</h4><p>마작 카페에 4번 찾아가 실제 대국을 위에서 찍었습니다.</p></li>
-        <li><a class="data-im" href="img/det_label_draft.jpg" target="_blank"><img src="img/det_label_draft.jpg" alt="모델이 먼저 그린 패 상자 초안" loading="lazy"></a><h4><b>2</b>라벨</h4><p>모델로 초안을 만들고, 상자 <strong>4,027</strong>개를 모두 다시 확인해 고쳤습니다.</p></li>
-        <li><a class="data-im" href="img/model_synth_v3_top.jpg" target="_blank"><img src="img/model_synth_v3_top.jpg" alt="위는 실제 사진의 패 배치, 아래는 규칙으로 만든 합성 배치" loading="lazy"></a><h4><b>3</b>합성 · 증강</h4><p>실제 패 <strong>1,550</strong>장에 합성 <strong>약 2.3만</strong>장을 더했습니다. 위가 실제, 아래가 합성 배치입니다.</p></li>
-        <li class="data-res"><h4><b>4</b>학습에 안 쓴 사진으로 시험</h4><p class="data-num">99.75<small>%</small></p><p>검출 모델이 학습에 쓰지 않은 사진에서 앞면 패 <strong>1,599</strong>장 중 <strong>1,595</strong>장을 찾았습니다.</p></li>
-      </ol>
+      <h3 class="data-h">매장에서 직접 찍은 사진에 <em>합성 데이터</em>를 더해, 모델마다 따로 학습했습니다</h3>
+      <p class="data-lead">마작 카페에 4번 찾아가 실제 대국을 찍었습니다. 정확도는 모두 <b>학습에 쓰지 않은 사진</b>으로 쟀습니다.</p>
+      <div class="dm-grid">
+        <article class="dm det">
+          <a class="data-im" href="img/det_rim_synth.jpg" target="_blank"><img src="img/det_rim_synth.jpg" alt="탁자 테두리 위에 패를 합성해 넣은 학습 사진" loading="lazy"></a>
+          <h4>검출 모델<small>YOLO · 패가 어디 있나</small></h4>
+          <dl><div><dt>실제 데이터</dt><dd>사진 35장(매장 25장), 패 상자 앞면 2,245개 · 뒷면 1,818개</dd></div><div><dt>라벨</dt><dd>모델이 초안을 그리고, AI 에이전트 다섯이 상자 <strong>4,027</strong>개를 전수 조사해 389곳을 고침</dd></div><div><dt>합성 · 증강</dt><dd>테두리 위 패 합성, 패와 헷갈리는 흰 종이 합성, 색 바꾸기</dd></div><div><dt>학습</dt><dd>Kaggle GPU(T4)</dd></div></dl>
+          <div class="dm-acc"><p class="data-num">99.75<small>%</small></p><p>앞면 패 1,599장 중 <strong>1,595장</strong>을 찾음</p></div>
+        </article>
+        <article class="dm cls">
+          <a class="data-im" href="img/cls_samples.jpg" target="_blank"><img src="img/cls_samples.jpg" alt="종류별로 모은 패 조각" loading="lazy"></a>
+          <h4>분류 모델<small>MobileNetV3 · 무슨 패인가</small></h4>
+          <dl><div><dt>실제 데이터</dt><dd>패 조각 1,550장, 37종 전부</dd></div><div><dt>라벨</dt><dd>모델이 초안을 붙이고 Claude가 검토, 전수 조사로 4장 고치고 2장 뺌</dd></div><div><dt>합성 · 증강</dt><dd>합성 패 조각 <strong>약 2.3만</strong>장으로 먼저 학습한 뒤 실제 사진으로 미세 조정, 뒤집기</dd></div><div><dt>학습</dt><dd>노트북 CPU 약 1시간 20분</dd></div></dl>
+          <div class="dm-acc"><p class="data-num">99.9<small>%</small></p><p>패 조각 1,329장 중 <strong>1,328장</strong>을 맞힘</p></div>
+        </article>
+        <article class="dm role">
+          <a class="data-im" href="img/model_synth_v3_top.jpg" target="_blank"><img src="img/model_synth_v3_top.jpg" alt="위는 실제 사진의 패 배치, 아래는 규칙으로 만든 합성 배치" loading="lazy"></a>
+          <h4>역할 모델<small>Transformer · 누구의 어떤 패인가</small></h4>
+          <dl><div><dt>실제 데이터</dt><dd>매장 사진 33장(손패 · 울기 · 강 · 표시패 라벨)</dd></div><div><dt>라벨</dt><dd>모델 초안 → Claude 수정 → 독립 검토 → 사람 검토</dd></div><div><dt>합성 · 증강</dt><dd>규칙으로 만든 패 배치 <strong>8,000</strong>장면으로 먼저 학습, 회전 ±15°</dd></div><div><dt>학습</dt><dd>노트북 CPU 약 21분</dd></div></dl>
+          <div class="dm-acc"><p class="data-num">98.8<small>%</small></p><p>패 1,509장 중 <strong>1,491장</strong>의 역할을 맞힘</p></div>
+        </article>
+      </div>
       <p class="data-lesson"><b>가장 효과가 컸던 것</b>데이터를 무작정 늘리는 것보다, 틀린 패를 모아 보고 <em>모자란 패 종류를 채우는 것</em>이었습니다.</p>
     </div>
 
@@ -1038,16 +1057,15 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
         <div class="wm-split">
           <div class="wm-box bad"><span class="wm-cap">한 번에</span>
             <div class="wm-one"><span>검출</span><em>+</em><span>분류</span><i class="wm-err" aria-label="틀림">✕</i></div>
-            <div class="wm-qs"><span>검출 탓<b>?</b></span><span>분류 탓<b>?</b></span></div>
-            <p>틀려도 <b class="bad">어느 쪽 탓인지</b> 알 수 없습니다</p>
+            <p><b class="bad">원인을 파악하기 어렵습니다</b></p>
           </div>
           <div class="wm-box good"><span class="wm-cap">나눠서 ✓</span>
             <div class="wm-flow">
-              <div class="wm-col"><div class="wm-n err">검출<small>어디에 있나</small><i class="wm-err" aria-label="틀림">✕</i></div><span class="wm-fix">↑ 여기만 고침</span></div>
+              <div class="wm-n err">검출<small>어디에 있나</small><i class="wm-err" aria-label="틀림">✕</i></div>
               <i>→</i>
-              <div class="wm-col"><div class="wm-n">분류<small>무슨 패인가</small><i class="wm-okb" aria-label="맞음">✓</i></div><span class="wm-fix keep">그대로 둠</span></div>
+              <div class="wm-n">분류<small>무슨 패인가</small><i class="wm-okb" aria-label="맞음">✓</i></div>
             </div>
-            <p>못 찾은 패는 <b>검출 모델</b>만 고쳐 다시 학습합니다</p>
+            <p><b>검출 모델</b>이 원인입니다</p>
           </div>
         </div>
       </div>
