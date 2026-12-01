@@ -414,6 +414,9 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .cmpscr .cmp-side{position:absolute;top:18px;bottom:18px;border-radius:22px;padding:18px 20px}
 .cmpscr .cmp-side.old{left:18px;width:640px;background:#221a17;border:2px dashed #5a463c}
 .cmpscr .cmp-side.new{left:676px;width:586px;background:#16211d;border:2px solid #3d6a50}
+.cmpstage.solo{max-width:660px;margin:0 auto}
+.cmpstage.solo .cmp-side.new{left:18px}
+.band .cmpstage.solo{margin-top:6px}
 .cmpscr .cttl{font-size:24px;font-weight:800;margin-bottom:4px}
 .cmpscr .old .cttl{color:#f0b9a6}.cmpscr .new .cttl{color:#c3e66e}
 .cmpscr .csub{font-size:15.5px;color:#a9b8b0;margin-bottom:12px;line-height:1.5}
@@ -1277,11 +1280,8 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     <div class="band">
       <p class="hd" aria-label="문제 정의">WHY?</p>
       <h3>대국이 끝날 때마다 1위가 결과를 손으로 옮겨 적었습니다</h3>
-    </div>
-
-    <p class="sol-hd" aria-label="해결 방식">SOLUTION</p>
-    <div class="cmpstage" id="cmpStage">
-      <div class="cmpscr" id="cmpScr">
+      <div class="cmpstage solo" data-w="676" style="aspect-ratio:676/800">
+      <div class="cmpscr" style="width:676px">
             <div class="cmp-side old">
               <div class="cttl">지금까지 — 1위가 휴대폰으로 직접</div>
               <div class="csub">기록 사이트에 들어가 이름 · 점수 · 별을 서로 묻고 한 칸씩 넣습니다.</div>
@@ -1306,6 +1306,14 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
               </div>
               <div class="demo">예전 방식 재연</div>
             </div>
+      </div>
+      <button type="button" class="cmp-replay">↻ 다시 보기</button>
+    </div>
+    </div>
+
+    <p class="sol-hd" aria-label="해결 방식">SOLUTION</p>
+    <div class="cmpstage solo" data-w="622" style="aspect-ratio:622/650">
+      <div class="cmpscr" style="width:622px;height:650px">
             <div class="cmp-side new">
               <div class="cttl">이 앱 — 버튼 한 번</div>
               <div class="csub">이름은 회원 명단에서, 점수 · 별 · 공탁금은 대국 기록에서 가져와 앱 안 브라우저가 한 번에 채웁니다.</div>
@@ -1322,8 +1330,8 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
                 <div class="cmp-reg">등록 — 이것만 사람이 누릅니다</div>
               </div>
             </div>
-          </div>
-      <button type="button" class="cmp-replay" id="cmpReplay">↻ 다시 보기</button>
+      </div>
+      <button type="button" class="cmp-replay">↻ 다시 보기</button>
     </div>
 
     <div class="rsite">
@@ -1501,18 +1509,18 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
   </div>
 </footer>
 <script>
-/* ④ 손 입력 대 앱 자동 입력 — 1280×800 화면을 칸 폭에 맞춰 줄이고, 화면에 들어오면 한 번 재생 */
-(() => {
-  const st = document.getElementById('cmpStage'), sc = document.getElementById('cmpScr'); if (!st) return;
-  const fit = () => { sc.style.transform = `scale(${st.clientWidth / 1280})`; };
+/* ④ 예전 방식(WHY) · 앱 자동 입력(SOLUTION) — 화면을 칸 폭에 맞춰 줄이고, 화면에 들어오면 한 번 재생 */
+document.querySelectorAll('.cmpstage.solo').forEach(st => {
+  const sc = st.querySelector('.cmpscr'), W = +st.dataset.w;
+  const fit = () => { sc.style.transform = `scale(${st.clientWidth / W})`; };
   fit(); addEventListener('resize', fit);
   const play = () => { sc.classList.remove('on'); void sc.offsetWidth; sc.classList.add('on'); };
-  document.getElementById('cmpReplay').addEventListener('click', play);
+  st.querySelector('.cmp-replay').addEventListener('click', play);
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: .5 });
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: .4 });
     io.observe(st);
   } else play();
-})();
+});
 </script>
 <script>
 /* 손패 LLM 분석 — portfolio_full 과 같은 값(11/14 2반장 동2국 진준형), 영상에 맞춰 오른쪽 기록을 채우고 중간중간 멈춰 화살표로 안내 */
