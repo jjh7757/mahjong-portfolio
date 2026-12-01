@@ -295,11 +295,11 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .pfout{width:min(640px,100%);margin:0 auto;align-items:stretch}.pfout .pfk{align-self:center}
 @media (max-width:1150px){.pfin{grid-template-columns:1fr}.pfplus{justify-self:center}.pfjoin svg:first-child{display:none}.pfjoin{height:22px}.pfsrc:first-child{width:min(560px,100%);justify-self:center}}
 @media (max-width:900px){.pfmerge-in{width:auto;margin-left:0;transform:none}.pfin,.pfllm{grid-template-columns:1fr}.hd-guide,.hd-cap{display:none}.pfplus{justify-self:center}.pfjoin svg:first-child{display:none}.pfjoin{height:22px}.pfout{width:100%}}
-.trys{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 16px;margin-top:18px}
+.trys{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 16px;margin-top:22px}
 .try{margin:0;position:relative}
 .tryim{position:relative;display:block;aspect-ratio:2.4/1;border:1px solid rgba(255,138,152,.5);border-radius:10px;overflow:hidden;cursor:zoom-in;background:#05081a}
 .tryim img{width:100%;height:100%;object-fit:cover}
-.trytag{position:absolute;left:-8px;top:-15px;z-index:2;background:var(--prob);color:var(--bg0);font-size:16px;font-weight:800;padding:5px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.45);pointer-events:none}
+.trytag{position:absolute;left:12px;top:-17px;z-index:2;color:var(--prob);font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;pointer-events:none;text-shadow:0 2px 6px rgba(5,8,26,.95),0 0 3px rgba(5,8,26,.95),0 0 12px rgba(5,8,26,.8)}
 .try figcaption{margin-top:10px;font-size:14px;color:var(--ink2);line-height:1.6}
 .try figcaption b{color:var(--ink)}
 .trysol{display:flex;align-items:center;gap:14px;margin-top:18px;border:1px solid rgba(127,224,160,.45);border-left:4px solid var(--res);background:rgba(127,224,160,.06);padding:14px 18px;border-radius:10px}
@@ -313,9 +313,10 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .tcmp{margin-top:34px;display:flex;flex-direction:column;gap:30px}
 .tc-row{position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center;border:1px solid var(--line2);background:rgba(10,16,48,.5);border-radius:12px;padding:26px 18px 14px}
 .tc-row.pick{border:2px solid var(--res);background:rgba(127,224,160,.07)}
-.tc-tag{position:absolute;left:-8px;top:-15px;z-index:2;font-size:16px;font-weight:800;color:var(--bg0);background:var(--gold);padding:5px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.45)}
-.tc-row.pick .tc-tag{background:var(--res)}
+.tc-tag{position:absolute;left:14px;top:-17px;z-index:2;color:var(--gold);font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;text-shadow:0 2px 6px rgba(5,8,26,.95),0 0 3px rgba(5,8,26,.95),0 0 12px rgba(5,8,26,.8)}
+.tc-row.pick .tc-tag{color:var(--res)}
 .tc-flow{display:flex;align-items:center;gap:8px}
+.tc-agent{display:block;width:100%;height:auto;overflow:visible}
 .tc-n{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;color:var(--ink2);font-weight:700;text-align:center}
 .tc-n img{width:100%;aspect-ratio:2.3/1;object-fit:cover;border-radius:7px;border:1px solid var(--line2)}
 .tc-n.llm,.tc-n.code{align-self:stretch;justify-content:center;border-radius:9px;padding:8px}
@@ -1154,14 +1155,43 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
       <figure class="try"><span class="trytag">✕ SAM 2 물체 추적</span><a class="tryim" href="img/try_sam2.jpg" target="_blank"><img src="img/try_sam2.jpg" width="1140" height="390" alt="팔이 지나가며 SAM 2 번호가 겹치고 사라진 장면" loading="lazy"></a><figcaption><b>팔이 지나가면 번호가 뒤섞입니다</b></figcaption></figure>
       <figure class="try"><span class="trytag">✕ 손 관절 추적</span><a class="tryim" href="img/try_hand.jpg" target="_blank"><img src="img/try_hand.jpg" width="720" height="400" alt="손 관절 추적 선이 여러 칸에 걸친 장면" loading="lazy"></a><figcaption><b>손이 여러 칸을 덮어</b> 어느 칸인지 모릅니다</figcaption></figure>
     </div>
-    <div class="tcmp" role="img" aria-label="검출기 · SAM 2 결과를 도구로 함께 줬을 때와 LLM 혼자 원본 영상을 볼 때 비교: 정확도는 같고, 혼자 볼 때 시간이 짧아 그 방식을 골랐습니다">
-      <div class="tc-row">
-        <span class="tc-tag">도구 함께</span>
-        <div class="tc-flow">
-          <div class="tc-n"><img src="tour/hand2_poster.jpg" alt=""><span>원본 영상</span></div><i class="tc-ar">→</i>
-          <div class="tc-n"><img src="img/try_sam2.jpg" alt=""><span>검출기 · SAM 2</span></div><i class="tc-ar">→</i>
-          <div class="tc-n llm"><b>LLM</b></div>
-        </div>
+    <div class="tcmp" role="img" aria-label="LLM 이 검출기 · SAM 2 를 도구로 불러 쓸 때와 LLM 혼자 원본 영상을 볼 때 비교: 정확도는 같고, 혼자 볼 때 시간이 짧아 그 방식을 골랐습니다">
+      <div class="tc-row tool">
+        <span class="tc-tag">LLM + 도구</span>
+        <svg class="tc-agent" viewBox="0 -10 630 160" role="img" aria-label="LLM 이 원본 영상을 보며 검출기와 SAM 2 를 도구로 불러 결과를 받아 판단합니다">
+          <defs>
+            <clipPath id="tcV"><rect x="0" y="40" width="130" height="57" rx="7"/></clipPath>
+            <clipPath id="tcT1"><rect x="448" y="12" width="84" height="46" rx="6"/></clipPath>
+            <clipPath id="tcT2"><rect x="448" y="92" width="84" height="46" rx="6"/></clipPath>
+            <marker id="tcG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e9c46a"/></marker>
+            <marker id="tcB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9fc0ff"/></marker>
+          </defs>
+          <image href="tour/hand2_poster.jpg" x="0" y="40" width="130" height="57" preserveAspectRatio="xMidYMid slice" clip-path="url(#tcV)"/>
+          <rect x="0" y="40" width="130" height="57" rx="7" fill="none" stroke="rgba(233,196,106,.4)"/>
+          <text x="65" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c8cde6">원본 영상</text>
+          <line x1="136" y1="69" x2="176" y2="69" stroke="#e9c46a" stroke-width="2" marker-end="url(#tcG)"/>
+          <rect x="180" y="26" width="132" height="86" rx="12" fill="rgba(233,196,106,.14)" stroke="#e9c46a" stroke-width="1.5"/>
+          <text x="246" y="64" text-anchor="middle" font-size="21" font-weight="800" fill="#f5efe0">LLM</text>
+          <text x="246" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#c8cde6">도구를 골라 부름</text>
+          <path d="M230 25 A17 8 0 1 1 262 25" fill="none" stroke="#c8cde6" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#tcG)"/>
+          <text x="246" y="2" text-anchor="middle" font-size="11" font-weight="700" fill="#c8cde6">필요할 때마다 반복</text>
+          <rect x="442" y="6" width="188" height="58" rx="10" fill="rgba(159,192,255,.08)" stroke="#9fc0ff"/>
+          <image href="img/try_det.jpg" x="448" y="12" width="84" height="46" preserveAspectRatio="xMidYMid slice" clip-path="url(#tcT1)"/>
+          <text x="542" y="32" font-size="15" font-weight="800" fill="#f5efe0">검출기</text>
+          <text x="542" y="51" font-size="11.5" font-weight="600" fill="#c8cde6">패 상자 찾기</text>
+          <rect x="442" y="86" width="188" height="58" rx="10" fill="rgba(159,192,255,.08)" stroke="#9fc0ff"/>
+          <image href="img/try_sam2.jpg" x="448" y="92" width="84" height="46" preserveAspectRatio="xMidYMid slice" clip-path="url(#tcT2)"/>
+          <text x="542" y="112" font-size="15" font-weight="800" fill="#f5efe0">SAM 2</text>
+          <text x="542" y="131" font-size="11.5" font-weight="600" fill="#c8cde6">패 따라가기</text>
+          <path d="M312 50 C360 30 392 26 440 26" fill="none" stroke="#e9c46a" stroke-width="2" marker-end="url(#tcG)"/>
+          <path d="M440 46 C396 46 362 56 314 62" fill="none" stroke="#9fc0ff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#tcB)"/>
+          <path d="M312 88 C360 108 392 106 440 106" fill="none" stroke="#e9c46a" stroke-width="2" marker-end="url(#tcG)"/>
+          <path d="M440 126 C396 126 362 98 314 76" fill="none" stroke="#9fc0ff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#tcB)"/>
+          <text x="376" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#e9c46a">호출</text>
+          <text x="384" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#9fc0ff">결과</text>
+          <text x="376" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#e9c46a">호출</text>
+          <text x="388" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#9fc0ff">결과</text>
+        </svg>
         <div class="tc-meter">
           <div><span>정확도</span><i><b style="width:78%"></b></i></div>
           <div><span>시간</span><i><b class="slow" style="width:96%"></b></i><em class="bad">깁니다</em></div>
