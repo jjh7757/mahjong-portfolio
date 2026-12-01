@@ -150,8 +150,9 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .oldflow.tk .of::after{content:none}
 .oldflow.tk .of:not(:last-child)::after{content:"→";position:absolute;right:-33px;top:calc(28% - 14px);font-size:22px;font-weight:700;color:var(--prob)}
 .tkmark{position:absolute;border:2px solid var(--prob);border-radius:6px;pointer-events:none;box-shadow:0 0 0 3px rgba(255,138,152,.18)}
-.tkmark.wind{left:85%;top:1%;width:14.5%;height:93%}
-.pimtag.tkman{right:17%;top:44%;background:var(--prob);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.tkmark.sminput{left:4%;top:37%;width:91.5%;height:53%}
+.tkmark.smres{left:3.6%;top:24%;width:39%;height:51%}
+.pimtag.smman{left:22%;top:30%;background:var(--prob);box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .tk-src{margin:18px 0 0;font-size:12.5px;color:var(--muted)}
 @media (max-width:900px){.oldflow.tk{grid-template-columns:1fr}.oldflow.tk .of:not(:last-child)::after{display:none}}
 @media (max-width:900px){.oldflow{grid-template-columns:1fr}.of::after{display:none}}
@@ -974,22 +975,22 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 
     <div class="band">
       <p class="hd" aria-label="문제 정의">WHY?</p>
-      <h3>기존 앱은 판마다 휴대폰으로 손패를 비추고, 판 상황은 사람이 직접 골라야 합니다</h3>
+      <h3>기존 앱은 판마다 휴대폰으로 손패를 비추고, 판 상황은 사람이 직접 넣어야 합니다</h3>
       <div class="oldflow tk">
         <div class="of">
-          <a class="pim" href="img/tk_scan.jpg" target="_blank"><img src="img/tk_scan.jpg" alt="정해진 칸에 패를 놓고 카메라로 비춘 기존 앱 화면" loading="lazy"></a>
-          <h4><b>1</b>손패 · 울기패 · 화료패를 정해진 칸에 놓고 휴대폰으로 비춥니다</h4>
+          <a class="pim" href="img/sm_camera.jpg" target="_blank"><img src="img/sm_camera.jpg" alt="카메라 버튼으로 패를 읽어 등록하는 기존 앱 화면" loading="lazy"></a>
+          <h4><b>1</b>카메라 버튼을 누르고 손패를 비추면 패가 등록됩니다</h4>
         </div>
         <div class="of">
-          <a class="pim" href="img/tk_wind.jpg" target="_blank"><img src="img/tk_wind.jpg" alt="자풍 · 장풍 · 쯔모 · 론을 고르는 기존 앱 화면" loading="lazy"><span class="tkmark wind"></span><span class="pimtag tkman">사람이 고르는 칸</span></a>
-          <h4><b>2</b>자풍 · 장풍 · 쯔모/론은 사람이 직접 고릅니다</h4>
+          <a class="pim" href="img/sm_input.jpg" target="_blank"><img src="img/sm_input.jpg" alt="장풍 · 자풍 · 론/쯔모 · 리치 · 도라 수를 고르는 기존 앱 화면" loading="lazy"><span class="tkmark sminput"></span><span class="pimtag smman">사람이 직접 넣는 칸</span></a>
+          <h4><b>2</b>장풍 · 자풍 · 론/쯔모 · 리치 · 도라 수는 사람이 직접 넣습니다</h4>
         </div>
         <div class="of">
-          <a class="pim" href="img/tk_result.jpg" target="_blank"><img src="img/tk_result.jpg" alt="족보 · 부수 · 점수가 나온 기존 앱 결과 화면" loading="lazy"></a>
-          <h4><b>3</b>족보 · 부수 · 점수가 나옵니다</h4>
+          <a class="pim" href="img/sm_result.jpg" target="_blank"><img src="img/sm_result.jpg" alt="점수와 족보가 나온 기존 앱 결과 화면" loading="lazy"><span class="tkmark smres"></span></a>
+          <h4><b>3</b>점수와 족보가 나옵니다</h4>
         </div>
       </div>
-      <p class="tk-src">화면: 麻雀.AI 得点君v3 (hiroyuki obinata) · App Store 스크린숏</p>
+      <p class="tk-src">화면: スマート雀 (KAZUYA KIMURA) · App Store 스크린숏</p>
     </div>
 
     <div class="bridge" aria-hidden="true"><svg viewBox="0 0 40 52"><defs><linearGradient id="brg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a98"/><stop offset="1" stop-color="#7fe0a0"/></linearGradient></defs><path d="M20 3v40M8 31l12 13 12-13" fill="none" stroke="url(#brg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
