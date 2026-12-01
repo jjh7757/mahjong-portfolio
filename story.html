@@ -1481,7 +1481,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
   <div class="wrap">
     <p class="big-hd demo" aria-label="시연 영상">DEMO</p>
     <h2 class="demo-h">11/14 마작 카페 실제 대국 <em>시연 영상</em>입니다</h2>
-    <figure class="cl-video"><div class="cl-vbox"><iframe src="https://www.youtube-nocookie.com/embed/4LbvlWbvBe0?rel=0" title="11/14 매장 실제 대국 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>
+    <figure class="cl-video"><div class="cl-vbox"><iframe src="https://www.youtube-nocookie.com/embed/4LbvlWbvBe0?rel=0&amp;enablejsapi=1&amp;playsinline=1" title="11/14 매장 실제 대국 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>
     <p class="cl-big" aria-label="맺으며">CLOSING</p>
     <h2 class="cl-h">모델을 잘 만드는 것보다 중요했던 것은,<br><em>LLM</em>으로 풀 문제와 <em class="dl">딥러닝</em>으로 풀 문제를 나누는 일이었습니다</h2>
     <div class="cl-grid">
@@ -1713,6 +1713,17 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     if (hv.readyState >= 1) go(); else { hv.preload = 'auto'; hv.addEventListener('loadedmetadata', go, {once: true}); hv.load(); }
   }
   btn.addEventListener('click', e => { e.stopPropagation(); start(); });
+  // 화면에 보이면 자동 재생, 벗어나면 멈췄다가 돌아오면 이어서
+  if ('IntersectionObserver' in window) {
+    let auto = false, autoPaused = false;
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        if (!auto) { auto = true; if (!running && !manual) start(); }
+        else if (autoPaused && running && paused) { setPause(false); }
+        autoPaused = false;
+      } else if (running && !paused && !manual) { setPause(true); autoPaused = true; }
+    }), { threshold: .45 }).observe($('hdVidBox'));
+  }
 })();
 </script>
 <script>
@@ -1821,7 +1832,18 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     if (was && st.i < N) { playing = true; timer = setTimeout(loop, 500); }
     label();
   });
-  reset(); render(); msg.textContent = '동2국 시작 — ▶ 재생을 누르세요';
+  reset(); render(); msg.textContent = '동2국 시작';
+  // 화면에 보이면 자동 재생, 벗어나면 멈췄다가 돌아오면 이어서
+  if ('IntersectionObserver' in window) {
+    let auto = false, autoPaused = false;
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        if (!auto) { auto = true; if (!playing && st.i === 0) setPlay(true); }
+        else if (autoPaused && !playing) setPlay(true);
+        autoPaused = false;
+      } else if (playing) { setPlay(false); autoPaused = true; }
+    }), { threshold: .45 }).observe(B);
+  } else setPlay(true);
 })();
 </script>
 <dialog class="vdlg" id="vidDlg" aria-label="매장 실제 대국 영상">
@@ -1851,6 +1873,18 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     });
     return;
   }
+  // 시연 영상: 화면에 보이면 소리 없이 자동 재생, 벗어나면 멈춤
+  document.querySelectorAll('.cl-vbox iframe').forEach(f => {
+    if (!('IntersectionObserver' in window)) return;
+    let started = false;
+    const cmd = fn => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), '*'); } catch (e) {} };
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        if (!started) { started = true; f.src = f.src.replace(/&autoplay=1&mute=1/, '') + '&autoplay=1&mute=1'; }
+        else cmd('playVideo');
+      } else if (started) cmd('pauseVideo');
+    }), { threshold: .5 }).observe(f);
+  });
   document.querySelectorAll('a[href*="youtu.be/"],a[href*="youtube.com/watch"]').forEach(a => {
     const m = a.href.match(/youtu\.be\/([\w-]{11})|[?&]v=([\w-]{11})/); if (!m) return;
     a.addEventListener('click', e => { if (!dlg.showModal) return; e.preventDefault(); open(m[1] || m[2]); });
