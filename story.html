@@ -603,6 +603,8 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .cb-list .ok{color:var(--res);background:rgba(127,224,160,.1)}
 .cb-list .no{color:var(--prob);background:rgba(255,138,152,.1)}
 .cb-src{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.cb-rule{font-size:14px;font-weight:700;color:var(--ink);background:rgba(233,196,106,.1);border:1px dashed var(--gold);border-radius:10px;padding:8px 12px;line-height:1.5}
+.cb-rule b{display:inline-block;font-size:12px;font-weight:800;color:var(--bg0);background:var(--gold);border-radius:999px;padding:1px 9px;margin-right:8px;vertical-align:1px}
 @media (max-width:900px){.cb{grid-template-columns:1fr}.cb-ar{justify-self:center;transform:rotate(90deg)}}
 .cl-card .cl-kbig{margin:0 0 14px -4px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(26px,2.9vw,36px);line-height:1;letter-spacing:.01em;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.45)}
 @media (max-width:900px){.cl-card .cl-kbig{font-size:34px}}
@@ -1190,15 +1192,16 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     <div class="think-hd"><span class="dec-hd" aria-label="만들면서 고민한 것">DECISION</span><h3>LLM 복기 챗봇은 왜 접었나</h3></div>
     <div class="cb">
       <div class="wm-box bad cb-box"><span class="wm-cap">만들었던 것 · LLM 복기 챗봇</span>
+        <div class="cb-rule"><b>지시</b>환각을 줄이려고, 코드로 정확히 계산된 값만 쓰게 했습니다</div>
         <div class="cb-chat">
           <div class="cb-q">이 차례에 뭘 버렸어야 했어요?</div>
-          <div class="cb-a">6만을 버렸다면 <s>텐파이를 유지</s>할 수 있었습니다.<span class="cb-pass">✓ 검증 통과</span></div>
-          <div class="cb-why">✕ 실제로는 텐파이가 아니었습니다</div>
-          <div class="cb-q">상대 리치에 그 패는 안전하다고 봤어요.</div>
-          <div class="cb-a">그 판단은 <s>틀렸습니다</s>.<span class="cb-pass">✓ 검증 통과</span></div>
-          <div class="cb-why">✕ 맞는 판단을 틀렸다고 했습니다</div>
+          <div class="cb-a">6만을 버리면 받을 수 있는 패가 가장 많았습니다.<span class="cb-pass">✓ 계산 값</span></div>
+          <div class="cb-why">✕ 복기 화면에 이미 나와 있는 내용입니다</div>
+          <div class="cb-q">왜 그게 더 좋아요?</div>
+          <div class="cb-a">6만을 버리면 받을 수 있는 패가 가장 많기 때문입니다.<span class="cb-pass">✓ 계산 값</span></div>
+          <div class="cb-why">✕ 같은 숫자를 말만 바꿔 되풀이했습니다</div>
         </div>
-        <p class="cb-note">숫자는 맞는데 <b>말이 틀렸고</b>, 검증도 그 말을 못 잡았습니다.<br>문장마다 근거를 달게 해도 더 잡힌 틀림은 없었습니다.</p>
+        <p class="cb-note">틀린 말은 줄었지만, 앱이 이미 보여 주는 데이터를 <b>말로 풀어 쓰는 기능</b>밖에 되지 않았습니다.<br>그래서 대화 기능은 접었습니다.</p>
       </div>
       <i class="cb-ar" aria-hidden="true">→</i>
       <div class="wm-box good cb-box"><span class="wm-cap">남긴 것 ✓</span>
@@ -1207,7 +1210,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
         <p class="cb-note">리뷰가 틀리면 배우는 사람이 <b>잘못 배웁니다</b>.<br>그래서 틀릴 수 없는 것만 남겼습니다.</p>
       </div>
     </div>
-    <p class="cb-src">챗봇 대화는 실제로 나온 틀린 답을 줄여 옮긴 예시입니다.</p>
+    <p class="cb-src">챗봇 대화는 설명을 위해 줄여 쓴 예시입니다.</p>
   </div>
 </section>
 
