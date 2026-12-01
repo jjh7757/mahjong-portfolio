@@ -789,6 +789,17 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 .hero .stack span{color:#1d2227;border-color:#d9cfb8;background:#fbf8f1}
 .hero .stack span small{color:#6b7280}
 
+/* 첫 화면 위아래 이음(12-01) */
+.top{transition:background .35s,border-color .35s}
+.top.on-light{background:rgba(246,241,230,.94);border-bottom-color:#e3d9c2}
+.top.on-light .brand{color:#1d2227}.top.on-light .brand b{color:#b8862c}
+.top.on-light .nav a{color:#3a4250}.top.on-light .nav a:hover{color:#8a6418}
+.hero{position:relative;padding-bottom:150px;border-bottom:0}
+.hero .wrap{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:96px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpolygon points='0,10 100,0 100,10' fill='%230b1029'/%3E%3Cline x1='0' y1='10' x2='100' y2='0' stroke='%23e9c46a' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media (max-width:520px){.hero{padding-bottom:96px}.hero::after{height:56px}}
+
 @media (max-width:900px){
   .intro,.figs.two,.figs.side{grid-template-columns:1fr}
   .terms{grid-template-columns:1fr 1fr}
@@ -1816,6 +1827,11 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     a.addEventListener('click', e => { if (!dlg.showModal) return; e.preventDefault(); open(m[1] || m[2]); });
   });
 })();
+</script>
+<script>
+(()=>{const t=document.querySelector('.top'),h=document.querySelector('.hero');if(!t||!h)return;
+const f=()=>t.classList.toggle('on-light',window.scrollY+t.offsetHeight<h.offsetTop+h.offsetHeight-96);
+f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f);})();
 </script>
 </body>
 </html>
