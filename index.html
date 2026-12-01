@@ -463,6 +463,32 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .archsvg .lt{font-size:13.5px;fill:#1d2227}
 .archsvg .ar{fill:none;stroke:#47505a;stroke-width:1.6}
 .archsvg .ar.g{stroke:#17513f;stroke-width:2.2}
+/* 배포 흐름 띠(12-01) — 서버 줄 · 앱 줄 */
+.cicd{margin-top:22px;border:1px solid var(--line2);background:rgba(20,28,66,.55);padding:22px 24px 18px}
+.cicd-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.cicd-hd b{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold)}
+.cicd-hd span{font-size:15px;color:var(--ink)}
+.cicd-lane{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:stretch}
+.cicd-lane + .cicd-lane{margin-top:14px}
+.cicd-who{display:flex;flex-direction:column;justify-content:center;border-right:2px solid var(--gold3);padding-right:12px}
+.cicd-who b{font-size:15px;color:var(--ink)}
+.cicd-who small{font-size:11.5px;color:var(--muted);line-height:1.4}
+.cicd-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);gap:22px;margin:0;padding:0;list-style:none}
+.cicd-flow li{position:relative;border:1px solid var(--line2);padding:12px 14px 11px;background:rgba(11,16,41,.6)}
+.cicd-flow li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:0;height:0;border:6px solid transparent;border-left:8px solid var(--gold);transform:translateY(-50%)}
+.cicd-flow h4{margin:0 0 4px;font-size:15px;color:var(--ink)}
+.cicd-flow p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.5}
+.cicd-flow li.chk{border-color:var(--gold);border-width:1.5px;background:rgba(233,196,106,.08)}
+.cicd-flow li.chk h4{color:var(--gold2)}
+.cicd-flow li.chk p.ok{display:flex;gap:6px}
+.cicd-flow li.chk p.ok::before{content:"✓";color:var(--res);font-weight:800}
+.cicd-flow li.man{border-style:dashed;background:transparent}
+.cicd-flow li.man h4{color:var(--ink2)}
+.cicd-flow li.man h4 small{font-size:11px;font-weight:700;color:var(--bg0);background:var(--muted);padding:1px 6px;margin-left:6px;vertical-align:2px}
+.cicd-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.cicd-notes p{margin:0;font-size:13px;color:var(--ink2);line-height:1.6}
+.cicd-notes b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+@media (max-width:900px){.cicd-lane{grid-template-columns:1fr}.cicd-who{border-right:0;border-bottom:2px solid var(--gold3);padding:0 0 6px}.cicd-lane + .cicd-lane{margin-top:24px}.cicd-flow,.cicd-notes{grid-template-columns:1fr}.cicd-flow{gap:18px}.cicd-flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;border:6px solid transparent;border-top:8px solid var(--gold);transform:translateX(-50%)}}
 .archsvg .al{font-size:12px;fill:#47505a;paint-order:stroke;stroke:#fafbfb;stroke-width:4px;stroke-linejoin:round}
 .nx-tags{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:22px}
 .rs-tag small{font-size:12.5px;letter-spacing:0;font-weight:700;margin-left:6px}
@@ -573,6 +599,9 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .rsd .good .rsd-r{color:var(--res)}
 .rsd-end{margin:18px 0 0;font-size:16px;color:var(--ink2);text-align:center}
 .vf-big{margin:0 0 6px -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:var(--sol);text-shadow:0 4px 0 #1d2b5c,0 8px 24px rgba(0,0,0,.55)}
+.nx-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:0 0 6px}
+.nx-big-hd{margin:0 0 0 -14px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(56px,6vw,80px);line-height:1;letter-spacing:.01em;color:#c7a8ff;text-shadow:0 4px 0 #2e1f5c,0 8px 24px rgba(0,0,0,.55)}
+.nx-hd .nx-design{color:#e3d4ff;border-color:#c7a8ff}
 .vfy{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
 .vfy-c{display:flex;flex-direction:column;gap:18px;border:1px solid var(--line2);background:rgba(10,16,48,.5);border-radius:14px;padding:24px}
 .vfy-c h4{margin:0;font-size:22px}
@@ -828,6 +857,34 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
       <line class="ar" x1="974" y1="410" x2="802" y2="410" marker-end="url(#arA)"/>
       <text class="al" x="887" y="428" text-anchor="middle">손패 칸 답</text>
     </svg>
+    </div>
+    <div class="cicd" aria-label="배포 흐름">
+      <p class="cicd-hd"><b>CI/CD</b><span>GitHub Actions로 서버와 앱 모두 push 한 번이면 시험부터 확인까지 자동으로 진행됩니다</span></p>
+      <div class="cicd-lane">
+        <div class="cicd-who"><b>서버</b><small>판독 서버<br>기록 사이트</small></div>
+        <ol class="cicd-flow">
+          <li><h4>git push</h4><p>master에 올리면 시작합니다</p></li>
+          <li><h4>시험</h4><p>pytest, 기록 사이트는 실제 PostgreSQL로. 실패하면 멈춥니다</p></li>
+          <li><h4>이미지 빌드</h4><p>Docker 이미지를 만들어 ECR에 올립니다</p></li>
+          <li><h4>배포</h4><p>SSM으로 EC2에 새 이미지를 띄웁니다</p></li>
+          <li class="chk"><h4>운영 확인</h4><p class="ok">방금 올린 버전이 운영에 떴는지</p><p class="ok">코드의 API가 운영에 모두 있는지</p></li>
+        </ol>
+      </div>
+      <div class="cicd-lane">
+        <div class="cicd-who"><b>앱</b><small>Flutter<br>태블릿 · 휴대폰</small></div>
+        <ol class="cicd-flow">
+          <li><h4>git push</h4><p>PR과 master 모두 시작합니다</p></li>
+          <li><h4>시험</h4><p>정적 분석과 시험. 실패하면 멈춥니다</p></li>
+          <li><h4>APK 빌드</h4><p>master만. 운영 서버 키는 저장소 비밀값에서 넣습니다</p></li>
+          <li class="chk"><h4>서명 확인</h4><p>태블릿에 깔린 앱과 서명이 같은 APK만 올립니다</p></li>
+          <li class="man"><h4>태블릿 설치<small>사람</small></h4><p>올라온 APK를 adb로 덮어 설치합니다. 대국 기록이 지워지지 않게 직접 합니다</p></li>
+        </ol>
+      </div>
+      <div class="cicd-notes">
+        <p><b>저장해 둔 키가 없습니다</b>실행마다 GitHub OIDC로 임시 권한만 받고, 서버에 SSH 포트를 열지 않습니다.</p>
+        <p><b>성공 표시를 그대로 믿지 않습니다</b>서버는 운영의 커밋 번호가 방금 올린 것과 같아야, 앱은 서명이 같아야 끝납니다.</p>
+        <p><b>실행 기록</b>서버 · 기록 사이트 배포 53회 중 52회 성공, 앱 CI 34회 성공 · 실패 0회입니다.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1179,7 +1236,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 <!-- ════════ 설치 설계 ════════ -->
 <section class="sec" id="next">
   <div class="wrap">
-    <div class="nx-tags"><span class="rs-tag">◆ NEXT CHAPTER <small>· 매장에 정식으로 설치한다면</small></span><span class="nx-design">만든 것이 아니라 설계안입니다</span></div>
+    <div class="nx-hd"><p class="nx-big-hd" aria-label="다음 단계">NEXT</p><span class="nx-design">만든 것이 아니라 설계안입니다</span></div>
     <h2>탁자마다 카메라 다섯 대로, <em>손패 앞면을 직접 보게</em> 하는 설계입니다</h2>
     <p class="lede">휴대폰 한 대를 스탠드에 달아 쓰면서 드러난 한계를 모아, 정식으로 설치한다면 어떤 모습이어야 하는지를 설계했습니다.</p>
     <div class="nx-split">
