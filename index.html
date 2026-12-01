@@ -204,11 +204,13 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .hd-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:999px;background:var(--gold);color:var(--bg0);font:inherit;font-size:14.5px;font-weight:800;padding:9px 18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .hd-play[hidden]{display:none}
 .hd-vid{cursor:pointer;user-select:none;-webkit-user-select:none}
-.hd-pause{position:absolute;right:10px;bottom:12px;border:0;border-radius:999px;background:rgba(10,14,40,.82);color:var(--ink);font:inherit;font-size:13px;font-weight:800;padding:6px 13px;cursor:pointer;z-index:2}
+.hd-pause{position:absolute;right:10px;top:10px;border:0;border-radius:999px;background:rgba(10,14,40,.82);color:var(--ink);font:inherit;font-size:13px;font-weight:800;padding:6px 13px;cursor:pointer;z-index:2}
 .hd-pause[hidden]{display:none}
 .pfllm.paused .hd-pause{background:var(--gold);color:var(--bg0)}
-.hd-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
-.hd-bar i{display:block;height:100%;width:0;background:var(--gold)}
+.hd-ctl{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 9px;background:linear-gradient(180deg,transparent,rgba(5,8,26,.8));z-index:2;cursor:default}
+#hdSeek{--p:100%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:5px;margin:0;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p),rgba(255,255,255,.28) var(--p));cursor:pointer}
+#hdSeek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--gold);border:2px solid #05081a}
+#hdSeek::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid #05081a}
 .hd-rec{background:#18214b;border:2px solid var(--gold3);border-radius:12px;padding:14px;color:var(--ink);display:flex;flex-direction:column;gap:12px}
 .hd-h{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid rgba(233,196,106,.25);padding-bottom:8px}
 .hd-h b{font-size:16px}
@@ -272,8 +274,9 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .pf-ctl button{border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer}
 .pf-msg{font-size:14px;color:var(--ink);font-weight:600}
 .pf-step{margin-left:auto;font-size:12.5px;color:var(--muted)}
-.pf-bar{height:4px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:8px;overflow:hidden}
-.pf-bar i{display:block;height:100%;width:0;background:var(--res);transition:width .3s}
+.pf-seek{--p:0%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:12px 0 0;border-radius:3px;background:linear-gradient(90deg,var(--res) var(--p),rgba(255,255,255,.14) var(--p));cursor:pointer}
+.pf-seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--res);border:2px solid var(--bg0)}
+.pf-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--res);border:2px solid var(--bg0)}
 .pfplus{align-self:center;font-size:30px;font-weight:800;color:var(--gold)}
 .pfjoin{position:relative;height:70px;margin:6px 0 4px}
 .pfjoin svg{display:block;width:100%;height:58px}
@@ -1019,23 +1022,22 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
         <article class="dm det">
           <a class="data-im" href="img/det_rim_synth.jpg" target="_blank"><img src="img/det_rim_synth.jpg" alt="탁자 테두리 위에 패를 합성해 넣은 학습 사진" loading="lazy"></a>
           <h4>검출 모델<small>YOLO · 패가 어디 있나</small></h4>
-          <dl><div><dt>실제 데이터</dt><dd>사진 35장(매장 25장), 패 상자 앞면 2,245개 · 뒷면 1,818개</dd></div><div><dt>라벨</dt><dd>모델이 초안을 그리고, AI 에이전트 다섯이 상자 <strong>4,027</strong>개를 전수 조사해 389곳을 고침</dd></div><div><dt>합성 · 증강</dt><dd>테두리 위 패 합성, 패와 헷갈리는 흰 종이 합성, 색 바꾸기</dd></div><div><dt>학습</dt><dd>Kaggle GPU(T4)</dd></div></dl>
-          <div class="dm-acc"><p class="data-num">99.75<small>%</small></p><p>앞면 패 1,599장 중 <strong>1,595장</strong>을 찾음</p></div>
+          <dl><div><dt>실제 데이터</dt><dd>사진 35장(매장 25장), 패 상자 앞면 2,245개 · 뒷면 1,818개</dd></div><div><dt>합성 · 증강</dt><dd>테두리 위 패 합성, 패와 헷갈리는 흰 종이 합성, 색 바꾸기</dd></div></dl>
+          <div class="dm-acc"><p class="data-num">99.75<small>%</small></p></div>
         </article>
         <article class="dm cls">
           <a class="data-im" href="img/cls_samples.jpg" target="_blank"><img src="img/cls_samples.jpg" alt="종류별로 모은 패 조각" loading="lazy"></a>
           <h4>분류 모델<small>MobileNetV3 · 무슨 패인가</small></h4>
-          <dl><div><dt>실제 데이터</dt><dd>패 조각 1,550장, 37종 전부</dd></div><div><dt>라벨</dt><dd>모델이 초안을 붙이고 Claude가 검토, 전수 조사로 4장 고치고 2장 뺌</dd></div><div><dt>합성 · 증강</dt><dd>합성 패 조각 <strong>약 2.3만</strong>장으로 먼저 학습한 뒤 실제 사진으로 미세 조정, 뒤집기</dd></div><div><dt>학습</dt><dd>노트북 CPU 약 1시간 20분</dd></div></dl>
-          <div class="dm-acc"><p class="data-num">99.9<small>%</small></p><p>패 조각 1,329장 중 <strong>1,328장</strong>을 맞힘</p></div>
+          <dl><div><dt>실제 데이터</dt><dd>패 조각 1,550장, 37종 전부</dd></div><div><dt>합성 · 증강</dt><dd>합성 패 조각 <strong>약 2.3만</strong>장으로 먼저 학습한 뒤 실제 사진으로 미세 조정, 뒤집기</dd></div></dl>
+          <div class="dm-acc"><p class="data-num">99.9<small>%</small></p></div>
         </article>
         <article class="dm role">
           <a class="data-im" href="img/model_synth_v3_top.jpg" target="_blank"><img src="img/model_synth_v3_top.jpg" alt="위는 실제 사진의 패 배치, 아래는 규칙으로 만든 합성 배치" loading="lazy"></a>
           <h4>역할 모델<small>Transformer · 누구의 어떤 패인가</small></h4>
-          <dl><div><dt>실제 데이터</dt><dd>매장 사진 33장(손패 · 울기 · 강 · 표시패 라벨)</dd></div><div><dt>라벨</dt><dd>모델 초안 → Claude 수정 → 독립 검토 → 사람 검토</dd></div><div><dt>합성 · 증강</dt><dd>규칙으로 만든 패 배치 <strong>8,000</strong>장면으로 먼저 학습, 회전 ±15°</dd></div><div><dt>학습</dt><dd>노트북 CPU 약 21분</dd></div></dl>
-          <div class="dm-acc"><p class="data-num">98.8<small>%</small></p><p>패 1,509장 중 <strong>1,491장</strong>의 역할을 맞힘</p></div>
+          <dl><div><dt>실제 데이터</dt><dd>매장 사진 33장(손패 · 울기 · 강 · 표시패 라벨)</dd></div><div><dt>합성 · 증강</dt><dd>규칙으로 만든 패 배치 <strong>8,000</strong>장면으로 먼저 학습, 회전 ±15°</dd></div></dl>
+          <div class="dm-acc"><p class="data-num">98.8<small>%</small></p></div>
         </article>
       </div>
-      <p class="data-lesson"><b>가장 효과가 컸던 것</b>데이터를 무작정 늘리는 것보다, 틀린 패를 모아 보고 <em>모자란 패 종류를 채우는 것</em>이었습니다.</p>
     </div>
 
     <div class="think-hd"><span class="dec-hd" aria-label="만들면서 고민한 것">DECISION</span><h3>왜 모델을 셋으로 나눴나</h3></div>
@@ -1107,7 +1109,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
         <span class="pfplus" aria-hidden="true">+</span>
         <figure class="pfsrc"><span class="pfk">손패 LLM 분석</span>
           <div class="pfllm" id="hdWrap">
-            <div class="hd-vid" id="hdVidBox"><video id="hdVid" src="tour/hand2.mp4" poster="tour/hand2_poster.jpg" muted playsinline preload="none"></video><button type="button" class="hd-pause" id="hdPause" hidden>❚❚ 일시정지</button><button type="button" class="hd-play" id="hdPlay">▶ 손패 읽기 재생</button><div class="hd-bar"><i id="hdProg"></i></div></div>
+            <div class="hd-vid" id="hdVidBox"><video id="hdVid" src="tour/hand2.mp4" poster="tour/hand2_poster.jpg" muted playsinline preload="none"></video><button type="button" class="hd-pause" id="hdPause" hidden>❚❚ 일시정지</button><button type="button" class="hd-play" id="hdPlay">▶ 손패 읽기 재생</button><div class="hd-ctl" id="hdCtl"><input type="range" id="hdSeek" min="0" step="0.05" value="0" aria-label="손패 읽기 재생 위치"></div></div>
             <aside class="hd-rec" id="hdRec" aria-label="LLM이 읽은 매순 기록">
               <div class="hd-h"><b>LLM이 읽은 매순 기록</b><span>동2국 · 진준형</span></div>
               <div class="hd-sec"><em>손패</em><div><div class="hd-lab" id="hdLab"></div><div class="hd-hand" id="hdHand"></div></div></div>
@@ -1124,8 +1126,8 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
           <div class="pf-center"><b>동2국</b><span>도라 표시패</span><div class="pf-dora"></div></div>
           <div class="pf-res" hidden></div>
         </div>
-        <div class="pf-ctl"><button type="button" class="pf-play">▶ 재생</button><button type="button" class="pf-restart">↺ 처음부터</button><span class="pf-msg"></span><span class="pf-step"></span></div>
-        <div class="pf-bar"><i></i></div>
+        <div class="pf-ctl"><button type="button" class="pf-play">▶ 재생</button><button type="button" class="pf-prev" aria-label="한 수 앞으로">◀ 한 수</button><button type="button" class="pf-next" aria-label="한 수 뒤로">한 수 ▶</button><span class="pf-msg"></span><span class="pf-step"></span></div>
+        <input type="range" class="pf-seek" min="0" value="0" step="1" aria-label="패보 재생 위치">
       </figure>
     </div>
 
@@ -1426,7 +1428,27 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     $('hdLab').textContent = hs.lab; $('hdHand').innerHTML = hand; $('hdTurns').innerHTML = rows.join('');
   }
   const finalState = () => { Object.assign(hs, { phase: 'done', open: new Set([1, 2, 3, 4, 5, 6, 7, 8]), cur: null, hand: HT.H[0], out: -1, ins: -1, lab: '처음 손패(배패)까지 되짚었습니다' }); key = ''; render(HEND); };
-  finalState();  // 재생 전에는 다 되짚은 끝 상태
+  // 거꾸로 되짚기의 단계들(backCalc 와 같은 순서) — 막대로 앞뒤로 옮길 때 쓴다
+  const BACK = (() => {
+    const L = [], open = new Set([8]);
+    let hand = HT.H[7];
+    L.push({ phase: 'back', cur: 8, open: new Set(open), hand, out: -1, ins: -1, lab: '거꾸로 되짚는 중 · 리치 뒤는 손패 그대로' });
+    for (let n = 7; n >= 1; n--) {
+      const a = HT.T[n]; open.add(n); const lab = `거꾸로 되짚는 중 · ${n}순 전 손패`;
+      if (a.k) {
+        L.push({ phase: 'back', cur: n, open: new Set(open), hand: HT.H[n], out: a.j - 1, ins: -1, lab });
+        hand = HT.H[n - 1];
+        L.push({ phase: 'back', cur: n, open: new Set(open), hand, out: -1, ins: a.k - 1, lab });
+      } else L.push({ phase: 'back', cur: n, open: new Set(open), hand, out: -1, ins: -1, lab });
+    }
+    L.push({ phase: 'done', cur: null, open: new Set([1, 2, 3, 4, 5, 6, 7, 8]), hand: HT.H[0], out: -1, ins: -1, lab: '처음 손패(배패)까지 되짚었습니다' });
+    return L;
+  })();
+  const seek = $('hdSeek'), SMAX = HEND + BACK.length - 1;
+  seek.max = SMAX;
+  const setSeek = v => { seek.value = v; seek.style.setProperty('--p', (v / SMAX * 100) + '%'); };
+  const readState = () => ({ phase: 'read', open: new Set(), cur: null, hand: HT.H[7], out: -1, ins: -1, lab: FIRST });
+  finalState(); setSeek(SMAX);  // 재생 전에는 다 되짚은 끝 상태
 
   // 기록 칸 높이를 끝 상태 높이로 고정 — 채워지는 동안 영상 위치가 흔들리지 않게
   const rec = $('hdRec');
@@ -1469,33 +1491,34 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
   }
   const row = n => $('hdTurns').querySelector(`.hd-t[data-n="${n}"]`);
 
-  const btn = $('hdPlay'), prog = $('hdProg');
+  const btn = $('hdPlay');
   let timer = 0, run = 0, g1 = false;
   async function backCalc(id) {
+    let bi = 0; setSeek(HEND);
     hs.phase = 'back'; hs.cur = 8; hs.open.add(8); hs.lab = '거꾸로 되짚는 중 · 리치 뒤는 손패 그대로'; render(HEND);
     await guide(row(8), 'l', $('hdHand'), 'l', '영상이 끝나면, 마지막에 펼친 손패부터 한 순씩 거꾸로 돌아갑니다', 3800, id); if (id !== run) return;
     for (let n = 7; n >= 1; n--) {
       const a = HT.T[n];
       hs.cur = n; hs.open.add(n); hs.lab = `거꾸로 되짚는 중 · ${n}순 전 손패`;
       if (a.k) {
-        hs.hand = HT.H[n]; hs.out = a.j - 1; hs.ins = -1; render(HEND);
+        hs.hand = HT.H[n]; hs.out = a.j - 1; hs.ins = -1; render(HEND); setSeek(HEND + (++bi));
         if (n === 7) { await guide(row(7), 'l', $('hdHand').children[a.j - 1], 'l', `${a.j}번째에 꽂았던 패를 빼고, 버렸던 패를 ${a.k}번째 자리에 다시 넣습니다`, 4000, id); if (id !== run) return; }
         else { await wait(1000); if (id !== run) return; }
-        hs.hand = HT.H[n - 1]; hs.out = -1; hs.ins = a.k - 1; render(HEND);
+        hs.hand = HT.H[n - 1]; hs.out = -1; hs.ins = a.k - 1; render(HEND); setSeek(HEND + (++bi));
         await wait(1300); if (id !== run) return;
       } else {
-        hs.out = -1; hs.ins = -1; render(HEND);
+        hs.out = -1; hs.ins = -1; render(HEND); setSeek(HEND + (++bi));
         await wait(1000); if (id !== run) return;
       }
     }
-    finalState();
+    finalState(); setSeek(SMAX);
     await guide(row(1), 'l', $('hdHand'), 'l', '처음 손패까지 돌아가면, 순마다 손에 무슨 패가 있었는지 모두 알 수 있습니다', 3800, id); if (id !== run) return;
     stopRun(); btn.innerHTML = '↻ 다시 재생'; btn.hidden = false;
   }
   async function tick(id) {
     const t = hv.currentTime;
     render(t);
-    prog.style.width = Math.min(100, t / HEND * 100) + '%';
+    setSeek(Math.min(t, HEND));
     if (!g1 && t >= HT.seg[0][2] + 0.1) {
       g1 = true; clearInterval(timer); hv.pause();
       await guide(hv, [.62, .6], row(2), 'l', 'LLM이 영상을 보고, 몇 번째 패를 버렸는지와 새 패를 어디에 꽂았는지 적습니다', 4400, id, [.1, .45, .86, .78]); if (id !== run) return;
@@ -1510,12 +1533,51 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     paused = on; pb.innerHTML = on ? '▶ 계속' : '❚❚ 일시정지'; wrap.classList.toggle('paused', on);
     if (ready && hs.phase === 'read' && !wrap.classList.contains('guiding')) { if (on) hv.pause(); else hv.play().catch(() => {}); }
   }
-  pb.addEventListener('click', e => { e.stopPropagation(); setPause(!paused); });
-  $('hdVidBox').addEventListener('click', e => { if (e.target === btn) return; if (!running) start(); else setPause(!paused); });
+  // 막대로 옮긴 뒤(직접 보기): 안내 화살표 없이 그 자리부터 재생 · 멈춤
+  let manual = false, mOn = false, mt = 0;
+  const ensureVid = cb => { if (hv.readyState >= 1) cb(); else { hv.preload = 'auto'; hv.addEventListener('loadedmetadata', cb, { once: true }); hv.load(); } };
+  function showAt(v) {
+    v = Math.max(0, Math.min(SMAX, v)); setSeek(v);
+    if (v < HEND) { Object.assign(hs, readState()); key = ''; ensureVid(() => { if (Math.abs(hv.currentTime - v) > .08) hv.currentTime = v; }); render(v); }
+    else { const b = BACK[Math.min(BACK.length - 1, Math.floor(v - HEND + 1e-6))]; Object.assign(hs, { ...b, open: new Set(b.open) }); key = ''; ensureVid(() => { hv.currentTime = HEND; }); render(HEND); }
+  }
+  function mLabel() { pb.innerHTML = mOn ? '❚❚ 일시정지' : (+seek.value >= SMAX ? '↺ 다시' : '▶ 재생'); wrap.classList.toggle('paused', !mOn); }
+  function mStop() { mOn = false; clearInterval(timer); clearTimeout(mt); hv.pause(); mLabel(); }
+  function mBack(i) {
+    if (!mOn) return;
+    if (i >= BACK.length) { mStop(); return; }
+    showAt(HEND + i);
+    if (i >= BACK.length - 1) { mStop(); return; }
+    mt = setTimeout(() => mBack(i + 1), 1200);
+  }
+  function mPlay() {
+    let v = +seek.value; if (v >= SMAX) { v = 0; showAt(0); }
+    mOn = true; mLabel();
+    if (v >= HEND) { mBack(Math.floor(v - HEND + 1e-6) + 1); return; }
+    ensureVid(() => {
+      if (!mOn) return;
+      hv.currentTime = v; hv.playbackRate = RATE; hv.play().catch(() => {});
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const t = hv.currentTime; render(t); setSeek(Math.min(t, HEND));
+        if (t >= HEND - 0.05 || hv.ended) { clearInterval(timer); hv.pause(); mBack(0); }
+      }, 120);
+    });
+  }
+  function enterManual() {
+    if (manual) { if (mOn) mStop(); return; }
+    run++; clearInterval(timer); hv.pause(); running = false; paused = false; manual = true;
+    wrap.classList.remove('guiding'); wrap.querySelectorAll('.hd-hl').forEach(e => e.classList.remove('hd-hl'));
+    btn.hidden = true; pb.hidden = false; mStop();
+  }
+  ['pointerdown', 'click'].forEach(ev => $('hdCtl').addEventListener(ev, e => e.stopPropagation()));
+  seek.addEventListener('input', () => { enterManual(); showAt(+seek.value); });
+  pb.addEventListener('click', e => { e.stopPropagation(); if (manual) { if (mOn) mStop(); else mPlay(); } else setPause(!paused); });
+  $('hdVidBox').addEventListener('click', e => { if (e.target === btn) return; if (manual) { if (mOn) mStop(); else mPlay(); } else if (!running) start(); else setPause(!paused); });
   function start() {
     const id = ++run; g1 = false; running = true; paused = false; ready = false;
     pb.innerHTML = '❚❚ 일시정지'; pb.hidden = false; wrap.classList.remove('paused');
-    btn.hidden = true; prog.style.width = '0%'; wrap.classList.remove('guiding');
+    btn.hidden = true; setSeek(0); wrap.classList.remove('guiding'); manual = false;
     Object.assign(hs, { phase: 'read', open: new Set(), cur: null, hand: HT.H[7], out: -1, ins: -1, lab: FIRST }); key = ''; render(0);
     const go = () => { if (id !== run) return; ready = true; hv.currentTime = 0; hv.playbackRate = RATE; if (!paused) hv.play().catch(err => { if (err && err.name === 'NotAllowedError') { clearInterval(timer); run++; stopRun(); finalState(); btn.hidden = false; } }); clearInterval(timer); timer = setInterval(() => tick(id), 120); };
     if (hv.readyState >= 1) go(); else { hv.preload = 'auto'; hv.addEventListener('loadedmetadata', go, {once: true}); hv.load(); }
@@ -1527,7 +1589,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 /* 패보 재생 — assets/paifu/r12_131655.json(11/14 2반장 동2국) 사건 그대로, 분석 없이 처음부터 끝까지 */
 (() => {
   const B = document.getElementById('pfBoard'); if (!B) return;
-  const P = {"dealer":1,"hero":2,"dora":["1z","5p"],"events":[{"type":"discard","seat":1,"tile":"3z"},{"type":"draw","seat":2,"tile":"3m","hand":["3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s","4z"]},{"type":"discard","seat":2,"tile":"4z","hand":["3m","3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s"]},{"type":"discard","seat":3,"tile":"4z"},{"type":"discard","seat":0,"tile":"9m"},{"type":"discard","seat":1,"tile":"2z"},{"type":"draw","seat":2,"tile":"9p","hand":["3m","3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s"]},{"type":"discard","seat":2,"tile":"9m","hand":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"]},{"type":"discard","seat":3,"tile":"2z"},{"type":"discard","seat":0,"tile":"4p"},{"type":"discard","seat":1,"tile":"3m"},{"type":"draw","seat":2,"tile":"5z","hand":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"]},{"type":"discard","seat":2,"tile":"5z","hand":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"]},{"type":"call","seat":3,"kind":"pon","from":2,"tiles":["5z","5z","5z"]},{"type":"discard","seat":3,"tile":"4p"},{"type":"discard","seat":0,"tile":"4m"},{"type":"discard","seat":1,"tile":"2s"},{"type":"draw","seat":2,"tile":"2m","hand":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"]},{"type":"discard","seat":2,"tile":"4s","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"2m"},{"type":"discard","seat":0,"tile":"6z"},{"type":"discard","seat":1,"tile":"9s"},{"type":"draw","seat":2,"tile":"9m","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"9m","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"1m"},{"type":"discard","seat":0,"tile":"6m"},{"type":"discard","seat":1,"tile":"1s"},{"type":"draw","seat":2,"tile":"7p","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"7p","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"6p"},{"type":"discard","seat":0,"tile":"2m"},{"type":"discard","seat":1,"tile":"9s"},{"type":"draw","seat":2,"tile":"4m","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"3p","riichi":true,"hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"4s"},{"type":"discard","seat":0,"tile":"3z"},{"type":"discard","seat":1,"tile":"1z"},{"type":"draw","seat":2,"tile":"2z","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"2z","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"9s"},{"type":"discard","seat":0,"tile":"7z"},{"type":"discard","seat":1,"tile":"7z"},{"type":"draw","seat":2,"tile":"1p","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"1p","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"6p"},{"type":"discard","seat":0,"tile":"9p","riichi":true},{"type":"discard","seat":1,"tile":"1z"},{"type":"draw","seat":2,"tile":"8m","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"8m","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"8m"},{"type":"discard","seat":0,"tile":"7z"},{"type":"discard","seat":1,"tile":"8m"},{"type":"draw","seat":2,"tile":"4s","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"4s","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"1p"},{"type":"discard","seat":0,"tile":"4z"},{"type":"discard","seat":1,"tile":"1s"},{"type":"draw","seat":2,"tile":"5s","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"5s","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"call","seat":3,"kind":"chi","from":2,"tiles":["5s","6s","7s"]},{"type":"discard","seat":3,"tile":"4m"},{"type":"discard","seat":0,"tile":"6z"},{"type":"discard","seat":1,"tile":"6z"},{"type":"draw","seat":2,"tile":"3z","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"3z","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"1z"},{"type":"discard","seat":0,"tile":"1s"},{"type":"discard","seat":1,"tile":"2m"},{"type":"draw","seat":2,"tile":"6m","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"6m","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"3z"},{"type":"discard","seat":0,"tile":"0p"}],"result":{"winner":2,"loser":0,"win_tile":"0p","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]}};
+  const P = {"dealer":1,"hero":2,"dora":["5p"],"events":[{"type":"discard","seat":1,"tile":"3z"},{"type":"draw","seat":2,"tile":"3m","hand":["3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s","4z"]},{"type":"discard","seat":2,"tile":"4z","hand":["3m","3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s"]},{"type":"discard","seat":3,"tile":"4z"},{"type":"discard","seat":0,"tile":"9m"},{"type":"discard","seat":1,"tile":"2z"},{"type":"draw","seat":2,"tile":"9p","hand":["3m","3m","4m","0m","9m","2p","2p","3p","3p","4p","7p","8p","4s"]},{"type":"discard","seat":2,"tile":"9m","hand":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"]},{"type":"discard","seat":3,"tile":"2z"},{"type":"discard","seat":0,"tile":"4p"},{"type":"discard","seat":1,"tile":"3m"},{"type":"draw","seat":2,"tile":"5z","hand":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"]},{"type":"discard","seat":2,"tile":"5z","hand":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"]},{"type":"call","seat":3,"kind":"pon","from":2,"tiles":["5z","5z","5z"]},{"type":"discard","seat":3,"tile":"4p"},{"type":"discard","seat":0,"tile":"4m"},{"type":"discard","seat":1,"tile":"2s"},{"type":"draw","seat":2,"tile":"2m","hand":["3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p","4s"]},{"type":"discard","seat":2,"tile":"4s","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"2m"},{"type":"discard","seat":0,"tile":"6z"},{"type":"discard","seat":1,"tile":"9s"},{"type":"draw","seat":2,"tile":"9m","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"9m","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"1m"},{"type":"discard","seat":0,"tile":"6m"},{"type":"discard","seat":1,"tile":"1s"},{"type":"draw","seat":2,"tile":"7p","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"7p","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"6p"},{"type":"discard","seat":0,"tile":"2m"},{"type":"discard","seat":1,"tile":"9s"},{"type":"draw","seat":2,"tile":"4m","hand":["2m","3m","3m","4m","0m","2p","2p","3p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"3p","riichi":true,"hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"4s"},{"type":"discard","seat":0,"tile":"3z"},{"type":"discard","seat":1,"tile":"1z"},{"type":"draw","seat":2,"tile":"2z","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"2z","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"9s"},{"type":"discard","seat":0,"tile":"7z"},{"type":"discard","seat":1,"tile":"7z"},{"type":"draw","seat":2,"tile":"1p","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"1p","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"6p"},{"type":"discard","seat":0,"tile":"9p","riichi":true},{"type":"discard","seat":1,"tile":"1z"},{"type":"draw","seat":2,"tile":"8m","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"8m","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"8m"},{"type":"discard","seat":0,"tile":"7z"},{"type":"discard","seat":1,"tile":"8m"},{"type":"draw","seat":2,"tile":"4s","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"4s","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"1p"},{"type":"discard","seat":0,"tile":"4z"},{"type":"discard","seat":1,"tile":"1s"},{"type":"draw","seat":2,"tile":"5s","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"5s","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"call","seat":3,"kind":"chi","from":2,"tiles":["5s","6s","7s"]},{"type":"discard","seat":3,"tile":"4m"},{"type":"discard","seat":0,"tile":"6z"},{"type":"discard","seat":1,"tile":"6z"},{"type":"draw","seat":2,"tile":"3z","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"3z","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"1z"},{"type":"discard","seat":0,"tile":"1s"},{"type":"discard","seat":1,"tile":"2m"},{"type":"draw","seat":2,"tile":"6m","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":2,"tile":"6m","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]},{"type":"discard","seat":3,"tile":"3z"},{"type":"discard","seat":0,"tile":"0p"}],"result":{"winner":2,"loser":0,"win_tile":"0p","hand":["2m","3m","3m","4m","4m","0m","2p","2p","3p","4p","7p","8p","9p"]}};
   const NAMES = ['박듬직', '조성환', '진준형', '샷삐'];
   const TILES = '0m,0p,0s,1m,1p,1s,1z,2m,2p,2s,2z,3m,3p,3s,3z,4m,4p,4s,4z,5m,5p,5s,5z,6m,6p,6s,6z,7m,7p,7s,7z,8m,8p,8s,9m,9p,9s'.split(',');
   const HON = {1:'동',2:'남',3:'서',4:'북',5:'백',6:'발',7:'중'}, SU = {m:'만', p:'통', s:'삭'};
@@ -1541,6 +1603,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
   const t = (c, cls = '') => `<i class="pf-t ${cls}" style="background-position:${(TILES.indexOf(c) / 36 * 100).toFixed(3)}% 0"></i>`;
   const FIG = B.closest('.pfout') || document;
   const $ = s => FIG.querySelector(s);
+  const seekEl = $('.pf-seek');
 
   // 자리마다 판(돌려서 그 사람 쪽에서 바르게 보이게)
   const seats = [0, 1, 2, 3].map(s => {
@@ -1569,7 +1632,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     }
     const n = P.events.length;
     $('.pf-step').textContent = `${Math.min(st.i, n)} / ${n}`;
-    $('.pf-bar i').style.width = (Math.min(st.i, n) / n * 100) + '%';
+    seekEl.max = n; seekEl.value = Math.min(st.i, n); seekEl.style.setProperty('--p', (Math.min(st.i, n) / n * 100) + '%');
   }
   function apply(e) {
     if (e.type === 'draw') {
@@ -1592,27 +1655,43 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
   }
   const msg = $('.pf-msg'), res = $('.pf-res');
   let timer = 0, playing = false;
-  function finish() {
-    const r = P.result; st.end = true; st.drawn = r.win_tile; st.hand = r.hand.slice(); render();
+  const N = P.events.length;
+  function showEnd() {
+    const r = P.result; st.end = true; st.drawn = r.win_tile; st.hand = r.hand.slice();
     msg.textContent = `론 · ${tname(r.win_tile)} — ${who(r.winner)} ← ${who(r.loser)}`;
     res.innerHTML = `<b>론</b>${t(r.win_tile)}<span>${who(r.winner)} ← ${who(r.loser)}</span>`; res.hidden = false;
-    timer = setTimeout(() => { reset(); res.hidden = true; render(); msg.textContent = '처음부터 다시'; loop(); }, 5000);
   }
+  // k 번째 사건까지 진행한 모습 — 막대 · 한 수 버튼이 쓴다
+  function seekTo(k) {
+    k = Math.max(0, Math.min(N, k));
+    reset(); res.hidden = true; let m = '동2국 시작';
+    while (st.i < k) m = apply(P.events[st.i++]);
+    if (k >= N) showEnd(); else msg.textContent = m;
+    render();
+  }
+  const pb = $('.pf-play');
+  function label() { pb.textContent = playing ? '❚❚ 멈춤' : (st.i >= N ? '↺ 다시' : '▶ 재생'); }
   function loop() {
     clearTimeout(timer); if (!playing) return;
-    if (st.i >= P.events.length) { finish(); return; }
+    if (st.i >= N) { showEnd(); render(); playing = false; label(); return; }
     const e = P.events[st.i++]; msg.textContent = apply(e); render();
     timer = setTimeout(loop, e.type === 'draw' ? 380 : e.type === 'call' ? 1100 : (e.riichi ? 1300 : 620));
   }
-  const pb = $('.pf-play');
-  function setPlay(on) { playing = on; pb.textContent = on ? '❚❚ 멈춤' : '▶ 재생'; if (on) loop(); else clearTimeout(timer); }
+  function setPlay(on) {
+    clearTimeout(timer); playing = on;
+    if (on && st.i >= N) seekTo(0);
+    label(); if (on) loop();
+  }
   pb.addEventListener('click', () => setPlay(!playing));
-  $('.pf-restart').addEventListener('click', () => { clearTimeout(timer); reset(); res.hidden = true; render(); msg.textContent = '처음부터'; setPlay(true); });
-  reset(); render(); msg.textContent = '동2국 시작';
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setPlay(true); } }, { threshold: .45 });
-    io.observe(B);
-  } else setPlay(true);
+  $('.pf-prev').addEventListener('click', () => { setPlay(false); seekTo(st.i - 1); label(); });
+  $('.pf-next').addEventListener('click', () => { setPlay(false); seekTo(st.i + 1); label(); });
+  seekEl.addEventListener('input', () => {
+    const was = playing; clearTimeout(timer); playing = false;
+    seekTo(+seekEl.value);
+    if (was && st.i < N) { playing = true; timer = setTimeout(loop, 500); }
+    label();
+  });
+  reset(); render(); msg.textContent = '동2국 시작 — ▶ 재생을 누르세요';
 })();
 </script>
 <dialog class="vdlg" id="vidDlg" aria-label="매장 실제 대국 영상">
