@@ -1025,19 +1025,19 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
           <a class="data-im" href="img/det_rim_synth.jpg" target="_blank"><img src="img/det_rim_synth.jpg" alt="탁자 테두리 위에 패를 합성해 넣은 학습 사진" loading="lazy"></a>
           <h4>검출 모델<small>YOLO · 패가 어디 있나</small></h4>
           <dl><div><dt>실제 데이터</dt><dd>사진 35장(매장 25장), 패 상자 앞면 2,245개 · 뒷면 1,818개</dd></div><div><dt>합성 · 증강</dt><dd>테두리 위 패 합성, 패와 헷갈리는 흰 종이 합성, 색 바꾸기</dd></div></dl>
-          <div class="dm-acc"><p class="data-num">99.75<small>%</small></p><p class="dm-n">패 <b>1,595</b> / 1,599개</p></div>
+          <div class="dm-acc"><p class="data-num">99.75<small>%</small></p><p class="dm-n">찾은 패 <b>1,595</b> / 1,599</p></div>
         </article>
         <article class="dm cls">
           <a class="data-im" href="img/cls_samples.jpg" target="_blank"><img src="img/cls_samples.jpg" alt="종류별로 모은 패 조각" loading="lazy"></a>
           <h4>분류 모델<small>MobileNetV3 · 무슨 패인가</small></h4>
           <dl><div><dt>실제 데이터</dt><dd>패 조각 1,550장, 37종 전부</dd></div><div><dt>합성 · 증강</dt><dd>합성 패 조각 <strong>약 2.3만</strong>장으로 먼저 학습한 뒤 실제 사진으로 미세 조정, 뒤집기</dd></div></dl>
-          <div class="dm-acc"><p class="data-num">99.9<small>%</small></p><p class="dm-n">패 <b>1,328</b> / 1,329개</p></div>
+          <div class="dm-acc"><p class="data-num">99.9<small>%</small></p><p class="dm-n">종류를 맞힌 패 <b>1,328</b> / 1,329</p></div>
         </article>
         <article class="dm role">
           <a class="data-im" href="img/model_synth_v3_top.jpg" target="_blank"><img src="img/model_synth_v3_top.jpg" alt="위는 실제 사진의 패 배치, 아래는 규칙으로 만든 합성 배치" loading="lazy"></a>
           <h4>역할 모델<small>Transformer · 누구의 어떤 패인가</small></h4>
           <dl><div><dt>실제 데이터</dt><dd>매장 사진 33장(손패 · 울기 · 강 · 표시패 라벨)</dd></div><div><dt>합성 · 증강</dt><dd>규칙으로 만든 패 배치 <strong>8,000</strong>장면으로 먼저 학습, 회전 ±15°</dd></div></dl>
-          <div class="dm-acc"><p class="data-num">98.8<small>%</small></p><p class="dm-n">패 <b>1,491</b> / 1,509개</p></div>
+          <div class="dm-acc"><p class="data-num">98.8<small>%</small></p><p class="dm-n">역할을 맞힌 패 <b>1,491</b> / 1,509</p></div>
         </article>
       </div>
     </div>
