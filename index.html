@@ -719,19 +719,19 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .pname{font-size:clamp(44px,8vw,96px);line-height:1.08;letter-spacing:-.05em;margin:0 0 20px}
 .psub{font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:var(--ink);margin:0 0 24px}
 .psub b{font-weight:800}
-.psub4{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;max-width:1000px}
+.psub4{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;max-width:1000px}
 .psub4 li{display:flex;align-items:baseline;gap:10px;font-size:clamp(17px,1.9vw,22px);font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
 .psub4 li span{color:var(--gold);font-weight:800;flex:0 0 auto}
 .psub4 b{font-weight:800}
 .psub4 b.dl{color:var(--res)}
-.psub4 b.ag{color:var(--gold)}
+.psub4 b.ag{color:#ffa36b}
 .psub4 b.rv{color:var(--sol)}
 .psub4 b.ws{color:#c7a8ff}
 @media (max-width:760px){.psub4{grid-template-columns:1fr}}
 
 .psub b.dl{color:var(--res)}
 .psub b.ag{color:var(--gold)}
-.pmeta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--muted);margin-bottom:56px}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--muted)}
 .pmeta b{color:var(--gold2);font-weight:700;margin-right:4px}
 .stack-hd{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold);margin:0 0 14px}
 .stack{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
@@ -748,7 +748,8 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 .links a{font-size:13.5px;text-decoration:none;color:var(--ink);border:1px solid var(--line2);padding:7px 14px;border-radius:999px}
 .links a:hover{border-color:var(--gold);color:var(--gold2)}
 .links a.main{background:var(--gold);color:var(--bg0);border-color:var(--gold);font-weight:700}
-.who{font-size:14px;color:var(--ink2);margin:0 0 28px}
+.who-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;margin:0 0 28px}
+.who{font-size:14px;color:var(--ink2);margin:0}
 .who b{color:var(--gold)}
 
 @media (max-width:900px){
@@ -783,7 +784,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 <!-- ════════ 프로젝트 이름 · 기술 ════════ -->
 <section class="hero" id="top">
   <div class="wrap">
-    <p class="who"><b>진준형</b> · AI 엔지니어(에이전트) 지원</p>
+    <div class="who-row"><p class="who"><b>진준형</b> · AI 엔지니어(에이전트) 지원</p><div class="pmeta"><span><b>기간</b> 2026.10.22 ~ 11.27 (37일)</span><span><b>형태</b> 1인 프로젝트</span><span><b>현장</b> 마작 카페 4회 방문, 실제 대국에서 측정</span></div></div>
     <h1 class="pname">오프라인 마작을 위한 <em>AI</em></h1>
     <ol class="psub4">
       <li><span>①</span><b class="dl">Vision AI</b>로 점수를 자동 계산</li>
@@ -791,7 +792,6 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
       <li><span>③</span><b class="rv">검증된 분석 엔진</b>으로 변환된 기록을 리뷰</li>
       <li><span>④</span>결과를 DB에 저장해 <b class="ws">웹사이트</b>로 확인</li>
     </ol>
-    <div class="pmeta"><span><b>기간</b> 2026.10.22 ~ 11.27 (37일)</span><span><b>형태</b> 1인 프로젝트</span><span><b>현장</b> 마작 카페 4회 방문, 실제 대국에서 측정</span></div>
 
     <p class="stack-hd">관련 기술</p>
     <div class="stack">
