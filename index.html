@@ -649,6 +649,16 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .ba-now li::before{background:var(--prob)}
 .ba-fut li{color:var(--ink);font-weight:700}
 .ba-fut li::before{background:var(--res)}
+.ba2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.ba2-col{display:flex;flex-direction:column}
+.ba2-hd{margin:0 0 14px -8px;font-family:var(--num);font-style:italic;font-weight:800;font-size:clamp(44px,5vw,64px);line-height:1;letter-spacing:.01em}
+.ba2-hd.now{color:var(--prob);text-shadow:0 4px 0 #3a1830,0 8px 24px rgba(0,0,0,.55)}
+.ba2-hd.fut{color:var(--res);text-shadow:0 4px 0 #123a2a,0 8px 24px rgba(0,0,0,.55)}
+.ba2 .ba-now,.ba2 .ba-fut{flex:1;align-items:flex-start;padding:22px 24px}
+.ba2 ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.ba2 li{position:relative;padding-left:18px;font-size:17px;line-height:1.5}
+.ba2 li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%}
+@media (max-width:900px){.ba2{grid-template-columns:1fr}}
 .ba-ar{align-self:center;justify-self:center;font-size:24px;font-weight:800;color:var(--gold)}
 @media (max-width:900px){.ba-hd{display:flex;gap:14px;align-items:center;font-size:clamp(34px,9vw,44px)}.ba-hd .mid{visibility:visible;font-family:inherit;font-style:normal;font-size:.6em;color:var(--gold)}.ba-r{grid-template-columns:1fr}.ba-ar{transform:rotate(90deg);justify-self:start}}
 .vdlg{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:min(1100px,94vw);overflow:visible}
@@ -1473,12 +1483,9 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
       <text class="al" x="1068" y="176">휴대폰 인터넷</text>
       </svg>
     </div>
-    <div class="nx-cmp">
-      <div class="ba-hd"><span class="now" aria-label="지금 방식">BEFORE</span><span class="mid" aria-hidden="true">→</span><span class="fut" aria-label="개선한 설계">AFTER</span></div>
-      <div class="ba-r"><div class="ba-now"><ul><li>스탠드를 건드리면 구역을 다시 맞춰야 합니다</li><li>배터리가 닳고 발열이 생깁니다</li></ul></div><span class="ba-ar">→</span><div class="ba-fut"><ul><li>카메라를 고정해 둡니다</li><li>랜선 한 가닥으로 전원을 받습니다</li></ul></div></div>
-      <div class="ba-r"><div class="ba-now"><ul><li>뒷면 손패를 LLM이 영상에서 추론합니다</li><li>한 게임에 약 71달러, 대국 뒤 30분이 걸립니다</li><li>끝 손패를 아는 한 사람만 기록됩니다</li></ul></div><span class="ba-ar">→</span><div class="ba-fut"><ul><li>앞면을 분류기로 읽어 비용이 들지 않습니다</li><li>대국 중에 미리 읽어 끝나자마자 패보가 나옵니다</li><li>네 사람 모두 기록됩니다</li></ul></div></div>
-      <div class="ba-r"><div class="ba-now"><ul><li>손패가 복원된 판에서만 리뷰할 수 있습니다</li></ul></div><span class="ba-ar">→</span><div class="ba-fut"><ul><li>모든 판에서 네 사람 모두 리뷰할 수 있습니다</li></ul></div></div>
-      <div class="ba-r"><div class="ba-now"><ul><li>태블릿을 돌려 가며 보여 줍니다</li></ul></div><span class="ba-ar">→</span><div class="ba-fut"><ul><li>각자의 휴대폰과 벽의 화면으로 봅니다</li><li>자리의 QR 코드로 접속해 보고 고칩니다</li></ul></div></div>
+    <div class="nx-cmp ba2">
+      <div class="ba2-col"><p class="ba2-hd now" aria-label="지금 방식">BEFORE</p><div class="ba-now"><ul><li>스탠드를 건드리면 구역을 다시 맞춰야 합니다</li><li>배터리가 닳고 발열이 생깁니다</li><li>뒷면 손패를 LLM이 영상에서 추론합니다</li><li>한 게임에 약 71달러, 대국 뒤 30분이 걸립니다</li><li>끝 손패를 아는 한 사람만 기록됩니다</li><li>손패가 복원된 판에서만 리뷰할 수 있습니다</li><li>태블릿을 돌려 가며 보여 줍니다</li></ul></div></div>
+      <div class="ba2-col"><p class="ba2-hd fut" aria-label="개선한 설계">AFTER</p><div class="ba-fut"><ul><li>카메라를 고정해 둡니다</li><li>랜선 한 가닥으로 전원을 받습니다</li><li>앞면을 분류기로 읽어 비용이 들지 않습니다</li><li>대국 중에 미리 읽어 끝나자마자 패보가 나옵니다</li><li>네 사람 모두 기록됩니다</li><li>모든 판에서 네 사람 모두 리뷰할 수 있습니다</li><li>각자의 휴대폰과 벽의 화면으로 봅니다</li><li>자리의 QR 코드로 접속해 보고 고칩니다</li></ul></div></div>
     </div>
   </div>
 </section>
