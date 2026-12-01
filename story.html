@@ -536,6 +536,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .nx-fig{margin:0}
 .nx-fig a{display:block;cursor:zoom-in}
 .nx-fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line2)}
+.nx-arch{margin-top:20px}
 .nx-fig figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .nx-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .nx-card{background:linear-gradient(180deg,#1f2a63,#18215a);border:1px solid var(--line2);padding:22px 22px 24px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
@@ -724,7 +725,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .pname{font-size:clamp(44px,8vw,96px);line-height:1.08;letter-spacing:-.05em;margin:0 0 20px}
 .psub{font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:var(--ink);margin:0 0 24px}
 .psub b{font-weight:800}
-.psub4{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;max-width:1000px}
+.psub4{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:1fr;gap:10px;max-width:1000px}
 .psub4 li{display:flex;align-items:baseline;gap:10px;font-size:clamp(17px,1.9vw,22px);font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
 .psub4 li span{color:var(--gold);font-weight:800;flex:0 0 auto}
 .psub4 b{font-weight:800}
@@ -812,7 +813,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 <section class="sec" id="mahjong">
   <div class="wrap">
     <p class="big-hd" aria-label="마작이란">WHAT IS MAHJONG</p>
-    <h1 class="mj-h">마작을 모르셔도 됩니다. 알아 두실 것은 <em>세 가지</em>입니다</h1>
+    <h1 class="mj-h">마작을 모르셔도 됩니다. 알아 두실 것은 <em>두 가지</em>입니다</h1>
     <p class="lede">마작은 4명이 여러 판을 진행해 최종 점수가 높은 사람이 이기는 보드게임입니다.</p>
 
     <div class="intro">
@@ -821,10 +822,9 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
         <figcaption>거치한 휴대폰이 위에서 찍은 실제 탁자입니다.<br>점수를 내려면 이 사진의 패를 모두 읽어야 합니다.</figcaption>
       </figure>
       <div class="basics">
-        <details class="basic"><summary><span class="n">1</span><h3>14장 조합을 먼저 완성하면 이깁니다</h3><span class="tog" aria-hidden="true"></span></summary><div class="bd"><p>각자 13장을 세워 들고, 차례마다 한 장을 뽑고 한 장을 버립니다. 버린 패는 자기 앞에 순서대로 놓습니다(강).</p><p>남이 버린 패로 이기면 <b>론</b>(버린 사람 혼자 점수를 냄), 직접 뽑은 패로 이기면 <b>쯔모</b>(나머지 셋이 나눠 냄)입니다.</p></div></details>
-        <details class="basic"><summary><span class="n">2</span><h3>점수 계산이 어렵습니다</h3><span class="tog" aria-hidden="true"></span></summary><div class="bd"><p>같은 14장도 여러 묶음으로 나눠 읽을 수 있고, 나누는 방식마다 족보와 잔점수가 달라져 가장 높은 쪽을 골라야 합니다. 초보자는 숙련자 없이 한 판을 끝내기 어렵습니다.</p>
+        <details class="basic"><summary><span class="n">1</span><h3>점수 계산이 어렵습니다</h3><span class="tog" aria-hidden="true"></span></summary><div class="bd"><p>같은 14장도 여러 묶음으로 나눠 읽을 수 있고, 나누는 방식마다 족보와 잔점수가 달라져 가장 높은 쪽을 골라야 합니다. 초보자는 숙련자 없이 한 판을 끝내기 어렵습니다.</p>
           <div class="formula"><span><b>판수</b> 족보의 합</span>×<span><b>부수</b> 손패 모양의 잔점수</span>→<span>같은 3판도 30부 3,900점 · 40부 5,200점</span></div></div></details>
-        <details class="basic"><summary><span class="n">3</span><h3>온라인과 달리 오프라인은 기록이 남지 않습니다</h3><span class="tog" aria-hidden="true"></span></summary><div class="bd"><p>온라인 마작은 한 판을 처음부터 다시 돌려 볼 기록(<b>패보</b>)이 자동으로 남고, AI가 버린 패마다 잘잘못을 평가해 줍니다. 오프라인 대국은 끝나면 아무것도 남지 않습니다.</p></div></details>
+        <details class="basic"><summary><span class="n">2</span><h3>온라인과 달리 오프라인은 기록이 남지 않습니다</h3><span class="tog" aria-hidden="true"></span></summary><div class="bd"><p>온라인 마작은 한 판을 처음부터 다시 돌려 볼 기록(<b>패보</b>)이 자동으로 남고, AI가 버린 패마다 잘잘못을 평가해 줍니다. 오프라인 대국은 끝나면 아무것도 남지 않습니다.</p></div></details>
       </div>
     </div>
 
@@ -1337,6 +1337,85 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     <h2>휴대폰 한 대의 한계를 고쳐,<br>탁자마다 카메라 다섯 대로 <em>손패 앞면을 직접 보게</em> 하는 설계입니다</h2>
     <div class="nx-split">
       <figure class="nx-fig"><a href="img/store_install.jpg" target="_blank"><img src="img/store_install.jpg" width="1600" height="893" alt="매장 설치 구상도" loading="lazy"></a></figure>
+    </div>
+    <div class="arch-card nx-arch">
+      <svg class="archsvg" viewBox="0 0 1160 362" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="매장 설치 구성도">
+      <defs>
+        <marker id="nxA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#47505a"/></marker>
+        <marker id="nxG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17513f"/></marker>
+      </defs>
+      <rect class="zone" x="1" y="1" width="400" height="360" rx="8"/><text class="zl" x="16" y="24">탁자마다 · 매장에 4개</text>
+      <rect class="zone" x="430" y="1" width="470" height="360" rx="8"/><text class="zl" x="445" y="24">카운터 · 매장 안</text><text class="zn" x="885" y="24" text-anchor="end">영상은 매장 밖으로 나가지 않습니다</text>
+      <rect class="zone" x="958" y="1" width="201" height="360" rx="8"/><text class="zl" x="973" y="24">인터넷</text>
+
+      <rect class="nd" x="22" y="44" width="178" height="96" rx="6"/>
+      <text class="nt" x="111" y="76" text-anchor="middle">손패 카메라 × 4</text>
+      <text class="ns" x="111" y="98" text-anchor="middle">탁 테두리 안쪽에서</text>
+      <text class="ns" x="111" y="118" text-anchor="middle">각자의 손패 앞면</text>
+
+      <rect class="nd" x="22" y="160" width="178" height="96" rx="6"/>
+      <text class="nt" x="111" y="192" text-anchor="middle">위 카메라 × 1</text>
+      <text class="ns" x="111" y="214" text-anchor="middle">버린 패 · 울기 · 도라</text>
+      <text class="ns" x="111" y="234" text-anchor="middle">탁자 전체</text>
+
+      <rect class="nd" x="254" y="110" width="128" height="100" rx="6"/>
+      <text class="nt" x="318" y="140" text-anchor="middle">탁 스위치</text>
+      <text class="ns" x="318" y="162" text-anchor="middle">카메라 다섯 대에</text>
+      <text class="ns" x="318" y="182" text-anchor="middle">랜선으로 전원 공급</text>
+
+      <text class="nn" x="22" y="300">탁자 4개 × 카메라 5대 = 20대</text>
+      <text class="nn" x="22" y="320">카메라마다 스트림 2개(저화질 · 고화질)</text>
+
+      <rect class="nd" x="450" y="110" width="160" height="100" rx="6"/>
+      <text class="nt" x="530" y="140" text-anchor="middle">중앙 스위치</text>
+      <text class="ns" x="530" y="162" text-anchor="middle">PoE++ · 1GbE</text>
+      <text class="ns" x="530" y="182" text-anchor="middle">20대 합쳐 약 96Mbps</text>
+
+      <rect class="nd key" x="666" y="44" width="220" height="206" rx="6"/>
+      <text class="nt" x="776" y="72" text-anchor="middle">미니 PC</text>
+      <text class="ns" x="776" y="92" text-anchor="middle">판독은 모두 여기서</text>
+      <g class="li">
+        <circle cx="688" cy="121" r="10"/><text class="bn" x="688" y="125.5">1</text><text class="lt" x="706" y="126">저화질로 움직임만 감시</text>
+        <circle cx="688" cy="152" r="10"/><text class="bn" x="688" y="156.5">2</text><text class="lt" x="706" y="157">읽을 순간만 고화질 장면</text>
+        <circle cx="688" cy="183" r="10"/><text class="bn" x="688" y="187.5">3</text><text class="lt" x="706" y="188">검출 · 분류 · 역할 모델</text>
+        <circle cx="688" cy="214" r="10"/><text class="bn" x="688" y="218.5">4</text><text class="lt" x="706" y="219">점수 계산 · 패보 생성</text>
+      </g>
+
+      <rect class="nd" x="450" y="272" width="160" height="68" rx="6"/>
+      <text class="nt" x="530" y="300" text-anchor="middle">벽 TV</text>
+      <text class="ns" x="530" y="322" text-anchor="middle">점수와 순위만</text>
+
+      <rect class="nd" x="976" y="44" width="168" height="100" rx="6"/>
+      <text class="nt" x="1060" y="76" text-anchor="middle">기록 사이트</text>
+      <text class="ns" x="1060" y="98" text-anchor="middle">점수 · 패보 · 순위</text>
+      <text class="ns" x="1060" y="118" text-anchor="middle">FastAPI · PostgreSQL</text>
+
+      <rect class="nd" x="976" y="200" width="168" height="100" rx="6"/>
+      <text class="nt" x="1060" y="232" text-anchor="middle">각자의 휴대폰</text>
+      <text class="ns" x="1060" y="254" text-anchor="middle">자리의 QR 코드로 접속</text>
+      <text class="ns" x="1060" y="274" text-anchor="middle">결과를 보고 고칩니다</text>
+
+      <line class="ar g" x1="200" y1="92" x2="252" y2="136" marker-end="url(#nxG)"/>
+      <line class="ar g" x1="200" y1="208" x2="252" y2="184" marker-end="url(#nxG)"/>
+      <text class="al" x="226" y="160" text-anchor="middle">영상</text>
+
+      <line class="ar g" x1="382" y1="160" x2="448" y2="160" marker-end="url(#nxG)"/>
+      <text class="al" x="415" y="150" text-anchor="middle">랜선 1선</text>
+      <text class="al" x="415" y="178" text-anchor="middle">전원 + 영상</text>
+
+      <line class="ar g" x1="610" y1="160" x2="664" y2="160" marker-end="url(#nxG)"/>
+      <text class="al" x="637" y="150" text-anchor="middle">영상</text>
+
+      <line class="ar g" x1="886" y1="94" x2="974" y2="94" marker-end="url(#nxG)"/>
+      <text class="al" x="930" y="84" text-anchor="middle">점수 · 패보</text>
+      <text class="al" x="930" y="112" text-anchor="middle">영상 0장</text>
+
+      <path class="ar" d="M776,250 V306 H612" marker-end="url(#nxA)"/>
+      <text class="al" x="694" y="298" text-anchor="middle">점수 · 순위</text>
+
+      <line class="ar" x1="1060" y1="146" x2="1060" y2="198" marker-start="url(#nxA)" marker-end="url(#nxA)"/>
+      <text class="al" x="1068" y="176">휴대폰 인터넷</text>
+      </svg>
     </div>
     <div class="nx-cmp">
       <div class="ba-hd"><span class="now" aria-label="지금 방식">BEFORE</span><span class="mid" aria-hidden="true">→</span><span class="fut" aria-label="개선한 설계">AFTER</span></div>
