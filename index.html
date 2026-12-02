@@ -406,6 +406,13 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .rvn figcaption b{color:var(--gold2)}
 .rvar{font-style:normal;font-size:30px;font-weight:800;color:var(--gold)}
 @media (max-width:900px){.rvpipe{grid-template-columns:1fr}.rvar{justify-self:center;transform:rotate(90deg)}}
+.mv3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.mv3-card{border:1px solid var(--line2);background:rgba(10,16,48,.45);border-radius:14px;padding:20px 20px 22px;text-align:center}
+.mv3-k{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--gold2)}
+.mv3-n{margin:0 0 8px;font-family:var(--num);font-weight:800;font-size:clamp(44px,5vw,64px);line-height:1.05;color:var(--res);letter-spacing:-.01em}
+.mv3-t{margin:0;font-size:16px;color:var(--ink);line-height:1.55}
+.mv3-src{margin:14px 0 0;font-size:14px;color:var(--muted);text-align:center;line-height:1.6}
+@media (max-width:900px){.mv3{grid-template-columns:1fr}}
 .rvres{margin:0}
 .rvres a{display:block;cursor:zoom-in}
 .rvres img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line2)}
@@ -890,7 +897,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     <ol class="psub4">
       <li><span>①</span><b class="dl">Vision AI</b>로 점수를 자동 계산</li>
       <li><span>②</span><b class="ag">AI 에이전트</b>로 녹화 영상을 기록으로 변환</li>
-      <li><span>③</span><b class="rv">검증된 분석 엔진</b>으로 변환된 기록을 리뷰</li>
+      <li><span>③</span><b class="rv">딥러닝 마작 AI</b>로 변환된 기록을 리뷰</li>
       <li><span>④</span>결과를 DB에 저장해 <b class="ws">웹사이트</b>로 확인</li>
     </ol>
 
@@ -928,7 +935,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
 <section class="sec" id="arch">
   <div class="wrap">
     <p class="big-hd" aria-label="전체 구성">ARCHITECTURE</p>
-    <h2>휴대폰이 찍고, 태블릿이 계산하고, <em>서버는 사진만 읽습니다</em></h2>
+    <h2>휴대폰이 찍고, 태블릿이 계산하고, <em>서버가 읽고 평가합니다</em></h2>
     <div class="arch-card">
       <svg class="archsvg" viewBox="0 0 1160 448" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -951,14 +958,14 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
       <g class="li">
         <circle cx="304" cy="121" r="10"/><text class="bn" x="304" y="125.5">1</text><text class="lt" x="322" y="126">점수 계산 · 대국 기록</text>
         <circle cx="304" cy="152" r="10"/><text class="bn" x="304" y="156.5">2</text><text class="lt" x="322" y="157">버린 패 기록 · 패보 재생</text>
-        <circle cx="304" cy="183" r="10"/><text class="bn" x="304" y="187.5">3</text><text class="lt" x="322" y="188">복기 평가 · 복기 화면</text>
+        <circle cx="304" cy="183" r="10"/><text class="bn" x="304" y="187.5">3</text><text class="lt" x="322" y="188">AI 복기 화면</text>
         <circle cx="304" cy="214" r="10"/><text class="bn" x="304" y="218.5">4</text><text class="lt" x="322" y="219">전적 집계 · 기록 올리기</text>
       </g>
       <text class="nn" x="386" y="257" text-anchor="middle">서버 없이 태블릿 안에서 읽기도 시험</text>
 
       <rect class="nd" x="582" y="44" width="326" height="138" rx="6"/>
       <text class="nt" x="745" y="72" text-anchor="middle">판독 서버 (FastAPI)</text>
-      <text class="ns" x="745" y="92" text-anchor="middle">직접 학습한 모델 3개가 차례로 읽습니다</text>
+      <text class="ns" x="745" y="92" text-anchor="middle">사진은 직접 학습한 모델 3개 · 복기는 Mortal</text>
       <rect class="mb" x="596" y="106" width="88" height="44" rx="4"/><text class="mt" x="640" y="124" text-anchor="middle">어디</text><text class="ms" x="640" y="142" text-anchor="middle">YOLO</text>
       <rect class="mb" x="701" y="106" width="88" height="44" rx="4"/><text class="mt" x="745" y="124" text-anchor="middle">무엇</text><text class="ms" x="745" y="142" text-anchor="middle">MobileNet</text>
       <rect class="mb" x="806" y="106" width="88" height="44" rx="4"/><text class="mt" x="850" y="124" text-anchor="middle">누구 것</text><text class="ms" x="850" y="142" text-anchor="middle">Transformer</text>
@@ -991,9 +998,9 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
       <text class="al" x="236" y="120" text-anchor="middle">같은 와이파이</text>
 
       <line class="ar g" x1="490" y1="112" x2="580" y2="112" marker-end="url(#arG)"/>
-      <text class="al" x="535" y="103" text-anchor="middle">사진</text>
+      <text class="al" x="535" y="103" text-anchor="middle">사진 · 패보</text>
       <line class="ar g" x1="580" y1="142" x2="492" y2="142" marker-end="url(#arG)"/>
-      <text class="al" x="535" y="160" text-anchor="middle">읽은 패</text>
+      <text class="al" x="535" y="160" text-anchor="middle">읽은 패 · AI 등급</text>
 
       <line class="ar" x1="490" y1="236" x2="580" y2="236" marker-end="url(#arA)"/>
       <text class="al" x="535" y="227" text-anchor="middle">끝난 대국</text>
@@ -1280,13 +1287,22 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     <div class="rvpipe">
       <figure class="rvn"><span class="pfk">기능 2의 패보</span><a class="rvim" href="img/rv_replay.jpg" target="_blank"><img src="img/rv_replay.jpg" alt="패보 재생 화면" loading="lazy"></a><figcaption>한 판의 모든 차례를 그대로 넣습니다</figcaption></figure>
       <i class="rvar" aria-hidden="true">→</i>
-      <figure class="rvn tool"><span class="pfk">검증된 공개 도구</span><a class="rvim" href="img/rv_cands.jpg" target="_blank"><img src="img/rv_cands.jpg" alt="버릴 수 있는 패마다 계산한 후보 표" loading="lazy"></a><figcaption><b>mahjong-helper</b>를 앱에 옮기고, 원본과 같은 값이 나오는지 확인했습니다</figcaption></figure>
+      <figure class="rvn tool"><span class="pfk">딥러닝 마작 AI</span><a class="rvim" href="img/rv_mortal_panel.jpg" target="_blank"><img src="img/rv_mortal_panel.jpg" alt="AI 추천 순위와 내 선택 · AI 선택 칸" loading="lazy"></a><figcaption><b>Mortal</b>을 판독 서버에 올려, 차례마다 AI 추천 순위를 받습니다</figcaption></figure>
       <i class="rvar" aria-hidden="true">→</i>
-      <figure class="rvn out"><span class="pfk">리뷰 평가</span><a class="rvim" href="img/rv_review.jpg" target="_blank"><img src="img/rv_review.jpg" alt="등급과 한 문장을 보여 주는 복기 화면" loading="lazy"></a><figcaption>버린 패마다 등급과 한 문장을 붙입니다</figcaption></figure>
+      <figure class="rvn out"><span class="pfk">리뷰 평가</span><a class="rvim" href="img/rv_mortal_summary.jpg" target="_blank"><img src="img/rv_mortal_summary.jpg" alt="별점 · AI 일치율 · 등급별 개수를 보여 주는 복기 요약" loading="lazy"></a><figcaption>AI와 같은 수를 둔 비율로 별점을 매기고, 버린 패마다 등급을 붙입니다</figcaption></figure>
     </div>
 
     <p class="flow-hd res-hd">결과</p>
-    <figure class="rvres"><a href="img/rv_review_land.jpg" target="_blank"><img src="img/rv_review_land.jpg" width="1750" height="984" alt="버린 패마다 등급과 최선의 패를 알려 주는 복기 화면" loading="lazy"></a></figure>
+    <figure class="rvres"><a href="img/rv_mortal_land.jpg" target="_blank"><img src="img/rv_mortal_land.jpg" width="1750" height="1094" alt="내가 버린 패와 AI가 고른 패를 손패 위에 표시하고, 오른쪽에 AI 추천 순위를 보여 주는 복기 화면" loading="lazy"></a></figure>
+
+    <div class="think-hd"><span class="dec-hd" aria-label="만들면서 고민한 것">DECISION</span><h3>복기 등급을 계산 엔진에서 딥러닝 AI로 바꾼 이유</h3></div>
+    <div class="mv3">
+      <div class="mv3-card"><p class="mv3-k">같은 숫자, 다른 판정</p><p class="mv3-n">57%</p><p class="mv3-t">계산 엔진이 두 패를 똑같이 본 차례에서도, AI는 57%를 실수로 판정했습니다</p></div>
+      <div class="mv3-card"><p class="mv3-k">고수의 실제 수와 일치</p><p class="mv3-n">78%</p><p class="mv3-t">AI 추천이 고수가 실제로 둔 수와 같았습니다(계산 엔진은 57%)</p></div>
+      <div class="mv3-card"><p class="mv3-k">엔진이 못 보는 판단</p><p class="mv3-n">87%</p><p class="mv3-t">안전한 패를 버리느냐 남기느냐로 갈린 차례에서, 나중을 위해 남긴 쪽은 AI였습니다</p></div>
+    </div>
+    <p class="mv3-src">온라인 고단자 대국 400판 · 17만 6천 차례로 측정했습니다. AI가 고수의 대국으로 학습한 모델이라, 고수의 수와 더 닮은 데는 유리한 면이 있습니다.</p>
+    <p class="tc-conc">계산 엔진의 숫자와 AI의 등급이 서로 반대로 읽혀,<br>등급은 <em>딥러닝 AI</em>에 맡기고 화면에는 <b>AI 추천 순위만</b> 남겼습니다.</p>
 
     <div class="think-hd"><span class="dec-hd" aria-label="만들면서 고민한 것">DECISION</span><h3>LLM 복기 챗봇은 왜 접었나</h3></div>
     <div class="cb2">
@@ -1532,9 +1548,9 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     <p class="cl-big" aria-label="맺으며">CLOSING</p>
     <h2 class="cl-h">모델을 잘 만드는 것보다 중요했던 것은,<br><em>LLM</em>으로 풀 문제와 <em class="dl">딥러닝</em>으로 풀 문제를 나누는 일이었습니다</h2>
     <div class="cl-grid">
-      <div class="nx-card cl-card"><p class="cl-kbig dl" aria-label="딥러닝">DEEP LEARNING</p><div class="cl-shot"><img src="img/scr_result2.jpg" alt="점수 결과 화면" loading="lazy"></div><h4>정해진 답을 빠르게 읽는 일</h4><p>패의 위치와 종류처럼 답이 정해진 일은, 직접 학습한 작은 모델이 LLM보다 빠르고 정확했습니다.</p></div>
+      <div class="nx-card cl-card"><p class="cl-kbig dl" aria-label="딥러닝">DEEP LEARNING</p><div class="cl-shot"><img src="img/scr_live_ov.jpg" alt="모델이 탁자 위 패를 찾아 표시한 대국 화면" loading="lazy"></div><h4>정해진 답을 빠르게 읽는 일</h4><p>패의 위치와 종류처럼 답이 정해진 일은, 직접 학습한 작은 모델이 LLM보다 빠르고 정확했습니다. 복기 등급도 고수의 대국으로 학습한 딥러닝 AI에 맡겼습니다.</p></div>
       <div class="nx-card cl-card"><p class="cl-kbig llm" aria-label="LLM">LLM</p><div class="cl-shot"><img src="img/ag3_zoom.jpg" alt="에이전트가 키운 그림" loading="lazy"></div><h4>보고 판단해야 하는 일</h4><p>손에 가려진 장면에서 어느 칸을 바꿨는지 추론하는 일은, LLM 에이전트가 다른 어떤 방법보다 나았습니다.</p></div>
-      <div class="nx-card cl-card"><p class="cl-kbig code" aria-label="코드">CODE</p><div class="cl-shot"><img src="img/rv_review.jpg" alt="등급과 최선의 패를 보여 주는 복기 화면" loading="lazy"></div><h4>틀리면 안 되는 일</h4><p>점수와 리뷰 등급은 어느 모델에도 맡기지 않고, 코드로 계산했습니다.</p></div>
+      <div class="nx-card cl-card"><p class="cl-kbig code" aria-label="코드">CODE</p><div class="cl-shot"><img src="img/scr_result2.jpg" alt="점수 결과 화면" loading="lazy"></div><h4>틀리면 안 되는 일</h4><p>점수는 어느 모델에도 맡기지 않고, 규칙대로 코드로 계산했습니다.</p></div>
     </div>
   </div>
 </section>
