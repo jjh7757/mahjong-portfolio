@@ -69,9 +69,12 @@ li b{color:var(--on);font-weight:700}
 .row b{font-weight:700}
 .row span{color:var(--on3);font-size:12.3px}
 
-/* 흰 바탕 제출용(body.light — resume_light.pdf) */
+/* 흰 바탕(기본, body.light — resume.pdf) */
 body.light{--bg:#fff;--sheet:#fff;--card:#f6f7fb;--on:#141a33;--on2:#3b4260;--on3:#6b7290;--line:#d9dceb;--gold:#9a6a12}
+body.light{background:#eef0f5}
 body.light .sheet{box-shadow:0 6px 24px rgba(0,0,0,.12)}
+body.light .bar{background:rgba(255,255,255,.9)}
+body.light .bar a.pri{color:#fff}
 body.light h2{border-bottom-color:#e4d3a8}
 
 /* 폰 */
@@ -91,18 +94,17 @@ body.light h2{border-bottom-color:#e4d3a8}
 /* 인쇄 · PDF */
 @page{size:A4;margin:0}
 @media print{
-  body{background:var(--sheet)}
+  body,body.light{background:var(--sheet)}
   .bar{display:none}
   .sheets{padding:0;display:block}
   .sheet{border-radius:0;box-shadow:none;height:1122px;overflow:hidden}
 }
 </style>
 </head>
-<body>
+<body class="light">
 
 <nav class="bar" aria-label="이력서 메뉴">
   <a class="pri" href="resume.pdf" download>PDF 내려받기</a>
-  <a href="resume_light.pdf" download>흰 바탕 PDF</a>
   <a href="./">포트폴리오 보기</a>
 </nav>
 
