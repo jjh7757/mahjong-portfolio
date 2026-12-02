@@ -34,7 +34,7 @@ img{display:block}
 
 /* A4 한 장 */
 .sheets{display:flex;justify-content:center;padding:28px 16px 60px}
-.sheet{width:794px;min-height:1122px;padding:46px 60px 28px;background:var(--sheet)}
+.sheet{width:794px;min-height:1122px;padding:40px 60px 28px;background:var(--sheet)}
 
 /* 머리 */
 .head{display:grid;grid-template-columns:1fr 104px;gap:28px;align-items:start}
@@ -51,14 +51,14 @@ img{display:block}
 .kv dd{color:var(--on);white-space:nowrap}
 
 /* 절 */
-h2{margin:24px 0 11px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--gold)}
-.item{margin-bottom:18px}
+h2{margin:19px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--gold)}
+.item{margin-bottom:14px}
 .item:last-child{margin-bottom:0}
 .item h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .item h3 small{font-size:12.5px;font-weight:600;color:var(--on3);margin-left:6px}
 .meta{font-size:12.3px;color:var(--on3)}
 .desc{margin-top:3px;color:var(--on2)}
-.lab{margin-top:7px;font-size:12px;font-weight:800;color:var(--on)}
+.lab{margin-top:5px;font-size:12px;font-weight:800;color:var(--on)}
 ul{list-style:none;margin-top:2px}
 li{position:relative;padding-left:12px;color:var(--on2);margin-bottom:1px}
 li::before{content:"";position:absolute;left:1px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--on3)}
@@ -68,6 +68,13 @@ li b{color:var(--on);font-weight:700}
 .row .d{font-size:12.3px;color:var(--on3);font-weight:600}
 .row b{font-weight:700}
 .row span{color:var(--on3);font-size:12.3px}
+/* 표(University · Education · Certificate) */
+.tbl{border-top:1px dashed var(--line)}
+.tr{display:grid;grid-template-columns:118px 150px 1fr 76px;border-bottom:1px dashed var(--line)}
+.tr>div{padding:4px 10px;border-right:1px dashed var(--line);color:var(--on2)}
+.tr>div:first-child{padding-left:0;color:var(--on3);font-size:12.3px;font-weight:600}
+.tr>div:nth-child(2){color:var(--on);font-weight:700}
+.tr>div:last-child{border-right:0}
 
 /* 흰 바탕(기본, body.light — resume.pdf) */
 body.light{--bg:#fff;--sheet:#fff;--card:#f6f7fb;--on:#141a33;--on2:#3b4260;--on3:#6b7290;--line:#d9dceb;--gold:#9a6a12}
@@ -87,6 +94,8 @@ body.light h2{border-bottom-color:#e4d3a8}
   .name span{display:none}
   .name em{display:block;font-size:15px}
   .row{grid-template-columns:1fr;gap:0}
+  .tr{grid-template-columns:1fr 1fr}
+  .tr>div{border-right:0;padding:3px 0}
   .kv{grid-template-columns:auto 1fr}
   .kv dd{white-space:normal;word-break:break-all}
 }
@@ -155,10 +164,17 @@ body.light h2{border-bottom-color:#e4d3a8}
   <div class="row"><div class="d">2024.11</div><div><b>우수논문상</b> · 한국사물인터넷학회 종합학술대회 <span>/ KCI 사물인터넷융복합논문지 12권 4호 게재(2026.08)</span></div></div>
   <div class="row"><div class="d">2024.12</div><div><b>장려상</b> · 부경대학교 정보융합대학 융합캡스톤디자인 경진대회</div></div>
 
+  <h2>University</h2>
+  <div class="tbl">
+    <div class="tr"><div>2019.03 ~ 2025.02</div><div>부경대학교</div><div>컴퓨터공학부 컴퓨터공학전공 (3.96 / 4.5)</div><div>졸업</div></div>
+    <div class="tr"><div>2016.03 ~ 2019.02</div><div>김해제일고등학교</div><div>인문계</div><div>졸업</div></div>
+  </div>
+
   <h2>Education · Certificate</h2>
-  <div class="row"><div class="d">2026.07 ~ 2027.01</div><div><b>AI.M 1기 AI 에이전트 엔지니어 트랙</b> · 멀티캠퍼스 984시간 <span>/ 수료 예정</span></div></div>
-  <div class="row"><div class="d">2019.03 ~ 2025.02</div><div><b>부경대학교 컴퓨터공학전공</b> <span>/ 졸업 · 학점 3.96 / 4.5</span></div></div>
-  <div class="row"><div class="d">2025.06</div><div><b>정보처리기사</b> <span>/ 한국산업인력공단</span></div></div>
+  <div class="tbl">
+    <div class="tr"><div>2026.07 ~ 2027.01</div><div>멀티캠퍼스</div><div>AI.M 1기 AI 에이전트 엔지니어 트랙 (984시간)</div><div>수료 예정</div></div>
+    <div class="tr"><div>2025.06</div><div>정보처리기사</div><div>한국산업인력공단</div><div>취득</div></div>
+  </div>
 
 </article>
 </main>
