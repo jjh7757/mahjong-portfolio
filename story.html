@@ -744,6 +744,16 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .vfy-step span{font-size:14px;font-weight:800;color:var(--bg0);background:var(--sol);border-radius:999px;padding:3px 0;text-align:center;margin-top:2px}
 .vfy-step ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .vfy-step li{font-size:16.5px;line-height:1.55;color:var(--ink)}
+.vfy-im.grid14{aspect-ratio:1536/924}
+.vfy-im.grid14 img{object-fit:contain}
+.vf-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vf-flow i{font-style:normal;font-size:15.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);white-space:nowrap}
+.vf-flow i.hi{border-color:var(--sol);color:var(--sol)}
+.vf-flow i.ok{background:var(--res);border-color:var(--res);color:var(--bg0)}
+.vf-flow i.x{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted);border-style:dashed}
+.vf-flow i.lock{border-color:var(--gold,#e9c46a);color:var(--gold,#e9c46a)}
+.vf-flow b{font-size:18px;color:var(--muted);font-weight:700}
+.vf-flow b.gap{width:10px}
 @media (max-width:900px){.vfy{grid-template-columns:1fr}}
 .fdef b{color:var(--gold2)}
 .band{position:relative;margin-top:68px}
@@ -1158,7 +1168,7 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
             <div class="wm-pic"><img class="one" src="img/wm_tile.jpg" alt="패 한 장"></div><p>패 <b>한 장</b>만 보면 됩니다</p>
           </div>
           <div class="wm-box"><span class="wm-cap">역할</span>
-            <div class="wm-pic"><img src="img/model_synth_layout.jpg" alt="역할 모델 학습 데이터 — 패마다 역할을 색으로 나눈 탁자 배치와 범례"></div><p>패 <b>여러 장을 함께</b> 봐야 압니다</p>
+            <div class="wm-pic"><img src="img/wm_roles_train.jpg" alt="역할 모델 학습 데이터 — 패마다 역할을 색으로 나눈 탁자 배치"></div><p>패 <b>여러 장을 함께</b> 봐야 압니다</p>
           </div>
         </div>
       </div>
@@ -1431,15 +1441,15 @@ footer{padding:56px 0 80px;color:var(--muted);font-size:13.5px;background:#070b1
     <div class="vfy">
       <div class="vfy-c">
         <h4>사진 판독</h4>
-        <div class="vfy-im"><img style="object-position:center" src="img/r11_win_photo.jpg" alt="매장 실제 대국에서 찍은 탁자 사진" loading="lazy"></div>
-        <div class="vfy-step"><span>정답</span><ul><li>학습에 쓰지 않은 매장 실제 대국 사진만 시험에 씁니다.</li><li>손이 가린 사진은 채점 전에 미리 뺍니다.</li></ul></div>
-        <div class="vfy-step"><span>채점</span><ul><li>합격 기준은 학습 전에 정합니다.</li><li>점수까지 맞았는지로 셉니다.</li></ul></div>
+        <div class="vfy-im grid14"><a href="img/verify_store14.jpg" target="_blank"><img src="img/verify_store14.jpg" width="1536" height="924" alt="11/14 매장 실제 대국에서 찍은 화료 사진 14장면" loading="lazy"></a></div>
+        <div class="vfy-step"><span>정답</span><div class="vf-flow"><i>학습 사진</i><b>≠</b><i class="hi">시험 사진</i></div></div>
+        <div class="vfy-step"><span>채점</span><div class="vf-flow"><i>기준 먼저</i><b>→</b><i>판독</i><b>→</b><i class="ok">점수까지 맞음 ✓</i></div></div>
       </div>
       <div class="vfy-c">
         <h4>패보</h4>
         <div class="vfy-im"><a href="img/truth_page.jpg" target="_blank"><img src="img/truth_page.jpg" alt="직접 만든 정답 입력 페이지" loading="lazy"></a></div>
-        <div class="vfy-step"><span>정답</span><ul><li>정답 입력 페이지를 따로 만들었습니다.</li><li>녹화를 한 차례씩 보며 직접 정답을 적었습니다.</li></ul></div>
-        <div class="vfy-step"><span>채점</span><ul><li>방식을 바꿔도 정답은 바꾸지 않습니다.</li><li>처음 보는 판에서 채점합니다.</li></ul></div>
+        <div class="vfy-step"><span>정답</span><div class="vf-flow"><i>녹화</i><b>→</b><i class="hi">정답 입력 페이지</i><b>→</b><i>한 차례씩 직접</i></div></div>
+        <div class="vfy-step"><span>채점</span><div class="vf-flow"><i class="lock">정답 고정 🔒</i><b class="gap"></b><i class="ok">처음 보는 판 ✓</i></div></div>
       </div>
     </div>
   </div>
