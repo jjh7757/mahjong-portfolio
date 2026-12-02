@@ -129,18 +129,15 @@ body.light h2{border-bottom-color:#e4d3a8}
 
   <div class="item">
     <h3>오프라인 마작을 위한 AI<small>(37일 / 1인)</small></h3>
-    <div class="meta">기간 : 2026.10.22 ~ 11.27 / 링크 : <a href="https://jjh7757.github.io/mahjong-portfolio/">포트폴리오</a> · <a href="https://youtu.be/4LbvlWbvBe0">매장 대국 영상</a> · <a href="https://github.com/jjh7757/mahjong_calc">앱</a> · <a href="https://github.com/jjh7757/mahjong-recognizer">서버</a></div>
+    <div class="meta">기간 : 2026.10.22 ~ 11.27 / 링크 : <a href="https://youtu.be/4LbvlWbvBe0">매장 대국 영상</a> · <a href="https://github.com/jjh7757/mahjong_calc">앱</a> · <a href="https://github.com/jjh7757/mahjong-recognizer">서버</a></div>
     <p class="desc">탁자 위 카메라 한 대로 오프라인 마작의 점수 계산, 대국 기록, 복기, 전적 등록을 대신하는 앱과 서버</p>
     <p class="lab">담당</p>
     <ul>
       <li>점수 자동 계산: 검출 · 분류 · 역할 모델을 직접 학습, LLM 판독 60~70초 → <b>중앙 8.2초</b>, 매장 실제 대국 <b>14 / 14장면</b> 정답</li>
       <li>패보 자동 생성 에이전트: LangGraph로 판 지휘 · 차례 읽기 LLM을 나눔, 손패 읽기 <b>67 / 69</b>, 대국 종료 후 30분</li>
-      <li>AI 리뷰: 딥러닝 마작 AI(Mortal)를 서버에 올림, 고수의 실제 수와 일치 <b>78%</b>(계산 엔진 57%)</li>
-      <li>기록 사이트를 만들고 앱 안 브라우저로 등록 자동화, 지난 기록 <b>1,600판</b> 집계</li>
-      <li>git push 한 번에 시험 · 배포(자동 시험 앱 1,767 · 서버 636개)</li>
     </ul>
     <p class="lab">기술</p>
-    <ul><li>Flutter, Python, FastAPI, YOLO, MobileNetV3, ONNX Runtime, LangGraph, Claude, Mortal, PostgreSQL, Docker, AWS, GitHub Actions</li></ul>
+    <ul><li>Flutter, Python, FastAPI, YOLO, MobileNetV3, ONNX Runtime, LangGraph, Claude, Docker, AWS, GitHub Actions</li></ul>
   </div>
 
   <div class="item">
