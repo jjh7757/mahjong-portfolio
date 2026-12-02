@@ -234,6 +234,36 @@ img{display:block}
 .links a{border-radius:0;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);padding:3px 12px}
 .pr-top .dots i.on{background:var(--gbar)}
 
+/* ── 노션 이력서 꼴 반영(12-02): 사실 한 줄 · 기술 줄 ── */
+.tag{font-size:13.6px;font-weight:600;line-height:1.6;color:var(--on2)}
+.tag em{font-family:var(--num);font-style:italic;font-size:16px;font-weight:800;color:var(--gold2)}
+.tech{margin-top:6px;font-size:10.6px;line-height:1.45;color:var(--on2)}
+.tech b{display:inline-block;font-size:9.5px;font-weight:800;color:var(--mj0);background:var(--gbar);padding:0 7px 0 6px;margin-right:6px;
+  clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);vertical-align:1px}
+
+/* 1쪽 높이 맞춤 */
+.case .shot{height:62px}
+.sec{margin-top:16px}
+
+/* ── 흰 바탕 제출용(12-02, body.light — resume_light.pdf) ── */
+body.light{--bg:#fff;--felt:#fff;--felt2:#f6f7fb;--felt3:#e9ecf6;--on:#141a33;--on2:#3b4260;--on3:#6b7290;
+  --onl:#d6dbea;--onl2:#e8ebf4;--lime:#a8761c;--lime-dim:rgba(168,118,28,.12);--lime-line:rgba(168,118,28,.5);--gold2:#8a5d10}
+body.light .sheet{background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+body.light .info>*{background:#f6f7fb}
+body.light .stat b,body.light .res b,body.light .kc b,body.light .pr-q .qn,body.light .case .no{color:#1b2350;text-shadow:none}
+body.light .stat b small,body.light .res b small,body.light .kc b small{color:#a8761c}
+body.light .stat:first-child,body.light .kc:first-of-type{background:linear-gradient(180deg,#b3263f,#8c1a30)}
+body.light .stat:first-child b,body.light .kc:first-of-type b,body.light .stat:first-child b small,body.light .kc:first-of-type b small{color:#fff}
+body.light .case .shot{background:#eef0f6}
+body.light .case .shot::after{background:linear-gradient(180deg,transparent 50%,rgba(20,26,51,.75))}
+body.light .case .no{color:#fff}
+body.light .case:first-child .body{background:linear-gradient(180deg,rgba(179,38,63,.07),rgba(179,38,63,0))}
+body.light .skills,body.light .steps li,body.light .split div{background:#f8f9fc}
+body.light .skills .g{background:rgba(168,118,28,.06)}
+body.light .end{background:linear-gradient(90deg,rgba(179,38,63,.06),rgba(27,35,80,.03))}
+body.light .qr .box,body.light .end .qr2{background:#1b2350}
+body.light .photo{box-shadow:0 0 0 3px #fff,0 0 0 4px var(--lime)}
+
 /* ── 폰 ── */
 @media screen and (max-width:840px){
   .sheets{padding:16px 0 40px;gap:16px}
@@ -279,6 +309,7 @@ img{display:block}
 
 <nav class="bar" aria-label="이력서 메뉴">
   <a class="pri" href="resume.pdf" download>PDF 내려받기</a>
+  <a href="resume_light.pdf" download>흰 바탕 PDF</a>
   <a href="./">포트폴리오 보기</a>
 </nav>
 
@@ -291,7 +322,7 @@ img{display:block}
     <div>
       <div class="eyebrow">Resume · 이력서</div>
       <h1 class="name">진준형<span class="role">AI 엔지니어 (에이전트)</span></h1>
-      <p class="tag">사람이 손으로 하던 일을,<br><em>재 보고 고쳐 가며</em> AI로 바꿉니다.</p>
+      <p class="tag">직접 학습한 모델 셋으로 패 판독을 60~70초에서 <em>5.8초</em>(중앙)로 줄였고, LangGraph 에이전트로 대국 녹화에서 사람 손 없이 패보를 만들었습니다(손패 읽기 <em>67 / 69</em>). 마작 카페 실제 대국 <em>14 / 14</em>장면의 점수를 맞혔습니다.</p>
     </div>
     <div class="qr">
       <div class="box"><img src="img/resume_qr.svg" alt="포트폴리오 QR 코드" width="100" height="100"></div>
@@ -336,6 +367,7 @@ img{display:block}
             <li>LLM 하나에 맡기던 판독(한 장면 60~70초)을 단계마다 모델로 바꿔 <b>중앙 5.8초 · 최대 7.3초</b>로 줄였습니다.</li>
             <li>공개 데이터가 없어 매장 사진 35장 · 패 상자 약 4,000개 · 패 조각 1,550장 · 합성 배치 8,000장을 직접 만들었습니다.</li>
           </ul>
+          <p class="tech"><b>기술</b>Flutter · YOLO · MobileNetV3 · Transformer · ONNX Runtime</p>
           <div class="res"><b>14<small>/ 14장면</small></b><span>11/14 매장 실제 대국, 점수까지 정답<br>태블릿 안 판독 · 한 장면 중앙 8.2초</span></div>
         </div>
       </article>
@@ -349,19 +381,21 @@ img{display:block}
             <li><b>LangGraph</b> 상태 그래프로 판을 지휘하는 LLM과 차례를 읽는 LLM(Claude Opus 5.5)을 나눴습니다.</li>
             <li>녹화 폴더 하나로 한 게임 아홉 판을 <b>대국 종료 후 30분</b> 만에, 사람 손 없이 패보로 만듭니다.</li>
           </ul>
+          <p class="tech"><b>기술</b>LangGraph · Claude Opus 5.5 · Python</p>
           <div class="res"><b>67<small>/ 69차례</small></b><span>손패 칸 읽기 정답 · 버린 패와 결과는<br>9 / 9판 일치 · 사람 손 0번</span></div>
         </div>
       </article>
 
       <article class="case">
-        <div class="shot"><img src="img/rv_review_land.jpg" alt="복기 화면" width="1750" height="984" style="object-position:50% 20%"><span class="no">CASE 03</span></div>
+        <div class="shot"><img src="img/rv_mortal_land.jpg" alt="내가 버린 패와 AI가 고른 패를 보여 주는 복기 화면" width="1750" height="1094" style="object-position:50% 40%"><span class="no">CASE 03</span></div>
         <div class="body">
           <h4>패보 AI 리뷰</h4>
           <ul>
-            <li>체스 사이트의 AI 리뷰처럼, 버린 패마다 후보를 모두 계산해 <b>등급과 쏘일 위험</b>을 붙이고 배울 장면부터 보여 줍니다.</li>
-            <li>공개 도구를 앱 코드로 옮겨, 원본과 <b>1,108 / 1,122개 손</b>이 일치했고 옮긴 쪽 버그는 0건이었습니다.</li>
+            <li>판독 서버에 올린 <b>딥러닝 마작 AI(Mortal)</b>가 차례마다 추천 순위를 내고, 버린 패마다 등급 · 대국 전체는 별점과 일치율로 요약합니다.</li>
+            <li>계산 엔진과 AI를 온라인 고단자 대국 400판 · 17만 6천 차례로 비교해, <b>등급을 AI에 맡겼습니다</b>.</li>
           </ul>
-          <div class="res"><b>2.25<small>%</small></b><span>쏘일 위험 예측값 · 실제는 2.27%</span></div>
+          <p class="tech"><b>기술</b>Mortal · FastAPI · Flutter</p>
+          <div class="res"><b>78<small>%</small></b><span>AI 추천이 고수의 실제 수와 같은 비율<br>계산 엔진은 57%</span></div>
         </div>
       </article>
 
@@ -373,6 +407,7 @@ img{display:block}
             <li>앱 안 브라우저가 기록 사이트의 이름 · 점수 · 별 · 공탁금 칸을 채우고, <b>등록 버튼만 사람</b>이 누릅니다.</li>
             <li>점수 합계 검산 · 명단에 있는 이름만 · 중복 등록 경고로 손 입력 실수를 막고, <b>대국 기록 사이트</b>를 따로 만들어 운영 중입니다.</li>
           </ul>
+          <p class="tech"><b>기술</b>Flutter WebView · FastAPI · React · PostgreSQL</p>
           <div class="res"><b>1,600<small>판</small></b><span>모임의 지난 기록을<br>같은 순위 규칙으로 집계</span></div>
         </div>
       </article>
