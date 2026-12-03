@@ -58,6 +58,10 @@ ul{list-style:none;margin-top:2px}
 li{position:relative;padding-left:12px;color:var(--on2);margin-bottom:1px}
 li::before{content:"";position:absolute;left:1px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--on3)}
 .skills{color:var(--on2)}
+.intro .ih{font-weight:800;color:var(--on);margin-top:7px}
+.intro .ih:first-child{margin-top:0}
+.tech{margin-top:4px;color:var(--on2)}
+.tech b{font-size:12px;font-weight:800;color:var(--on);margin-right:8px}
 .links b{display:block;font-size:12.3px;color:var(--on3);margin-bottom:2px}
 .links a{display:block;width:max-content}
 
@@ -106,6 +110,25 @@ body.light h2{border-bottom-color:#e4d3a8}
   </header>
   <p class="sum">직접 학습한 모델 셋으로, LLM으로 60~70초 걸리던 일을 <b>8.2초</b>(중앙)로 줄였습니다.<br>LangGraph 에이전트로 모델 학습으로는 풀 수 없던 문제를 해결했습니다.<br>단순한 테스트가 아닌, 실제 사용자들의 이용으로 측정했습니다.</p>
 
+  <h2>자기소개</h2>
+  <div class="intro">
+    <p class="ih">LLM에 맡길 일과 맡기지 않을 일을 측정으로 정합니다.</p>
+    <ul>
+      <li>사진 판독을 LLM에 통째로 맡겼다가 느리고 답이 흔들려, 직접 학습한 작은 모델 셋으로 바꿨습니다.</li>
+      <li>반대로 손에 가려 규칙으로는 풀 수 없던 문제는 도구를 쓰는 LLM 에이전트에게 맡겼습니다.</li>
+      <li>어느 쪽이든 정답 세트부터 만들고, 같은 정답으로 모든 방식을 채점해 골랐습니다.</li>
+    </ul>
+    <p class="ih">준비한 데이터가 아니라 실제 사용으로 확인합니다.</p>
+    <ul>
+      <li>37일 동안 혼자 마작 카페를 네 번 찾아가, 손님들이 실제로 친 대국으로 만들고 쟀습니다.</li>
+      <li>준비한 사진에서 잘 되던 방식이 매장에서 무너진 경험 뒤로, 실제 사용 데이터로 다시 재는 절차를 먼저 갖춥니다.</li>
+    </ul>
+    <p class="ih">의견이 갈리면 무엇을 증명해야 하는지부터 맞춥니다.</p>
+    <ul>
+      <li>3인 캡스톤 팀장으로 학습 데이터를 두고 의견이 갈렸을 때, 연구 범위를 다시 따져 팀원의 의견을 따랐고 우수논문상과 KCI 논문 게재로 이어졌습니다.</li>
+    </ul>
+  </div>
+
   <h2>기술 스택</h2>
   <p class="skills">PyTorch, YOLO, MobileNetV3, Transformer, LangGraph, FastAPI, Flutter, Jetson Nano, Arduino, AWS</p>
 
@@ -120,6 +143,7 @@ body.light h2{border-bottom-color:#e4d3a8}
       <li>현장에서 모은 데이터로 학습시킨 검출 · 분류 · 역할 모델로 점수를 자동 계산</li>
       <li>LangGraph 기반 AI 에이전트로 손 움직임에서 패 이동을 추론해, 기록할 수 있는 데이터로 가공</li>
     </ul>
+    <p class="tech"><b>기술</b>PyTorch, YOLO, MobileNetV3, Transformer, LangGraph, FastAPI, Flutter</p>
   </div>
 
   <div class="item">
@@ -132,9 +156,13 @@ body.light h2{border-bottom-color:#e4d3a8}
       <li>경량화 YOLO로 차량 종류 인식, 로드셀 · 레이더 교차 검증으로 속도 측정</li>
       <li>Arduino(센서)와 Jetson Nano(인식 · 제어) 연동, AWS 관제 서버 연결</li>
     </ul>
+    <p class="tech"><b>기술</b>YOLO, Jetson Nano, Arduino, AWS</p>
   </div>
 
-  <h2>포트폴리오</h2>
+</article>
+<article class="sheet">
+
+  <h2 class="first">포트폴리오</h2>
   <div class="links">
     <b>링크</b>
     <a href="https://jjh7757.github.io/mahjong-portfolio/">jjh7757.github.io/mahjong-portfolio</a>
@@ -142,10 +170,7 @@ body.light h2{border-bottom-color:#e4d3a8}
     <a href="https://jjh7757.github.io/resume/paper.pdf" target="_blank" rel="noopener">KCI 사물인터넷융복합논문지 논문</a>
   </div>
 
-</article>
-<article class="sheet">
-
-  <h2 class="first">대외활동</h2>
+  <h2>대외활동</h2>
   <div>
     <div class="item">
       <h3>우수논문상</h3>
@@ -172,11 +197,6 @@ body.light h2{border-bottom-color:#e4d3a8}
       <h3>부경대학교</h3>
       <p class="g">졸업 | 대학교(학사) | 컴퓨터공학부 컴퓨터공학전공 (3.96 / 4.5)</p>
       <p class="g">2019.03 ~ 2025.02</p>
-    </div>
-    <div class="item">
-      <h3>김해제일고등학교</h3>
-      <p class="g">졸업 | 고등학교 | 인문계</p>
-      <p class="g">2016.03 ~ 2019.02</p>
     </div>
   </div>
 
