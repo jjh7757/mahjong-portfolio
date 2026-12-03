@@ -33,48 +33,33 @@ img{display:block}
 .bar a.pri{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 
 /* A4 한 장 */
-.sheets{display:flex;justify-content:center;padding:28px 16px 60px}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:24px;padding:28px 16px 60px}
 .sheet{width:794px;min-height:1122px;padding:40px 60px 28px;background:var(--sheet)}
 
-/* 머리 */
+/* 랠릿 이력서 틀 — 기본 정보: 이름 · 직업 · 휴대폰 · 이메일 · 주소 + 사진, 그 아래 간단 소개 */
 .head{display:grid;grid-template-columns:1fr 104px;gap:28px;align-items:start}
 .name{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
-.name span{color:var(--on3);font-weight:300;margin:0 8px}
-.name em{font-style:normal;color:var(--gold)}
-.sum{margin-top:12px;font-size:13.6px;line-height:1.75;color:var(--on2)}
-.sum b{color:var(--on);font-weight:700}
+.job{margin-top:4px;font-size:16px;font-weight:700;color:var(--on)}
+.contact{margin-top:8px;font-size:12.8px;color:var(--on3);line-height:1.65}
 .photo{width:104px;height:134px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .photo img{width:100%;height:100%;object-fit:cover}
+.sum{margin-top:14px;font-size:13.6px;line-height:1.75;color:var(--on2)}
+.sum b{color:var(--on);font-weight:700}
 
-.kv{margin-top:16px;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:3px 14px;font-size:12.8px}
-.kv dt{font-weight:700;color:var(--on3)}
-.kv dd{color:var(--on);white-space:nowrap}
-
-/* 절 */
-h2{margin:19px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--gold)}
-.item{margin-bottom:14px}
+/* 절: 제목 + 항목(이름 / 회색 줄 / 회색 줄 / 설명) */
+h2{margin:17px 0 9px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--gold)}
+.item{margin-bottom:11px}
 .item:last-child{margin-bottom:0}
-.item h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
-.item h3 small{font-size:12.5px;font-weight:600;color:var(--on3);margin-left:6px}
-.meta{font-size:12.3px;color:var(--on3)}
+h2.first{margin-top:0}
+.item h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.45}
+.g{font-size:12.3px;color:var(--on3);line-height:1.5}
 .desc{margin-top:3px;color:var(--on2)}
-.lab{margin-top:5px;font-size:12px;font-weight:800;color:var(--on)}
 ul{list-style:none;margin-top:2px}
 li{position:relative;padding-left:12px;color:var(--on2);margin-bottom:1px}
 li::before{content:"";position:absolute;left:1px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--on3)}
-li b{color:var(--on);font-weight:700}
-.row{display:grid;grid-template-columns:118px 1fr;gap:14px;margin-bottom:7px}
-.row:last-child{margin-bottom:0}
-.row .d{font-size:12.3px;color:var(--on3);font-weight:600}
-.row b{font-weight:700}
-.row span{color:var(--on3);font-size:12.3px}
-/* 표(University · Education · Certificate) */
-.tbl{border-top:1px dashed var(--line)}
-.tr{display:grid;grid-template-columns:118px 150px 1fr 76px;border-bottom:1px dashed var(--line)}
-.tr>div{padding:4px 10px;border-right:1px dashed var(--line);color:var(--on2)}
-.tr>div:first-child{padding-left:0;color:var(--on3);font-size:12.3px;font-weight:600}
-.tr>div:nth-child(2){color:var(--on);font-weight:700}
-.tr>div:last-child{border-right:0}
+.skills{color:var(--on2)}
+.links b{display:block;font-size:12.3px;color:var(--on3);margin-bottom:2px}
+.links a{display:block;width:max-content}
 
 /* 흰 바탕(기본, body.light — resume.pdf) */
 body.light{--bg:#fff;--sheet:#fff;--card:#f6f7fb;--on:#141a33;--on2:#3b4260;--on3:#6b7290;--line:#d9dceb;--gold:#9a6a12}
@@ -91,13 +76,7 @@ body.light h2{border-bottom-color:#e4d3a8}
   .head{grid-template-columns:1fr 80px;gap:14px}
   .photo{width:80px;height:103px}
   .name{font-size:24px}
-  .name span{display:none}
-  .name em{display:block;font-size:15px}
-  .row{grid-template-columns:1fr;gap:0}
-  .tr{grid-template-columns:1fr 1fr}
-  .tr>div{border-right:0;padding:3px 0}
-  .kv{grid-template-columns:auto 1fr}
-  .kv dd{white-space:normal;word-break:break-all}
+  .contact{word-break:break-all}
 }
 
 /* 인쇄 · PDF */
@@ -105,8 +84,9 @@ body.light h2{border-bottom-color:#e4d3a8}
 @media print{
   body,body.light{background:var(--sheet)}
   .bar{display:none}
-  .sheets{padding:0;display:block}
-  .sheet{border-radius:0;box-shadow:none;height:1122px;overflow:hidden}
+  .sheets{padding:0;display:block;gap:0}
+  .sheet{border-radius:0;box-shadow:none;height:1122px;overflow:hidden;break-after:page}
+  .sheet:last-child{break-after:auto}
 }
 </style>
 </head>
@@ -118,62 +98,93 @@ body.light h2{border-bottom-color:#e4d3a8}
 
   <header class="head">
     <div>
-      <h1 class="name">진준형<span>|</span><em>AI 엔지니어 (에이전트)</em></h1>
-      <p class="sum">직접 학습한 모델 셋으로, LLM으로 60~70초 걸리던 일을 <b>8.2초</b>(중앙)로 줄였습니다.<br>LangGraph 에이전트로 모델 학습으로는 풀 수 없던 문제를 해결했습니다.<br>단순한 테스트가 아닌, 실제 사용자들의 이용으로 측정했습니다.</p>
-      <dl class="kv">
-        <dt>Email</dt><dd>junhyeong7757@gmail.com</dd>
-        <dt>연락처</dt><dd>010-7757-1486</dd>
-        <dt>생년월일</dt><dd>2000.10.26</dd>
-        <dt>병역</dt><dd>만기 제대</dd>
-        <dt>주소</dt><dd>경상남도 김해시 삼계동</dd>
-        <dt>포트폴리오</dt><dd><a href="https://jjh7757.github.io/mahjong-portfolio/">jjh7757.github.io/mahjong-portfolio</a></dd>
-      </dl>
+      <h1 class="name">진준형</h1>
+      <p class="job">AI 엔지니어 (에이전트)</p>
+      <p class="contact">010-7757-1486<br>junhyeong7757@gmail.com<br>경상남도 김해시 삼계동</p>
     </div>
     <div class="photo"><img src="img/resume_photo.jpg" alt="진준형 증명사진" width="496" height="640"></div>
   </header>
+  <p class="sum">직접 학습한 모델 셋으로, LLM으로 60~70초 걸리던 일을 <b>8.2초</b>(중앙)로 줄였습니다.<br>LangGraph 에이전트로 모델 학습으로는 풀 수 없던 문제를 해결했습니다.<br>단순한 테스트가 아닌, 실제 사용자들의 이용으로 측정했습니다.</p>
 
-  <h2>Project</h2>
+  <h2>기술 스택</h2>
+  <p class="skills">PyTorch, YOLO, MobileNetV3, Transformer, LangGraph, FastAPI, Flutter, Jetson Nano, Arduino, AWS</p>
+
+  <h2>프로젝트</h2>
 
   <div class="item">
-    <h3>오프라인 마작을 위한 AI<small>(37일 / 1인)</small></h3>
-    <div class="meta">기간 : 2026.10.22 ~ 11.27 / 링크 : <a href="https://youtu.be/4LbvlWbvBe0">매장 대국 영상</a></div>
+    <h3>오프라인 마작을 위한 AI</h3>
+    <p class="g">개인 프로젝트 (1인)</p>
+    <p class="g">2026.10 ~ 2026.11 · 완료됨</p>
     <p class="desc">탁자 위 카메라 한 대로 오프라인 마작의 점수 계산, 대국 기록, 복기, 전적 등록을 대신하는 앱과 서버</p>
-    <p class="lab">담당</p>
     <ul>
       <li>현장에서 모은 데이터로 학습시킨 검출 · 분류 · 역할 모델로 점수를 자동 계산</li>
       <li>LangGraph 기반 AI 에이전트로 손 움직임에서 패 이동을 추론해, 기록할 수 있는 데이터로 가공</li>
     </ul>
-    <p class="lab">기술</p>
-    <ul><li>PyTorch, YOLO, MobileNetV3, Transformer, LangGraph, FastAPI, Flutter</li></ul>
   </div>
 
   <div class="item">
-    <h3>IoT 자동 방지턱 시스템<small>(3명) 팀장</small></h3>
-    <div class="meta">2024 · 융합캡스톤디자인 / 링크 : <a href="https://jjh7757.github.io/resume/paper.pdf" target="_blank" rel="noopener">KCI 사물인터넷융복합논문지 논문</a></div>
+    <h3>IoT 자동 방지턱 시스템</h3>
+    <p class="g">부경대학교 융합캡스톤디자인</p>
+    <p class="g">2024 · 완료됨</p>
     <p class="desc">차량 종류와 속도에 따라 높이를 바꾸는 방지턱</p>
-    <p class="lab">담당</p>
     <ul>
+      <li>3명 팀의 팀장</li>
       <li>경량화 YOLO로 차량 종류 인식, 로드셀 · 레이더 교차 검증으로 속도 측정</li>
       <li>Arduino(센서)와 Jetson Nano(인식 · 제어) 연동, AWS 관제 서버 연결</li>
     </ul>
-    <p class="lab">기술</p>
-    <ul><li>YOLO, Jetson Nano, Arduino, AWS</li></ul>
   </div>
 
-  <h2>Award</h2>
-  <div class="row"><div class="d">2024.11</div><div><b>우수논문상</b> · 한국사물인터넷학회 종합학술대회 <span>/ KCI 사물인터넷융복합논문지 12권 4호 게재(2026.08)</span></div></div>
-  <div class="row"><div class="d">2024.12</div><div><b>장려상</b> · 부경대학교 정보융합대학 융합캡스톤디자인 경진대회</div></div>
-
-  <h2>University</h2>
-  <div class="tbl">
-    <div class="tr"><div>2019.03 ~ 2025.02</div><div>부경대학교</div><div>컴퓨터공학부 컴퓨터공학전공 (3.96 / 4.5)</div><div>졸업</div></div>
-    <div class="tr"><div>2016.03 ~ 2019.02</div><div>김해제일고등학교</div><div>인문계</div><div>졸업</div></div>
+  <h2>포트폴리오</h2>
+  <div class="links">
+    <b>링크</b>
+    <a href="https://jjh7757.github.io/mahjong-portfolio/">jjh7757.github.io/mahjong-portfolio</a>
+    <a href="https://youtu.be/4LbvlWbvBe0">매장 대국 영상</a>
+    <a href="https://jjh7757.github.io/resume/paper.pdf" target="_blank" rel="noopener">KCI 사물인터넷융복합논문지 논문</a>
   </div>
 
-  <h2>Education · Certificate</h2>
-  <div class="tbl">
-    <div class="tr"><div>2026.07 ~ 2027.01</div><div>멀티캠퍼스</div><div>AI.M 1기 AI 에이전트 엔지니어 트랙 (984시간)</div><div>수료 예정</div></div>
-    <div class="tr"><div>2025.06</div><div>정보처리기사</div><div>한국산업인력공단</div><div>취득</div></div>
+</article>
+<article class="sheet">
+
+  <h2 class="first">대외활동</h2>
+  <div>
+    <div class="item">
+      <h3>우수논문상</h3>
+      <p class="g">한국사물인터넷학회 종합학술대회</p>
+      <p class="g">2024</p>
+      <p class="desc">IoT 자동 방지턱 시스템 논문, KCI 사물인터넷융복합논문지 12권 4호 게재(2026.08)</p>
+    </div>
+    <div class="item">
+      <h3>장려상</h3>
+      <p class="g">부경대학교 정보융합대학 융합캡스톤디자인 경진대회</p>
+      <p class="g">2024</p>
+      <p class="desc">IoT 자동 방지턱 시스템</p>
+    </div>
+  </div>
+
+  <h2>교육</h2>
+  <div>
+    <div class="item">
+      <h3>멀티캠퍼스</h3>
+      <p class="g">재학 중 | 사설 교육 | AI.M 1기 AI 에이전트 엔지니어 트랙 (984시간)</p>
+      <p class="g">2026.07 ~ 2027.01</p>
+    </div>
+    <div class="item">
+      <h3>부경대학교</h3>
+      <p class="g">졸업 | 대학교(학사) | 컴퓨터공학부 컴퓨터공학전공 (3.96 / 4.5)</p>
+      <p class="g">2019.03 ~ 2025.02</p>
+    </div>
+    <div class="item">
+      <h3>김해제일고등학교</h3>
+      <p class="g">졸업 | 고등학교 | 인문계</p>
+      <p class="g">2016.03 ~ 2019.02</p>
+    </div>
+  </div>
+
+  <h2>자격증</h2>
+  <div class="item">
+    <h3>정보처리기사</h3>
+    <p class="g">한국산업인력공단</p>
+    <p class="g">2025.06</p>
   </div>
 
 </article>
