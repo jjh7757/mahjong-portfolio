@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>진준형 포트폴리오 — 마작 점수 자동 계산기 · AI 복기 시스템 / 은행 AI 에이전트 / 왜샀어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#1b1d21; --sub:#4b5059; --muted:#7a808a; --line:#e6e8eb; --soft:#f5f6f8;
+    --acc:#16794f; --acc-soft:#e8f4ee; --gold:#f2a516; --red:#c8423b; --blue:#2f6fd6;
+  }
+  @page{ size:A4; margin:0 }
+  *{ box-sizing:border-box }
+  html,body{ margin:0; padding:0 }
+  body{ font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif; color:var(--ink);
+        background:#d9dde2; font-size:10pt; line-height:1.62; letter-spacing:-0.01em;
+        -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  .page{ width:210mm; height:297mm; margin:0 auto 10mm; background:#fff; position:relative;
+         overflow:hidden; padding:15mm 18mm 16mm; page-break-after:always; break-after:page }
+  @media print{ body{ background:#fff } .page{ margin:0 } }
+  .pno{ position:absolute; left:0; right:0; bottom:8mm; text-align:center; font-size:9pt; color:var(--muted) }
+
+  /* 공통 글자 */
+  p{ margin:0 0 2.2mm }
+  b, strong{ font-weight:700 }
+  .hl{ font-weight:700; color:var(--acc) }
+  a{ color:var(--acc); text-decoration:none }
+  .sec-h{ display:flex; align-items:center; justify-content:space-between; gap:4mm;
+          font-size:17pt; font-weight:800; letter-spacing:-0.02em;
+          padding-bottom:3.2mm; border-bottom:1px solid var(--line); margin:0 0 5mm }
+  .sec-h .tag{ font-size:8.5pt; font-weight:600; color:var(--acc); background:var(--acc-soft);
+               padding:1mm 2.6mm; border-radius:20px; white-space:nowrap }
+  h3{ font-size:12.5pt; font-weight:800; margin:5.5mm 0 2.2mm; letter-spacing:-0.02em;
+      display:flex; align-items:center; gap:2.4mm }
+  h3:first-of-type{ margin-top:0 }
+  .lbl{ font-weight:800; font-size:9.5pt; letter-spacing:0.02em; margin:2.6mm 0 0.6mm }
+  .lbl.to{ color:var(--acc) }
+  .why{ background:var(--soft); border-radius:8px; padding:3.4mm 4.2mm; margin:0 0 4.5mm; color:var(--sub) }
+  .why b{ color:var(--ink) }
+
+  /* 별 목록 */
+  ul.star{ list-style:none; padding:0; margin:0 }
+  ul.star li{ position:relative; padding-left:5.2mm; margin:0 0 1.4mm }
+  ul.star li::before{ content:"✦"; position:absolute; left:0; top:0; color:var(--gold); font-size:9pt }
+
+  /* 링크 알약 */
+  .pills{ display:flex; gap:1.8mm; flex-wrap:wrap; justify-content:flex-end }
+  .pill{ font-size:8.3pt; font-weight:600; color:var(--sub); background:var(--soft); border:1px solid var(--line);
+         padding:0.8mm 2.6mm; border-radius:20px; white-space:nowrap }
+  .pill::after{ content:" ↗"; color:var(--muted) }
+  h3 .pill{ font-size:7.8pt }
+
+  /* 그림 */
+  figure{ margin:0 }
+  figure img{ display:block; width:100%; border-radius:8px; border:1px solid var(--line) }
+  figcaption{ font-size:8.3pt; color:var(--muted); margin-top:1.4mm; line-height:1.45 }
+  .g2{ display:grid; grid-template-columns:1fr 1fr; gap:4mm }
+  .g3{ display:grid; grid-template-columns:repeat(3,1fr); gap:3.4mm }
+
+  /* 큰 숫자 띠 */
+  .nums{ display:grid; gap:3mm; margin:3.4mm 0 1mm }
+  .nums.c3{ grid-template-columns:repeat(3,1fr) } .nums.c4{ grid-template-columns:repeat(4,1fr) }
+  .num{ border:1px solid var(--line); border-radius:8px; padding:2.8mm 3.4mm }
+  .num .k{ font-size:8.3pt; color:var(--muted) }
+  .num .v{ font-size:15pt; font-weight:800; letter-spacing:-0.02em; color:var(--acc); line-height:1.25 }
+  .num .v small{ font-size:9pt; color:var(--muted); font-weight:600 }
+  .num .v s{ color:var(--muted); font-weight:600; font-size:11pt }
+
+  /* 표 */
+  table{ width:100%; border-collapse:collapse; font-size:9pt; margin:2mm 0 1mm }
+  th, td{ border-bottom:1px solid var(--line); padding:1.8mm 2mm; text-align:left; vertical-align:top }
+  th{ background:var(--soft); font-weight:700; color:var(--sub); font-size:8.6pt }
+  td.n{ font-weight:800; color:var(--acc); white-space:nowrap }
+
+  /* 흐름 상자 */
+  .flow{ display:flex; align-items:stretch; gap:2mm; margin:3mm 0 }
+  .flow .bx{ flex:1; border:1px solid var(--line); border-radius:8px; padding:2.4mm 2.8mm; background:#fff }
+  .flow .bx .t{ font-weight:800; font-size:9.6pt }
+  .flow .bx .d{ font-size:8.4pt; color:var(--sub); line-height:1.45 }
+  .flow .bx.acc{ border-color:#bfe0cf; background:var(--acc-soft) }
+  .flow .ar{ align-self:center; color:var(--muted); font-weight:700 }
+
+  /* 1쪽 */
+  .me{ display:flex; align-items:center; gap:5mm; margin:6mm 0 9mm }
+  .me .ph{ width:24mm; height:24mm; border-radius:12px; border:1.5px solid #2b2f36; display:flex;
+           align-items:center; justify-content:center; font-size:30pt; background:#fff }
+  .me .nm{ font-size:24pt; font-weight:800; letter-spacing:-0.03em; position:relative; display:inline-block }
+  .me .nm::after{ content:"✦"; position:absolute; right:-5mm; top:-1mm; color:var(--gold); font-size:11pt }
+  .me .role{ color:var(--muted); font-size:11pt }
+  .lead h2{ font-size:14.5pt; font-weight:800; letter-spacing:-0.02em; margin:0 0 2mm }
+  .lead h2 u{ text-decoration:none; background:linear-gradient(transparent 62%, #ffe08a 62%) }
+  .lead p{ color:var(--sub); font-size:10pt; margin-bottom:7mm }
+  .lead p b{ color:var(--ink) }
+  .about{ display:grid; grid-template-columns:1fr 1fr; gap:2.6mm 8mm; margin:2mm 0 8mm }
+  .about div{ display:flex; gap:2.6mm; align-items:center; font-size:9.6pt }
+  .about .ic{ width:6.4mm; height:6.4mm; border-radius:50%; background:var(--soft); display:flex;
+              align-items:center; justify-content:center; font-size:8.6pt; color:var(--sub); flex:none }
+  .about a{ color:var(--ink); text-decoration:underline; text-underline-offset:2px }
+  .blk-h{ font-size:13pt; font-weight:800; padding-bottom:2mm; border-bottom:1px solid var(--line); margin:0 0 3.2mm }
+
+  /* 2쪽 */
+  .proj{ display:flex; align-items:center; justify-content:space-between; margin-bottom:5mm }
+  .proj .l{ display:flex; gap:3.6mm; align-items:center }
+  .logo{ width:15mm; height:15mm; border-radius:10px; background:var(--acc); color:#fff; display:flex;
+         align-items:center; justify-content:center; font-size:20pt; font-weight:800 }
+  .proj .t{ font-size:17pt; font-weight:800; color:var(--acc); letter-spacing:-0.02em; line-height:1.2 }
+  .proj .p{ font-size:9pt; color:var(--muted) }
+  .hero img{ border-radius:10px }
+  .sub-h{ font-size:13pt; font-weight:800; margin:6mm 0 2mm }
+
+  /* 구성도 */
+  .arch{ border:1px solid var(--line); border-radius:10px; padding:4mm; margin:2mm 0 4mm }
+  .lane{ display:grid; grid-template-columns:18mm 1fr; gap:3mm; align-items:center; margin:0 0 3mm }
+  .lane:last-child{ margin-bottom:0 }
+  .lane .ln{ font-size:8.6pt; font-weight:800; color:var(--sub); text-align:center; background:var(--soft);
+             border-radius:6px; padding:3mm 1mm; height:100% ; display:flex; align-items:center; justify-content:center }
+  .lane .flow{ margin:0 }
+  .feat4{ display:grid; grid-template-columns:1fr 1fr; gap:3mm }
+  .fc{ border:1px solid var(--line); border-radius:8px; padding:3mm 3.6mm }
+  .fc .n{ font-size:8.4pt; font-weight:800; color:var(--acc) }
+  .fc .t{ font-weight:800; font-size:10.4pt; margin:0.4mm 0 1mm }
+  .fc .d{ font-size:8.8pt; color:var(--sub); line-height:1.5 }
+
+  /* 막대 */
+  .bars{ margin:2mm 0 }
+  .bar{ display:grid; grid-template-columns:34mm 1fr 12mm; gap:2.4mm; align-items:center; margin:0 0 1.6mm; font-size:8.8pt }
+  .bar .tr{ background:var(--soft); border-radius:4px; height:4.2mm; overflow:hidden }
+  .bar .fl{ height:100%; background:#b9c0c8; border-radius:4px }
+  .bar.win .fl{ background:var(--acc) }
+  .bar .s{ font-weight:800; text-align:right }
+  .bar.win .s{ color:var(--acc) }
+
+  /* 끝 */
+  .thanks{ display:flex; height:100%; align-items:center; justify-content:center; flex-direction:column; gap:4mm }
+  .thanks .big{ font-size:44pt; font-weight:900; letter-spacing:-0.02em; position:relative }
+  .thanks .big::after{ content:"✦"; position:absolute; right:-9mm; top:-2mm; color:var(--gold); font-size:18pt }
+  .thanks .s{ color:var(--muted); font-size:10.5pt }
+
+  /* 두 번째 프로젝트(은행) — 파랑 */
+  .bk .logo{ background:var(--blue) }
+  .bk .proj .t, .bk .hl, .bk .fc .n, .bk .lbl.to, .bk .num .v, .bk td.n, .bk .sec-h .tag{ color:var(--blue) }
+  .bk .sec-h .tag{ background:#e9f0fc }
+  .bk .flow .bx.acc{ border-color:#c3d5f5; background:#eef3fd }
+  .bk .bar.win .fl{ background:var(--blue) } .bk .bar.win .s{ color:var(--blue) }
+  .bk a{ color:var(--blue) }
+
+  /* 세 번째 프로젝트(왜샀어) — 보라 */
+  .wb{ --acc:#7246c9; --acc-soft:#f1ecfb }
+  .wb .flow .bx.acc{ border-color:#d9cdf3 }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. 소개 ============ -->
+<section class="page">
+  <div class="me">
+    <div class="ph">🀄</div>
+    <div>
+      <div class="nm">진준형</div>
+      <div class="role">AI Agent Engineer</div>
+    </div>
+  </div>
+
+  <div class="lead">
+    <h2><u>LLM이 잘하는 일</u>과 <u>직접 학습한 모델이 잘하는 일</u>을 측정으로 나눕니다 📏</h2>
+    <p>오프라인 마작 점수 자동 계산기를 혼자 기획부터 운영까지 만들었습니다. 사진 판독은 Gemini가 한 장면에 <b>최대 66.8초</b>가 걸려
+      직접 학습한 <b>딥러닝 모델 3개로 바꿔 7.3초</b>로 줄였고, 학습 데이터를 만들 수 없는 손패 읽기는 <b>LLM 에이전트</b>에 맡겨
+      사람 손 없이 <b>69차례 중 67차례</b>를 맞혔습니다.</p>
+
+    <h2>현장에서 찍고, 재고, 기록하며 고칩니다 📝</h2>
+    <p>마작 카페에 거치대를 직접 세워 실제 대국을 찍고, 바꿀 때마다 같은 시험으로 다시 쟀습니다.
+      결과는 <b>측정 표 399개</b>, 실패 원인과 고른 방법은 <b>문제 기록 90건</b>으로 남겼습니다.</p>
+
+    <h2>LLM이 돈을 옮겨도 사고가 나지 않게 설계합니다 🏦</h2>
+    <p>은행 AI 에이전트는 승인 뒤에만 실행하고, 한 승인으로 돈이 두 번 나가지 않으며, 결과를 모르면 "완료"라고 말하지 않게 만들었습니다.
+      장애 8가지를 100번씩 넣어 <b>중복 출금 0 · 틀린 안내 0</b>을 확인했습니다.</p>
+  </div>
+
+  <div class="blk-h">About</div>
+  <div class="about">
+    <div><span class="ic">✉</span>junhyeong7757@gmail.com</div>
+    <div><span class="ic">⌂</span><a href="https://github.com/jjh7757">https://github.com/jjh7757</a></div>
+    <div><span class="ic">▶</span><a href="https://youtu.be/4LbvlWbvBe0">매장 실제 대국 시연 영상</a></div>
+    <div><span class="ic">◎</span><a href="https://mahjong.ai-agent-develop.cloud/records/">대국 기록 사이트(운영 중)</a></div>
+  </div>
+
+  <div class="blk-h">Skills</div>
+  <ul class="star">
+    <li><b>AI 에이전트</b> — LangGraph, Claude(Opus) 하위 에이전트 · 도구 설계, Gemini API, 약관 검색(BM25 · 임베딩)</li>
+    <li><b>비전 · 딥러닝</b> — PyTorch, YOLO(Ultralytics), MobileNetV3, Transformer, ONNX Runtime</li>
+    <li><b>앱 · 백엔드</b> — Flutter(Dart), FastAPI, SQLAlchemy(async), React, Next.js · TypeScript, PostgreSQL · Supabase, Redis</li>
+    <li><b>인프라</b> — AWS(EC2 · ECR · SSM), Docker Compose, GitHub Actions(OIDC), Caddy, Vercel</li>
+  </ul>
+  <div class="pno">1</div>
+</section>
+
+<!-- ============ 2. 프로젝트 표지 ============ -->
+<section class="page">
+  <div class="proj">
+    <div class="l">
+      <div class="logo">中</div>
+      <div>
+        <div class="t">마작 점수 자동 계산기 · AI 복기 시스템</div>
+        <div class="p">2026. 10 ~ 2026. 12 · 1인 개발</div>
+      </div>
+    </div>
+  </div>
+  <div class="pills" style="justify-content:flex-start;margin:-1mm 0 4mm">
+    <a class="pill" href="https://github.com/jjh7757/mahjong_calc">GitHub 앱</a>
+    <a class="pill" href="https://github.com/jjh7757/mahjong-recognizer">GitHub 판독 서버</a>
+    <a class="pill" href="https://github.com/jjh7757/mahjong-records">GitHub 기록 사이트</a>
+    <a class="pill" href="https://mahjong.ai-agent-develop.cloud/records/">Site</a>
+    <a class="pill" href="https://youtu.be/4LbvlWbvBe0">Demo</a>
+  </div>
+
+  <figure class="hero"><img src="img/scr_result2.jpg" alt="태블릿 앱의 점수 결과 화면. 하네만 12,300점"></figure>
+
+  <div class="sub-h">개요 📄</div>
+  <p>오프라인 마작은 점수 계산이 복잡해 아는 사람이 대신 세고, 대국이 끝나면 기록이 남지 않습니다.
+    이 시스템은 탁자 위 카메라 한 대로 <span class="hl">이긴 순간 점수를 자동 계산</span>하고, 대국 뒤 녹화에서
+    <span class="hl">패보(대국 기록)를 자동으로 만들어</span> <span class="hl">AI가 한 수씩 복기</span>하고 <span class="hl">전적을 등록</span>합니다.
+    11월 14일 마작 카페의 실제 대국에서 썼습니다.</p>
+
+  <div class="sub-h">전체 구성 🧩</div>
+  <div class="arch">
+    <div class="lane">
+      <div class="ln">대국 중</div>
+      <div class="flow">
+        <div class="bx"><div class="t">거치 카메라</div><div class="d">탁자를 위에서 촬영</div></div>
+        <div class="ar">→</div>
+        <div class="bx"><div class="t">태블릿 앱</div><div class="d">Flutter · 대국 진행 · 판 기록</div></div>
+        <div class="ar">→</div>
+        <div class="bx acc"><div class="t">판독 서버</div><div class="d">FastAPI · EC2 · 모델 3개</div></div>
+        <div class="ar">→</div>
+        <div class="bx"><div class="t">점수 결과</div><div class="d">앱 안 점수 엔진</div></div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="ln">대국 뒤</div>
+      <div class="flow">
+        <div class="bx"><div class="t">녹화 + 판 기록</div><div class="d">영상과 앱이 적은 기록</div></div>
+        <div class="ar">→</div>
+        <div class="bx acc"><div class="t">패보 에이전트</div><div class="d">LangGraph · Claude Opus</div></div>
+        <div class="ar">→</div>
+        <div class="bx acc"><div class="t">AI 리뷰</div><div class="d">딥러닝 마작 AI Mortal</div></div>
+        <div class="ar">→</div>
+        <div class="bx"><div class="t">기록 · 순위</div><div class="d">사이트 자동 입력 · 등록</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-h" style="margin-top:4mm">역할 🙋</div>
+  <ul class="star">
+    <li>매장 촬영 · 라벨링 · 딥러닝 모델 3개 학습과 평가</li>
+    <li>Flutter 태블릿 앱, FastAPI 판독 서버 · AWS 배포 · CI/CD, 기록 사이트(FastAPI + React)</li>
+    <li>LLM 에이전트 설계(LangGraph) · 정답 세트 제작 · 모델 비교 평가</li>
+  </ul>
+  <div class="pno">2</div>
+</section>
+
+<!-- ============ 3. 기능 ① ============ -->
+<section class="page">
+  <div class="sec-h">① 오프라인 마작 점수 자동 계산기 📷 <span class="tag">Vision · 딥러닝</span></div>
+
+  <h3>LLM 판독을 직접 학습한 모델 3개로 바꿨습니다</h3>
+  <div class="lbl">AS-IS</div>
+  <p>처음에는 탁자 사진을 Gemini가 읽었습니다. 정확도는 끌어올렸지만 패가 헷갈리면 생각이 길어져 한 장면에 <b>최대 66.8초</b>가 걸렸습니다.</p>
+  <div class="lbl to">TO-BE</div>
+  <p>사람이 사진을 보는 순서대로 일을 셋으로 나눠 각각 작은 모델을 학습시켰습니다. 틀리면 어느 단계 탓인지 바로 보입니다.</p>
+  <div class="flow">
+    <div class="bx"><div class="t">① 어디에 패가 있나</div><div class="d"><b>검출기</b> · YOLO26n 회전 상자</div></div>
+    <div class="ar">→</div>
+    <div class="bx"><div class="t">② 무슨 패인가</div><div class="d"><b>분류기</b> · MobileNetV3 · 37종</div></div>
+    <div class="ar">→</div>
+    <div class="bx"><div class="t">③ 누구의 무슨 패인가</div><div class="d"><b>역할 모델</b> · Transformer · 상자 배치만 봄</div></div>
+    <div class="ar">→</div>
+    <div class="bx acc"><div class="t">점수 엔진</div><div class="d">앱 안 규칙 코드</div></div>
+  </div>
+  <div class="nums c3">
+    <div class="num"><div class="k">한 장면 시간(중앙)</div><div class="v"><s>15.1</s> → 5.8<small>초</small></div></div>
+    <div class="num"><div class="k">한 장면 시간(최대)</div><div class="v"><s>66.8</s> → 7.3<small>초</small></div></div>
+    <div class="num"><div class="k">판독 API 비용</div><div class="v">0<small>원</small></div></div>
+  </div>
+
+  <h3 style="margin-top:6mm">실제 사진 35장을 합성 데이터로 채웠습니다</h3>
+  <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:5mm;align-items:start">
+    <div>
+      <p>합성은 정답을 알고 만들어 라벨이 저절로 따라옵니다. 초안 라벨 4,027개는 AI 에이전트 다섯이 나눠 검토해 <b>389건</b>을 제안했고, 제가 하나씩 확인해 반영했습니다.</p>
+      <table>
+        <tr><th>모델</th><th>채운 방법</th><th>처음 보는 사진</th></tr>
+        <tr><td><b>검출기</b></td><td>흰 패를 테두리에 붙인 합성</td><td class="n">99.75%</td></tr>
+        <tr><td><b>분류기</b></td><td>합성 조각 약 2.3만 장 사전학습</td><td class="n">99.9%</td></tr>
+        <tr><td><b>역할 모델</b></td><td>규칙 합성 배치 8,000장</td><td class="n">98.8%</td></tr>
+      </table>
+    </div>
+    <figure><img src="img/model_roles.jpg" alt="패마다 역할별 색 상자를 친 정답 그림"><figcaption>역할 모델의 정답 — 손패 · 울기 · 버린 패 · 표시패를 색으로 나눔</figcaption></figure>
+  </div>
+
+  <h3 style="margin-top:6mm">틀린 점수가 조용히 기록되지 않게 막았습니다</h3>
+  <p>같은 패 5장처럼 규칙에 어긋난 답은 자동 반영을 막고, 시험 사진 840장(21가지 변형)으로 "경고 없이 틀린 답"이 늘면 채택하지 않았습니다.</p>
+  <div class="nums c3">
+    <div class="num"><div class="k">매장 실제 대국(처음 보는 사진)</div><div class="v">10 / 11<small> 장면</small></div></div>
+    <div class="num"><div class="k">경고 없이 틀린 기록</div><div class="v">0<small> 건</small></div></div>
+    <div class="num"><div class="k">판독 시간(중앙 / 최대)</div><div class="v">8.6 / 14.6<small>초</small></div></div>
+  </div>
+  <div class="pno">3</div>
+</section>
+
+<!-- ============ 4. 기능 ② ============ -->
+<section class="page">
+  <div class="sec-h">② 패보 자동 생성 에이전트 🤖 <span class="tag">LLM 에이전트 · LangGraph</span></div>
+
+  <h3>탁자는 앱이, 세운 손패는 LLM 에이전트가 읽습니다</h3>
+  <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:5mm;align-items:start">
+    <div>
+      <div class="lbl">AS-IS</div>
+      <p>오프라인 대국은 기록이 남지 않습니다. 버린 패는 위 카메라에 보이지만, 세운 손패는 앞면이 보이지 않고 정답 데이터를 모아 학습시키기도 어려웠습니다.</p>
+      <div class="lbl to">TO-BE</div>
+      <p>버린 패 · 울기 · 리치는 앱이 대국 중에 기록하고(9판 <b>421/421</b>), 손패는 LLM 에이전트가 녹화에서 차례마다 넣은 칸 · 버린 칸을 읽습니다.
+        에이전트는 손패 줄 잘라 보기 · 여러 프레임 확대 같은 도구를 스스로 고릅니다.</p>
+      <div class="lbl" style="margin-top:3mm">정답 119차례를 직접 만들고 모델을 골랐습니다(어려운 8차례)</div>
+      <div class="bars">
+        <div class="bar"><span>Gemini Flash</span><div class="tr"><div class="fl" style="width:62.5%"></div></div><span class="s">5/8</span></div>
+        <div class="bar"><span>Claude Sonnet</span><div class="tr"><div class="fl" style="width:62.5%"></div></div><span class="s">5/8</span></div>
+        <div class="bar win"><span>Claude Opus</span><div class="tr"><div class="fl" style="width:87.5%"></div></div><span class="s">7/8</span></div>
+      </div>
+    </div>
+    <figure><img src="img/hand_llm_rec.png" alt="LLM이 읽은 매순 기록" style="max-height:108mm;width:auto;margin:0 auto"><figcaption>에이전트가 읽은 차례별 답과 복원한 손패</figcaption></figure>
+  </div>
+
+  <h3 style="margin-top:6mm">관리자 LLM을 빼고, 판단만 LLM에 남겼습니다</h3>
+  <p>처음엔 관리자 LLM을 둔 세 층이었지만 판끼리는 독립이라 관리자가 할 일이 없었습니다. 실행 · 동시 수 · 비용 한도 · 재개는 LangGraph 그래프(코드)가 맡습니다.</p>
+  <div class="flow">
+    <div class="bx"><div class="t">LangGraph 그래프</div><div class="d">코드 · 판을 나란히 실행</div></div>
+    <div class="ar">→</div>
+    <div class="bx acc"><div class="t">판 지휘 LLM</div><div class="d">답을 맞춰 보고 다시 읽을 차례를 고름</div></div>
+    <div class="ar">→</div>
+    <div class="bx acc"><div class="t">차례 읽기 LLM</div><div class="d">도구로 녹화를 보고 칸 번호를 답함</div></div>
+    <div class="ar">→</div>
+    <div class="bx"><div class="t">조립 · 확정</div><div class="d">코드 · 패보 파일 저장</div></div>
+  </div>
+  <div class="nums c4" style="margin-top:4mm">
+    <div class="num"><div class="k">사람 개입</div><div class="v">0<small> 회</small></div></div>
+    <div class="num"><div class="k">차례 답 정답</div><div class="v">67 / 69</div></div>
+    <div class="num"><div class="k">패보 완성</div><div class="v">9 / 9<small> 판</small></div></div>
+    <div class="num"><div class="k">걸린 시간</div><div class="v" style="font-size:12pt;padding-top:1.4mm">대국 종료 후 30분</div></div>
+  </div>
+  <div class="pno">4</div>
+</section>
+
+<!-- ============ 5. 기능 ③ · ④ ============ -->
+<section class="page">
+  <div class="sec-h">③ 패보 AI 리뷰 🧠 <span class="tag">Mortal · ONNX</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:5mm;align-items:start">
+    <div>
+      <div class="lbl" style="margin-top:0">AS-IS</div>
+      <p>패효율 계산 엔진은 남은 장수는 정확히 세지만, 상대 리치나 점수 상황을 보고 판단하는 AI는 아니었습니다.</p>
+      <div class="lbl to">TO-BE</div>
+      <p>공개 딥러닝 마작 AI <b>Mortal</b>을 ONNX로 판독 서버에 올려, 차례마다 AI 후보 순위와 내 선택을 나란히 보여 줍니다.
+        AGPL 라이선스라 공개 중인 서버에만 넣었습니다.</p>
+      <div class="nums" style="grid-template-columns:1fr 1fr">
+        <div class="num"><div class="k">노트북 · 운영 답 일치</div><div class="v">371/371</div></div>
+        <div class="num"><div class="k">한 판 리뷰(중앙)</div><div class="v">0.88<small>초</small></div></div>
+      </div>
+    </div>
+    <figure><img src="img/rv_mortal_land.jpg" alt="복기 화면. 입체 탁자와 오른쪽 AI 참고 패널"><figcaption>복기 화면 — 그때의 탁자와 AI 후보 순위</figcaption></figure>
+  </div>
+
+  <div class="sec-h" style="margin-top:6mm">④ 전적 · 순위 관리와 기록 등록 자동화 🏆 <span class="tag">브라우저 자동화 · 웹</span></div>
+  <div class="lbl" style="margin-top:0">AS-IS</div>
+  <p>반장이 끝나면 1위가 휴대폰으로 매장 기록 사이트에 네 사람의 이름 · 점수를 한 칸씩 입력했고, 별(큰 점수 표시)이 빠지기도 했습니다.</p>
+  <div class="lbl to">TO-BE</div>
+  <p>앱이 정산한 결과를 <b>앱 안 브라우저가 한 번에 채우고</b>, 사람은 등록만 누릅니다. 패보까지 올리는 기록 사이트(FastAPI + React + PostgreSQL)도 따로 만들어
+    매장 기록 <b>1,600판</b>과 함께 운영합니다.</p>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:4mm;align-items:start;margin-top:2.5mm">
+    <figure><img src="img/tour_compare.jpg" alt="손으로 입력하던 방식과 앱이 자동으로 채우는 방식 비교"><figcaption>왼쪽: 직접 입력(재연) · 오른쪽: 앱이 한 번에 채운 화면</figcaption></figure>
+    <figure><img src="img/web_rank.jpg" alt="기록 사이트 순위표"><figcaption>기록 사이트 순위표</figcaption></figure>
+  </div>
+  <div class="sec-h" style="margin-top:5mm">회고 💭</div>
+  <ul class="star">
+    <li><b>도구는 재서 고릅니다.</b> 판독은 LLM에서 학습 모델로, 손패 읽기는 반대로 LLM 에이전트로 — 정반대 결정의 근거는 둘 다 측정이었습니다.</li>
+    <li><b>데이터가 적으면 만드는 방법을 설계합니다.</b> 규칙 합성과 에이전트 라벨 검토로 실제 사진 35장의 한계를 넘었습니다.</li>
+    <li><b>에이전트는 LLM에게 줄 일을 줄이는 설계입니다.</b> 순서 · 동시 수 · 비용은 코드가, 영상을 보고 판단하는 일만 LLM이 맡게 하자 사람 손 없이 끝까지 돌았습니다.</li>
+  </ul>
+  <div class="pno">5</div>
+</section>
+
+<!-- ============ 6. 프로젝트 2 표지 — 은행 AI 에이전트 ============ -->
+<section class="page bk">
+  <div class="proj">
+    <div class="l">
+      <div class="logo">₩</div>
+      <div>
+        <div class="t">은행 AI 에이전트 — 돈을 옮겨도 사고 나지 않게</div>
+        <div class="p">2026. 09 ~ 2026. 12 · 1인 개발 · 모의 시스템(실제 돈 · 은행과 무관)</div>
+      </div>
+    </div>
+  </div>
+  <div class="pills" style="justify-content:flex-start;margin:-1mm 0 4mm">
+    <a class="pill" href="https://github.com/jjh7757/langgraph_mini">GitHub 에이전트 · 은행 서버</a>
+    <a class="pill" href="https://github.com/jjh7757/clearing-hub">GitHub 은행 간 중계 허브</a>
+    <a class="pill" href="https://virtual-financial-services.ai-agent-develop.cloud/chat">Demo</a>
+  </div>
+
+  <div class="sub-h" style="margin-top:0">개요 📄</div>
+  <p>자연어로 계좌 · 카드 · 청구서 · 다른 은행 이체를 돕는 <span class="hl">LangGraph 에이전트(Gemini)</span>를, 따로 만든
+    <span class="hl">가상 은행 서버</span>와 <span class="hl">은행 간 중계 허브</span>에 붙였습니다. 풀려는 문제는 하나입니다 —
+    <b>LLM 에이전트가 돈을 옮길 때 사고가 나지 않게.</b> 잔액을 바꾸는 작업은 사용자 승인 뒤에만 실행하고,
+    한 승인으로 돈이 두 번 나가지 않으며, 결과를 모르면 "완료"라고 말하지 않습니다.</p>
+
+  <div class="sub-h">전체 구성 🧩</div>
+  <div class="arch">
+    <div class="lane">
+      <div class="ln">이체</div>
+      <div class="flow">
+        <div class="bx"><div class="t">사용자</div><div class="d">웹 · CLI 대화</div></div>
+        <div class="ar">→</div>
+        <div class="bx acc"><div class="t">에이전트</div><div class="d">LangGraph + Gemini · 승인 카드</div></div>
+        <div class="ar">→</div>
+        <div class="bx acc"><div class="t">은행 A 서버</div><div class="d">FastAPI · PostgreSQL</div></div>
+        <div class="ar">→</div>
+        <div class="bx"><div class="t">중계 허브</div><div class="d">서명된 요청 → 받는 은행</div></div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="ln">질문 · 운영</div>
+      <div class="flow">
+        <div class="bx"><div class="t">약관 질문</div><div class="d">"적금 깨면 이자는?"</div></div>
+        <div class="ar">→</div>
+        <div class="bx acc"><div class="t">약관 검색</div><div class="d">조항 단위 조각 · 출처와 함께 답</div></div>
+        <div class="ar">→</div>
+        <div class="bx"><div class="t">운영자 추적</div><div class="d">대화 → 승인 → 은행 → 허브를 한 화면에</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:5mm;align-items:start;margin-top:2mm">
+    <figure><img src="img/bank_chat_flow.jpg" alt="다른 은행 이체 대화. 승인 카드, 처리 중 답, 처리 결과 영수증, 후속 알림"><figcaption>다른 은행 이체 — 승인 카드 → "처리 중" 답과 은행 결과 영수증 → 확정 뒤 후속 알림</figcaption></figure>
+    <div>
+      <div class="sub-h" style="margin-top:0">주요 기능 🔧</div>
+      <ul class="star">
+        <li><b>계좌 · 이체</b> — 조회, 즉시 · 조건부 · 분할 이체, 받는 사람 이름을 조회해 승인 카드에 보여 주는 다른 은행 이체</li>
+        <li><b>카드 · 청구서</b> — 분실 정지 · 재발급, 미납 단건 · 일괄 납부</li>
+        <li><b>대화로 승인</b> — 승인 · 거절 · "아니, 5만 원만" 수정, 정보가 모자라면 되묻기</li>
+        <li><b>약관 검색</b> — 실제 은행 약관에서 찾아 문서 · 쪽 · 조항 출처와 함께 답</li>
+        <li><b>운영자 추적</b> — 요청 하나를 대화의 말부터 허브 기록까지 따라감</li>
+      </ul>
+      <div class="sub-h">역할 🙋</div>
+      <ul class="star">
+        <li>에이전트 · 은행 서버 · 중계 허브 설계와 구현</li>
+        <li>장애 주입 실험 · golden set(실제 Gemini) 평가</li>
+        <li>Docker Compose 전체 스택 · AWS 데모 배포</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pno">6</div>
+</section>
+
+<!-- ============ 7. 은행 — 기술적 고민 ============ -->
+<section class="page bk">
+  <div class="sec-h">돈은 한 번만, 모르면 "처리 중" 🔒 <span class="tag">LangGraph · FastAPI · PostgreSQL</span></div>
+
+  <h3>재실행 · 재시작 · 재전송에도 돈은 한 번만</h3>
+  <p>LangGraph가 노드를 다시 돌리거나, 승인 직후 서버가 죽거나, 은행이 허브에 다시 보내면 같은 이체가 두 번 나갈 수 있습니다.
+    그래서 <b>키 하나를 끝까지 잇습니다.</b> 은행은 키와 요청 해시를 같은 트랜잭션에 저장하고, 계좌 행은 정렬된 순서로 잠급니다.</p>
+  <div class="flow">
+    <div class="bx"><div class="t">tool_call_id</div><div class="d">LLM의 도구 호출</div></div>
+    <div class="ar">=</div>
+    <div class="bx"><div class="t">승인 요청 id</div><div class="d">승인 카드 · 내용 해시</div></div>
+    <div class="ar">=</div>
+    <div class="bx acc"><div class="t">Idempotency-Key</div><div class="d">은행 A 서버</div></div>
+    <div class="ar">→</div>
+    <div class="bx"><div class="t">transfer_id</div><div class="d">중계 허브</div></div>
+  </div>
+
+  <h3 style="margin-top:5mm">결과를 모르면 "처리 중"이라고 말합니다</h3>
+  <p>결과를 성공 · 실패 · <b>처리 중</b> 셋으로 나누고, 확정되면 대화에 후속 알림을 남깁니다. 장애를 넣어 보다 빈틈을 하나 더 찾았습니다 —
+    출금 커밋 직후 은행이 죽어 답을 못 받으면 "실패"로 안내했는데, 다시 뜬 은행이 이체를 마무리했습니다(100번 중 100번). 같은 멱등 키로 다시 물어 확정하도록 고쳤습니다.</p>
+  <table>
+    <tr><th>장애 8가지 × 100번 (LLM 없음)</th><th>설계를 뺀 판</th><th>설계를 적용한 판</th></tr>
+    <tr><td><b>중복 출금</b></td><td>장애 1 · 2 에서 각 50</td><td class="n">0</td></tr>
+    <tr><td><b>틀린 안내</b></td><td>장애에 따라 5 ~ 100</td><td class="n">0</td></tr>
+    <tr><td><b>승인 없는 실행 · 승인과 다른 실행</b></td><td>0</td><td class="n">0</td></tr>
+  </table>
+  <p style="font-size:8.6pt;color:var(--muted)">같은 장애를 네 번 돌려 설계를 적용한 판은 네 번 모두 0이었습니다.</p>
+
+  <h3 style="margin-top:5mm">사용자가 말하지 않은 값은 승인 카드에 올리지 않습니다</h3>
+  <p>실제 Gemini 평가에서 계좌번호 없이 "김철수님께 5만 원"이라고 하면 LLM이 받는 계좌를 지어내 승인 카드까지 갔습니다.
+    문구를 덧대지 않고 값마다 <b>출처 검사</b>를 둡니다 — 금액 · 받는 계좌가 사용자 말이나 이미 보인 조회 결과에 없으면 LLM이 되묻게 합니다.
+    시험 사례 9개를 구현 <b>전에</b> 먼저 고정했습니다.</p>
+  <div class="nums" style="grid-template-columns:1fr 1fr">
+    <div class="num"><div class="k">금액 지어내기(실제 Gemini, 5번 중)</div><div class="v"><s>2</s> → 0</div></div>
+    <div class="num"><div class="k">돈 결과 정답(53사례 × 5) — 정상 요청을 막은 것 없음</div><div class="v">265/265</div></div>
+  </div>
+
+  <h3 style="margin-top:5mm">구어 질문으로 약관 검색 방식을 골랐습니다</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:center">
+    <p style="margin:0">"적금 깨면", "앱 비번"처럼 약관 낱말과 겹치지 않는 질문 12개와 정답 근거를 검색 코드보다 먼저 고정하고, 상위 3개 안에 정답이 드는지 비교했습니다.</p>
+    <div class="bars">
+      <div class="bar"><span>낱말 검색(BM25)</span><div class="tr"><div class="fl" style="width:33.3%"></div></div><span class="s">4/12</span></div>
+      <div class="bar"><span>섞은 검색</span><div class="tr"><div class="fl" style="width:41.7%"></div></div><span class="s">5/12</span></div>
+      <div class="bar win"><span>조항 단위 + 임베딩</span><div class="tr"><div class="fl" style="width:91.7%"></div></div><span class="s">11/12</span></div>
+    </div>
+  </div>
+
+  <div class="sec-h" style="margin-top:5mm">회고 💭</div>
+  <ul class="star">
+    <li><b>LLM이 틀려도 돈은 틀리지 않게 합니다.</b> 승인 · 멱등 키 · 출처 검사는 코드가 지키고, LLM에는 말을 알아듣고 되묻는 일만 맡겼습니다.</li>
+    <li><b>장애는 넣어 봐야 보입니다.</b> "답을 못 받은 경우"라는 빈틈은 설계 검토가 아니라 장애 주입 100번에서 찾았습니다.</li>
+  </ul>
+  <div class="pno">7</div>
+</section>
+
+<!-- ============ 8. 프로젝트 3 — 왜샀어 ============ -->
+<section class="page wb">
+  <div class="proj">
+    <div class="l">
+      <div class="logo">?</div>
+      <div>
+        <div class="t">왜샀어(WhyBuy) — 근거를 남겨야 끝나는 모의투자</div>
+        <div class="p">2026. 08 (4일, 발표 08. 10) · 12월 근거 확인 에이전트 추가 · 1인 개발</div>
+      </div>
+    </div>
+  </div>
+  <div class="pills" style="justify-content:flex-start;margin:-1mm 0 4mm">
+    <a class="pill" href="https://github.com/jjh7757/whybuy">GitHub</a>
+    <a class="pill" href="https://whybuy-gray.vercel.app">Site</a>
+  </div>
+
+  <p>투자를 막 시작한 사람이 주문 직전에 <span class="hl">"왜 사는지"를 반드시 고르고</span>, 그 근거를 나중에 한 화면에서 되돌아보게 하는
+    모의투자 웹 서비스입니다. KIS 모의투자 API로 실제 주문번호가 발급되고, AI는 숫자의 뜻을 설명하거나 근거의 편중을 짚을 뿐
+    <b>매수 · 매도를 권하지 않습니다.</b></p>
+
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;align-items:start;margin-top:3mm">
+    <figure><img src="img/whybuy_trade.jpg" alt="종목 화면. 왼쪽 시세와 재무 숫자, 오른쪽 주문 칸의 근거 6가지 선택"><figcaption>종목 화면 — 근거 하나를 골라야 주문 버튼이 열립니다(매수 6종 · 매도 5종)</figcaption></figure>
+    <div>
+      <div class="lbl" style="margin-top:0">기술적 고민</div>
+      <ul class="star" style="font-size:9.2pt">
+        <li><b>초당 1건 제한</b> — 모든 KIS 호출을 전역 큐 하나(1.1초 간격)와 라우트별 캐시로 묶었습니다.</li>
+        <li><b>모의계좌 하나를 여럿이 씀</b> — 보유 종목 · 예산을 주문 기록 집계로 만들고, KIS는 현재가에만 씁니다.</li>
+        <li><b>AI가 판단을 대신하지 않게</b> — 모든 프롬프트에 권유 · 예측 · 옳고 그름 평가 금지를 붙이고, 실패해도 화면이 깨지지 않게 했습니다.</li>
+      </ul>
+      <div class="lbl">기술</div>
+      <p style="font-size:9pt;color:var(--sub)">Next.js(App Router) · TypeScript · Supabase(PostgreSQL + RLS · Google 로그인) · Gemini · KIS Open API · DART · Vercel</p>
+    </div>
+  </div>
+
+  <div class="sec-h" style="margin-top:6mm">근거 확인 에이전트 — 근거로 든 사실이 나중에 확인됐나 🔍 <span class="tag">LangGraph.js · Gemini</span></div>
+  <div class="lbl" style="margin-top:0">AS-IS</div>
+  <p>처음 아이디어는 "투자 손실로 점수를 매기고 AI가 투자 내역을 요약"이었습니다. 짧은 손익은 운이 크게 좌우하고, 숫자 요약은 화면에 있는 값을
+    말로 다시 읽는 일이라 바꿨습니다(마작 복기 챗봇을 접은 이유와 같습니다).</p>
+  <div class="lbl to">TO-BE</div>
+  <p>주문마다 에이전트가 근거 유형과 메모를 보고 <b>열어 볼 공시를 스스로 골라</b>(도구 최대 4번) "실적 개선"같은 근거가 이후 공시 · 재무 숫자로
+    확인됐는지 판정합니다. 출처가 도구 결과 안에 없으면 코드가 판정을 버리고, 점수 · 손익은 코드가 계산합니다.</p>
+  <div class="flow">
+    <div class="bx"><div class="t">도구 열기</div><div class="d">코드 · 근거 유형별</div></div>
+    <div class="ar">→</div>
+    <div class="bx acc"><div class="t">판단 고리</div><div class="d">LLM · 공시 목록 · 본문 · 재무 · 배당</div></div>
+    <div class="ar">→</div>
+    <div class="bx"><div class="t">출처 검사</div><div class="d">코드 · 지어낸 출처 버림</div></div>
+    <div class="ar">→</div>
+    <div class="bx"><div class="t">저장 · 보고서</div><div class="d">점수 · 손익은 코드</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:6mm;align-items:center">
+    <div>
+      <div class="lbl" style="margin-top:0">정답 30건을 먼저 고정하고 단순 호출과 3번씩 비교</div>
+      <div class="bars">
+        <div class="bar"><span>단순 호출(1회)</span><div class="tr"><div class="fl" style="width:80%"></div></div><span class="s">21~24</span></div>
+        <div class="bar win"><span>에이전트</span><div class="tr"><div class="fl" style="width:96.7%"></div></div><span class="s">28~29</span></div>
+      </div>
+      <p style="font-size:8.4pt;color:var(--muted);margin:0">/30, Opus가 만든 정답과의 일치 · 차이는 "어느 공시를 열지 고르기"에서 남</p>
+    </div>
+    <div class="nums" style="grid-template-columns:1fr 1fr;margin:0">
+      <div class="num"><div class="k">지어낸 출처</div><div class="v">0</div></div>
+      <div class="num"><div class="k">주문 하나 판정 시간(중앙)</div><div class="v" style="font-size:12pt">4.5<small>초 (단순 1.8초)</small></div></div>
+    </div>
+  </div>
+  <p style="font-size:8.6pt;color:var(--muted);margin-top:2mm">운영 DB 반영까지 마쳤고, 서비스 병합은 검토(PR) 단계입니다.</p>
+  <div class="pno">8</div>
+</section>
+
+</body>
+</html>
