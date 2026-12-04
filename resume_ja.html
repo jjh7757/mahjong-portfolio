@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ジン・ジュンヒョン | AIエンジニア（エージェント）</title>
+<meta name="description" content="AIエンジニア（エージェント）志望・ジン・ジュンヒョンの履歴書">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="ジン・ジュンヒョン | AIエンジニア（エージェント）">
+<meta property="og:description" content="正解データと測定によって、LLMに任せる仕事と任せない仕事を決めます。">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/icon180.png">
+<link rel="alternate" hreflang="ko" href="resume.html?lang=ko">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --bg:#191919; --sheet:#191919; --card:#202020;
+  --on:#ffffff; --on2:#e6e6e6; --on3:#9b9b9b; --line:rgba(255,255,255,.14);
+  --gold:#ffffff; --gold2:#ffffff; --gold3:#ffffff; --ink:#191919;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--bg);color:var(--on);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  font-size:13px;line-height:1.6;letter-spacing:0;-webkit-font-smoothing:antialiased;word-break:normal;line-break:strict;overflow-wrap:anywhere}
+a{color:var(--on);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:#fff}
+img{display:block}
+
+/* 웹 위 막대 */
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:12px 16px;
+  background:rgba(7,11,31,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar a{font-size:13px;font-weight:600;padding:6px 14px;border-radius:99px;border:1px solid var(--line);color:var(--on2);text-decoration:none}
+.bar a.pri{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* A4 한 장 */
+.sheets{display:flex;flex-direction:column;align-items:center;gap:24px;padding:28px 16px 60px}
+.sheet{width:794px;min-height:1122px;padding:40px 60px 28px;background:var(--sheet)}
+
+/* 랠릿 이력서 틀 — 기본 정보: 이름 · 직업 · 휴대폰 · 이메일 · 주소 + 사진, 그 아래 간단 소개 */
+.head{display:grid;grid-template-columns:1fr 104px;gap:28px;align-items:start}
+.name{font-size:32px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.job{margin-top:4px;font-size:16px;font-weight:700;color:var(--on)}
+.contact{margin-top:8px;font-size:12.8px;color:var(--on3);line-height:1.65}
+.photo{width:104px;height:134px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.sum{margin-top:14px;font-size:13.6px;line-height:1.75;color:var(--on2)}
+.sum b{color:var(--on);font-weight:700}
+
+/* 절: 제목 + 항목(이름 / 회색 줄 / 회색 줄 / 설명) */
+h2{margin:17px 0 9px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:17px;font-weight:800;letter-spacing:0;color:var(--gold)}
+.item{margin-bottom:11px}
+.item:last-child{margin-bottom:0}
+h2.first{margin-top:0}
+.item h3{font-size:14.5px;font-weight:800;letter-spacing:0;line-height:1.45}
+.g{font-size:12.3px;color:var(--on3);line-height:1.5}
+.desc{margin-top:3px;color:var(--on2)}
+ul{list-style:none;margin-top:2px}
+li{position:relative;padding-left:12px;color:var(--on2);margin-bottom:1px}
+li::before{content:"";position:absolute;left:1px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--on3)}
+.skills{color:var(--on2)}
+.intro .ih{font-weight:800;color:var(--on);margin-top:7px}
+.intro .ih:first-child{margin-top:0}
+.tech{margin-top:4px;color:var(--on2)}
+.tech b{font-size:12px;font-weight:800;color:var(--on);margin-right:8px}
+.links b{display:block;font-size:12.3px;color:var(--on3);margin-bottom:2px}
+.links a{display:block;width:max-content;max-width:100%}
+
+/* 흰 바탕(기본, body.light — resume.pdf) */
+body.light{--bg:#fff;--sheet:#fff;--card:#f6f7fb;--on:#141a33;--on2:#3b4260;--on3:#6b7290;--line:#d9dceb;--gold:#9a6a12}
+body.light{background:#eef0f5}
+body.light .sheet{box-shadow:0 6px 24px rgba(0,0,0,.12)}
+body.light .bar{background:rgba(255,255,255,.9)}
+body.light .bar a.pri{color:#fff}
+body.light h2{border-bottom-color:#e4d3a8}
+
+/* 폰 */
+@media screen and (max-width:840px){
+  .sheets{padding:0 0 40px}
+  .sheet{width:100%;min-height:0;border-radius:0;padding:28px 18px 40px}
+  .head{grid-template-columns:1fr 80px;gap:14px}
+  .photo{width:80px;height:103px}
+  .name{font-size:24px}
+  .contact{word-break:break-all}
+}
+
+/* 인쇄 · PDF */
+@page{size:A4;margin:0}
+@media print{
+  body,body.light{background:var(--sheet)}
+  .bar{display:none}
+  .sheets{padding:0;display:block;gap:0}
+  .sheet{border-radius:0;box-shadow:none;height:1122px;overflow:hidden;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+
+
+<main class="sheets">
+<article class="sheet">
+
+  <header class="head">
+    <div>
+      <h1 class="name">ジン・ジュンヒョン</h1>
+      <p class="job">AIエンジニア（エージェント）</p>
+    </div>
+    <div class="photo"><img src="img/resume_photo.jpg" alt="ジン・ジュンヒョンの証明写真" width="496" height="640"></div>
+  </header>
+  <p class="sum">正解データと測定によって、LLMに任せる仕事と任せない仕事を決めます。<br>遅く答えも安定しなかった画像の読み取りは自ら学習させたモデルで、ルールでは解けなかった問題はLLMエージェントで解決しました。<br>用意したデータではなく実際の利用で確かめ、意見が分かれたときは何を証明すべきかから揃えます。</p>
+
+  <h2>自己紹介</h2>
+  <div class="intro">
+    <p class="ih">LLMに任せる仕事と任せない仕事を、測定で決めます。</p>
+    <ul>
+      <li>写真の読み取りをLLMに丸ごと任せたところ、遅く答えも安定しなかったため、自ら学習させた小さなモデル3つに置き換えました。</li>
+      <li>逆に、手に隠れてルールでは解けなかった問題は、ツールを使うLLMエージェントに任せました。</li>
+      <li>どちらの場合も正解データを先に作り、同じ正解データですべての方式を採点して選びました。</li>
+    </ul>
+    <p class="ih">用意したデータではなく、実際の利用で確かめます。</p>
+    <ul>
+      <li>37日間、一人で麻雀カフェに4回通い、お客様が実際に打った対局で開発・測定しました。</li>
+      <li>用意した写真ではうまくいった方式が店舗で崩れた経験から、実際の利用データで測り直す手順を先に整えます。</li>
+    </ul>
+    <p class="ih">意見が分かれたときは、何を証明すべきかから揃えます。</p>
+    <ul>
+      <li>3人のキャップストーンチームのリーダーとして、学習データをめぐって意見が分かれた際、研究範囲を改めて検討してメンバーの意見を採用し、優秀論文賞とKCI論文の掲載につながりました。</li>
+    </ul>
+  </div>
+
+  <h2>技術スタック</h2>
+  <p class="skills">PyTorch, YOLO, MobileNetV3, Transformer, LangGraph, FastAPI, Flutter, Jetson Nano, Arduino, AWS</p>
+
+  <h2>プロジェクト</h2>
+
+  <div class="item">
+    <h3>オフライン麻雀のためのAI</h3>
+    <p class="g">個人プロジェクト（1人）</p>
+    <p class="g">2026.10 〜 2026.11 ・ 完了</p>
+    <p class="desc">卓上に設置したカメラ1台で、オフライン麻雀の点数計算・対局記録・振り返り・戦績登録を代わりに行うアプリとサーバー</p>
+    <ul>
+      <li>現場で集めたデータで学習させた検出・分類・役割モデルにより、点数を自動計算</li>
+      <li>LangGraphベースのAIエージェントで手の動きから牌の移動を推論し、記録できるデータに加工</li>
+    </ul>
+    <p class="tech"><b>技術</b>PyTorch, YOLO, MobileNetV3, Transformer, LangGraph, FastAPI, Flutter</p>
+  </div>
+
+  <div class="item">
+    <h3>IoT自動スピードバンプシステム</h3>
+    <p class="g">釜慶大学校 融合キャップストーンデザイン</p>
+    <p class="g">2024 ・ 完了</p>
+    <p class="desc">車両の種類と速度に応じて高さを変えるスピードバンプ</p>
+    <ul>
+      <li>3人チームのリーダー</li>
+      <li>軽量化したYOLOで車種を認識し、ロードセルとレーダーの相互検証で速度を測定</li>
+      <li>Arduino（センサー）とJetson Nano（認識・制御）を連携し、AWSの管制サーバーに接続</li>
+    </ul>
+    <p class="tech"><b>技術</b>YOLO, Jetson Nano, Arduino, AWS</p>
+  </div>
+
+</article>
+<article class="sheet">
+
+  <h2 class="first">ポートフォリオ</h2>
+  <div class="links">
+    <b>リンク</b>
+    <a href="https://jjh7757.github.io/mahjong-portfolio/index_ja.html">jjh7757.github.io/mahjong-portfolio</a>
+    <a href="https://youtu.be/4LbvlWbvBe0">麻雀カフェでの実際の対局動画</a>
+    <a href="https://jjh7757.github.io/resume/paper.pdf" target="_blank" rel="noopener">KCI掲載論文（韓国語）</a>
+  </div>
+
+  <h2>対外活動</h2>
+  <div>
+    <div class="item">
+      <h3>優秀論文賞</h3>
+      <p class="g">韓国IoT学会 総合学術大会</p>
+      <p class="g">2024</p>
+      <p class="desc">IoT自動スピードバンプシステムの論文。KCI『Journal of Internet of Things and Convergence』12巻4号に掲載（2026.08）</p>
+    </div>
+    <div class="item">
+      <h3>奨励賞</h3>
+      <p class="g">釜慶大学校 情報融合大学 融合キャップストーンデザインコンテスト</p>
+      <p class="g">2024</p>
+      <p class="desc">IoT自動スピードバンプシステム</p>
+    </div>
+  </div>
+
+  <h2>教育</h2>
+  <div>
+    <div class="item">
+      <h3>Samsung マルチキャンパス</h3>
+      <p class="g">受講中 | 民間教育 | AI.M 1期 AIエージェントエンジニアトラック（984時間）</p>
+      <p class="g">2026.07 〜 2027.01</p>
+    </div>
+    <div class="item">
+      <h3>釜慶大学校</h3>
+      <p class="g">卒業 | 大学（学士） | コンピュータ工学部 コンピュータ工学専攻（GPA 3.96 / 4.5）</p>
+      <p class="g">2019.03 〜 2025.02</p>
+    </div>
+  </div>
+
+  <h2>資格</h2>
+  <div class="item">
+    <h3>情報処理技師（韓国国家技術資格）</h3>
+    <p class="g">韓国産業人力公団</p>
+    <p class="g">2025.06</p>
+  </div>
+
+</article>
+</main>
+
+</body>
+</html>
